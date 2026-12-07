@@ -1,0 +1,621 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap");
+
+/* ==========================================================================
+   CLAUDE - layout da Santos & Soares com a cara do claude.ai.
+   Estrutura (nao so cor): barra lateral clara e estreita com botao "Nova
+   conversa" no topo, navegacao em texto com icone fino e grupos recolhiveis,
+   pessoa logada no rodape; topo leve sem faixa; conteudo numa coluna central;
+   tela inicial = saudacao grande em serifa + caixa de pergunta arredondada +
+   atalhos em chips + modulos em lista de cartoes leves.
+   Claro = creme quente (padrao); escuro = grafite quente do Claude.
+   Todo seletor comeca em html[data-visual-tema="claude"] (nao vaza).
+   Contraste de texto >= 4,5:1 (ver comentarios dos tokens).
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ TOKENS */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] {
+  --cl-serif: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --cl-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --at-serif: var(--cl-serif);
+  --at-sans: var(--cl-sans);
+
+  /* escuro (o claro abaixo e o padrao da variante) */
+  --cl-bg: #262624;
+  --cl-side: #1F1E1D;
+  --cl-side-hover: #2C2B28;
+  --cl-side-ativo: #34332F;
+  --cl-papel: #30302E;
+  --cl-papel-2: #2B2A27;
+  --cl-borda: #3E3D38;
+  --cl-borda-forte: #57564F;
+  --cl-ink: #FAF9F5;               /* 14:1 sobre #262624 */
+  --cl-ink-2: #C2C0B6;             /* 9:1 */
+  --cl-ink-3: #A6A39A;             /* 6:1 */
+  --cl-acento: #D97757;            /* botao cheio com tinta escura */
+  --cl-acento-hover: #E08A6C;
+  --cl-acento-tinta: #1F1E1D;
+  --cl-acento-texto: #E8977A;      /* 6,3:1 sobre #262624 */
+  --cl-acento-suave: rgba(217, 119, 87, .16);
+  --cl-sombra: none;
+  --cl-sombra-pop: 0 18px 40px -16px rgba(0, 0, 0, .6);
+
+  --vv-fundo: var(--cl-bg); --vv-fundo-2: var(--cl-bg); --vv-fundo-3: #22221F; --vv-fundo-4: #1F1E1D;
+  --vv-sup-1: #2B2A27; --vv-sup-1b: #2E2D2A; --vv-sup-2: var(--cl-papel); --vv-sup-3: #3A3935; --vv-sup-5: #2B2A27;
+  --vv-ativo: var(--cl-side-ativo);
+  --vv-cart-a: var(--cl-papel); --vv-cart-b: var(--cl-papel); --vv-cart-c: var(--cl-papel); --vv-cart-d: var(--cl-papel);
+  --vv-borda: var(--cl-borda);
+  --vv-txt: var(--cl-ink); --vv-txt-forte: #FFFFFF; --vv-txt-2: #EEECE4; --vv-txt-3: #D9D6CC;
+  --vv-txt-4: var(--cl-ink-2); --vv-txt-5: var(--cl-ink-2); --vv-txt-6: var(--cl-ink-3);
+  --vv-side-mud: var(--cl-ink-2);
+  --vv-azul: var(--cl-acento-texto); --vv-azul-2: var(--cl-acento-hover); --vv-azul-3: var(--cl-acento); --vv-azul-4: #B5573A;
+  --hair: var(--cl-borda);
+  --hair-on: var(--cl-borda-forte);
+
+  /* nomes que os trechos herdados do atrio usam */
+  --at-ouro: var(--cl-acento);
+  --at-ouro-claro: var(--cl-acento-texto);
+  --at-bordo: var(--cl-acento-texto);
+  --at-grafite: var(--cl-ink);
+  --at-titulo: var(--cl-ink);
+  --at-sobre: var(--cl-ink-2);
+  --at-num: var(--cl-ink);
+  --at-papel: var(--cl-papel);
+  --at-papel-2: var(--cl-papel-2);
+  --at-sombra: none;
+  --at-sombra-on: none;
+  --id-btn: var(--cl-acento);
+  --id-btn-ink: var(--cl-acento-tinta);
+  --gold: var(--cl-acento-texto);
+  --gold-2: var(--cl-acento-hover);
+  --text: var(--cl-ink);
+  --muted: var(--cl-ink-2);
+  --bg: var(--cl-bg);
+  --bg-soft: var(--vv-sup-1);
+  --surface: var(--cl-papel);
+  --surface-solid: var(--cl-papel);
+  --border: var(--cl-borda);
+  --border-soft: rgba(250, 249, 245, .06);
+  color-scheme: dark;
+}
+
+/* claro: creme quente do claude.ai */
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] {
+  --cl-bg: #FAF9F5;
+  --cl-side: #F3F1EA;
+  --cl-side-hover: #EAE7DD;
+  --cl-side-ativo: #E6E2D6;
+  --cl-papel: #FFFFFF;
+  --cl-papel-2: #F5F4ED;
+  --cl-borda: #E8E6DC;
+  --cl-borda-forte: #D1CEC2;
+  --cl-ink: #141413;               /* 18:1 sobre #FAF9F5 */
+  --cl-ink-2: #5E5D59;             /* 6,4:1 */
+  --cl-ink-3: #6F6E69;             /* 5:1 */
+  --cl-acento: #C96442;            /* terracota do Claude */
+  --cl-acento-hover: #B5573A;
+  --cl-acento-tinta: #FFFFFF;
+  --cl-acento-texto: #A64D2F;      /* 5,6:1 sobre o creme */
+  --cl-acento-suave: rgba(201, 100, 66, .10);
+  --cl-sombra: 0 1px 2px rgba(20, 20, 19, .04);
+  --cl-sombra-pop: 0 18px 40px -18px rgba(20, 20, 19, .22);
+
+  --vv-fundo-3: #F5F4ED; --vv-fundo-4: #EFEDE4;
+  --vv-sup-1: #FFFFFF; --vv-sup-1b: #FDFCF9; --vv-sup-3: #F0EEE6; --vv-sup-5: #F5F4ED;
+  --vv-txt-forte: #0B0B0A; --vv-txt-2: #1F1E1C; --vv-txt-3: #3D3C38;
+  --border-soft: rgba(20, 20, 19, .05);
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------- FUNDO/TIPO */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] { background-color: var(--cl-bg) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] body {
+  background: var(--cl-bg) !important; background-image: none !important;
+  font-family: var(--cl-sans) !important; color: var(--cl-ink); -webkit-font-smoothing: antialiased;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .main, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content { background: transparent !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .main::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .main::after, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] body::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] body::after { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] h1, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] h2, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] h3, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] h4 { font-family: var(--cl-sans) !important; letter-spacing: 0; text-transform: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .mn, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pill, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .badge, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] th, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .nav-sep, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .nav-item .cnt, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .selo-cap, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .tag-lock, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-al b,
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws-info span, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .side-user .su-info span, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .field label, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] code, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] kbd,
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [draggable="true"] span[style*="border-radius"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [draggable="true"] div.muted[style*="font-size: 11px"],
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [style*="JetBrains"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [style*="monospace"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [style*="Space Grotesk"] {
+  font-family: var(--cl-sans) !important; letter-spacing: 0 !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] ::selection { background: rgba(201, 100, 66, .22); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] :focus-visible { outline: 2px solid var(--cl-acento) !important; outline-offset: 2px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] *::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] *::-webkit-scrollbar-track { background: transparent; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] *::-webkit-scrollbar-thumb { background: var(--cl-borda-forte); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+
+
+/* =================== trechos herdados do atrio (paineis, botoes, campos, funil do CRM,
+   chat, cores cravadas no bundle), com o seletor trocado para claude */
+/* --------------------------------------------------- CARTOES, PAINEIS, BOTOES */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content { padding: 30px 36px 48px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .card {
+  background: var(--at-papel) !important; background-image: none !important;
+  border: 1px solid var(--border) !important; border-radius: 14px !important; box-shadow: var(--at-sombra) !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .card::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"]::before { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .card:hover { border-color: color-mix(in srgb, var(--at-ouro) 40%, var(--border)) !important; box-shadow: var(--at-sombra) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel h2, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content > h2, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content > div > h2 {
+  font-family: var(--at-serif) !important; font-weight: 600 !important; color: var(--at-titulo) !important;
+  font-size: 1.55em; letter-spacing: .005em; text-shadow: none !important;
+  -webkit-text-fill-color: currentColor !important; background: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel h3, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel h4 { color: var(--vv-txt-forte) !important; font-weight: 700 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .muted { color: var(--vv-txt-4); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn { border-radius: 9px !important; box-shadow: inset 0 0 0 1px var(--border) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn:hover { box-shadow: inset 0 0 0 1px var(--hair-on) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-gold, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-gold:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .btn, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .btn:hover {
+  background: var(--id-btn) !important; color: var(--id-btn-ink) !important; box-shadow: none !important; border: 0 !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-gold:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .btn:hover { filter: brightness(1.08); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-ghost { background: transparent !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .field label { color: var(--at-sobre) !important; font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .16em !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] input, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] textarea, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] select, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .ctrl-inp, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sel-lux {
+  background-color: var(--vv-sup-1) !important; border-color: var(--border) !important; color: var(--vv-txt) !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] input:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] textarea:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] select:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .ctrl-inp:focus {
+  border-color: var(--at-ouro) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-ouro) 22%, transparent) !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] th { color: var(--at-sobre) !important; font-size: 10.5px; letter-spacing: .14em; font-weight: 700; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] tr:hover td { background: color-mix(in srgb, var(--at-ouro) 7%, transparent); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pill.admin { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
+
+/* CRM: colunas do funil em papel, cabecalho com fio dourado */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] {
+  background: var(--vv-sup-5) !important; background-image: none !important;
+  border: 1px solid var(--border) !important; border-radius: 14px !important; box-shadow: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] > div:first-child { border-bottom: 1px solid color-mix(in srgb, var(--at-ouro) 45%, transparent) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] [draggable="true"] {
+  background: var(--at-papel) !important; border: 1px solid var(--border) !important; border-radius: 10px !important; box-shadow: var(--at-sombra) !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] [draggable="true"]:hover { border-color: var(--hair-on) !important; }
+
+/* titulos de pagina em serifa */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content h2 {
+  font-family: var(--at-serif) !important; font-weight: 600 !important; letter-spacing: 0 !important;
+  color: var(--at-titulo) !important; -webkit-text-fill-color: currentColor !important; background: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content h2[style*="font-size"] { font-size: 29px !important; line-height: 1.1 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content h1 {
+  font-family: var(--at-serif) !important; font-weight: 600 !important; letter-spacing: 0 !important; font-size: 30px !important;
+  line-height: 1.1 !important; color: var(--at-titulo) !important; -webkit-text-fill-color: currentColor !important; background: none !important;
+}
+/* numeros grandes dos paineis em serifa */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .slfa-card .val {
+  font-family: var(--at-serif) !important; font-weight: 600 !important; font-size: 31px !important; line-height: 1.05 !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content div[style*="font-size: 44px"][style*="font-weight: 800"] {
+  font-family: var(--at-serif) !important; font-weight: 600 !important; font-size: 64px !important; color: var(--at-num) !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+/* azul cravado no bundle (icones de cabecalho, links) vira dourado */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="color: rgb(59, 130, 246)"] { color: var(--at-sobre) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background: rgba(59, 130, 246"],
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background: linear-gradient(145deg, rgba(59, 130, 246"] {
+  background: color-mix(in srgb, var(--at-ouro) 16%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--at-ouro) 45%, transparent) !important;
+}
+/* Chat ao Vivo: cabecalho da lista vinha com o degrade azul-marinho cravado no bundle
+   (rgba(59,130,246,.12) -> rgba(10,15,28,.85)); no claro as abas "Todas/Nao lidas" ficavam ilegiveis */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel > div[style*="position: sticky"] {
+  background: var(--at-papel) !important; background-image: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: 1px solid var(--border) !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background: linear-gradient(rgba(59, 130, 246"] {
+  background: color-mix(in srgb, var(--at-ouro) 18%, transparent) !important;
+  border-color: color-mix(in srgb, var(--at-ouro) 55%, transparent) !important;
+}
+/* escuro: --gold vira dourado claro, e o bundle poe tinta branca por cima (ex.: o dia de hoje na Agenda, 1,6:1) */
+html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] .content [style*="background: var(--gold)"][style*="color: rgb(255, 255, 255)"] { color: #1C1718 !important; }
+/* abas segmentadas (Financeiro e outros): tinta do botao sobre o realce */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .slfa-seg button.on { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
+/* escuro: botoes cheios com cor de status (verde, vermelho...) pedem tinta escura */
+html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-verde);"], html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-vermelho);"],
+html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-ambar);"], html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-ciano);"],
+html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-azul);"], html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-roxo);"],
+html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--gold);"] { color: #1C1718 !important; }
+
+/* claro: cores cravadas no bundle que somem no marfim */
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(203, 213, 225)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(170, 180, 197)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(148, 163, 184)"] { color: var(--vv-txt-4) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(252, 165, 165)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(248, 113, 113)"] { color: #A8321F !important; }
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(124, 196, 255)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(59, 130, 246)"] { color: var(--at-bordo) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="var(--navy-700)"] { color: var(--at-bordo) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] .panel[style*="flex: 0 0 320px"] > button div[style*="font-size: 12.5px"] { color: var(--vv-txt-4) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] div[style*="var(--bubble-us)"],
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
+  background: #F3E7D6 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(196, 154, 108, .35) !important;
+}
+
+/* ajustes Claude por cima dos trechos herdados */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content h1, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content h2, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel h2, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content > h2, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content > div > h2 {
+  font-family: var(--cl-serif) !important; font-weight: 500 !important; letter-spacing: -.01em !important; color: var(--cl-ink) !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content h2[style*="font-size"] { font-size: 26px !important; line-height: 1.2 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content h1 { font-size: 28px !important; line-height: 1.2 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .card { border-radius: 14px !important; box-shadow: var(--cl-sombra) !important; background: var(--cl-papel) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .card:hover { border-color: var(--cl-borda-forte) !important; box-shadow: var(--cl-sombra) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn { border-radius: 10px !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-gold, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-gold:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-primary, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] button[style*="background: var(--gold)"] { background: var(--cl-acento) !important; color: var(--cl-acento-tinta) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-gold:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .btn-primary:hover { background: var(--cl-acento-hover) !important; filter: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .field label, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] th { color: var(--cl-ink-2) !important; font-size: 12px !important; letter-spacing: 0 !important; font-weight: 500 !important; text-transform: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] input, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] textarea, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] select, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .ctrl-inp, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sel-lux { border-radius: 10px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] input:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] textarea:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] select:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .ctrl-inp:focus { border-color: var(--cl-acento) !important; box-shadow: 0 0 0 3px var(--cl-acento-suave) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] td, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] th { border-color: var(--cl-borda) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] tr:hover td { background: var(--cl-papel-2) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .slfa-card .val { font-family: var(--cl-serif) !important; font-weight: 500 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .slfa-seg button.on { background: var(--cl-ink) !important; color: var(--cl-bg) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] { background: var(--cl-papel-2) !important; border-radius: 14px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] > div:first-child { border-bottom: 1px solid var(--cl-borda) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] [draggable="true"] { box-shadow: var(--cl-sombra) !important; border-radius: 10px !important; }
+
+/* ----------------------------------------------------------- BARRA LATERAL */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar {
+  width: 260px; padding: 12px 10px 18px !important;
+  background: var(--cl-side) !important; background-image: none !important;
+  color: var(--cl-ink) !important;
+  border-right: 1px solid var(--cl-borda) !important; box-shadow: none !important;
+  scrollbar-color: var(--cl-borda-forte) transparent; isolation: isolate;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar::after { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed { width: 64px; padding: 12px 8px 18px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > * { order: 45; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > .sidebar-toggle {
+  order: -3; position: absolute; top: 14px; right: 10px; margin: 0 !important; z-index: 2;
+  width: 30px; height: 30px; border: 0 !important; background: transparent !important;
+  color: var(--cl-ink-2) !important; border-radius: 8px !important; box-shadow: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > .sidebar-toggle:hover { background: var(--cl-side-hover) !important; color: var(--cl-ink) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed > .sidebar-toggle { position: static; align-self: center; margin: 0 0 6px !important; }
+
+/* marca: simbolo + nome, discreta como o "Claude" do topo */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws {
+  order: -2; display: flex !important; flex-direction: row; align-items: center; gap: 10px;
+  margin: 2px 0 12px !important; padding: 6px 44px 6px 8px !important;
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-mark { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws::before {
+  content: ""; display: block; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px;
+  background: #0B3335 url("/logo-esc-simbolo.svg") center / 20px no-repeat;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-info { display: flex; flex-direction: column; min-width: 0; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-info b {
+  font-family: var(--cl-serif) !important; font-weight: 500 !important; font-size: 19px !important; line-height: 1.1 !important;
+  color: var(--cl-ink) !important; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-info span { color: var(--cl-ink-3) !important; font-size: 11px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed .ws { padding: 0 0 8px !important; justify-content: center; margin-top: 0 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed .ws .ws-info { display: none !important; }
+
+/* botao de destaque no topo (posto pelo JS) */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-novo {
+  order: -1; display: flex; align-items: center; gap: 10px; width: 100%;
+  margin: 0 0 14px; padding: 8px 10px; border-radius: 10px; border: 0; cursor: pointer;
+  background: transparent; color: var(--cl-ink); font: 500 14px/1.2 var(--cl-sans); text-align: left;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-novo .cl-novo-ic {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  background: var(--cl-acento); color: var(--cl-acento-tinta);
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-novo .cl-novo-ic svg { width: 15px; height: 15px; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-novo:hover { background: var(--cl-side-hover); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-novo:hover .cl-novo-ic { background: var(--cl-acento-hover); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed .cl-novo { justify-content: center; padding: 8px 0; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed .cl-novo .cl-novo-txt { display: none; }
+
+/* itens: ordem por area */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-sep { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/"] { order: 1; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/seu-dia"] { order: 2; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/painel-gestor.html"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[data-esc-painel-gestor] { order: 3; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/chat"] { order: 10; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="#aguardando-aprovacao"] { order: 11; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/crm"] { order: 12; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/contatos"] { order: 13; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/intake"] { order: 14; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/comercial"] { order: 15; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/casos"] { order: 20; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/processos"] { order: 21; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/tarefas"] { order: 22; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/agenda"] { order: 23; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/intimacoes"] { order: 24; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/controladoria"] { order: 25; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/operacional"] { order: 26; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/assinatura"] { order: 27; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/financeiro"] { order: 30; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/marketing"] { order: 31; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/resultado-portal"] { order: 32; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/rh"] { order: 33; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[href="/usuarios"] { order: 40; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > .side-user { order: 90; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > .selo { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > .esc-ap-btn, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > .esc-tema-btn { order: 92; }
+
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item {
+  min-height: 34px; margin: 0 0 1px !important; padding: 6px 10px !important; gap: 10px;
+  color: var(--cl-ink) !important; font-size: 14px; font-weight: 400 !important; letter-spacing: 0;
+  background: transparent !important; box-shadow: none !important; border-radius: 8px !important; border: 0 !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item .ico {
+  width: 20px !important; height: 20px !important; background: none !important; box-shadow: none !important; border: 0 !important;
+  color: var(--cl-ink-2) !important; border-radius: 0 !important; opacity: 1;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item .ico svg { width: 17px; height: 17px; stroke-width: 1.5; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item:hover { background: var(--cl-side-hover) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item:hover .ico { color: var(--cl-ink) !important; box-shadow: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active:hover {
+  color: var(--cl-ink) !important; font-weight: 500 !important; background: var(--cl-side-ativo) !important; box-shadow: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active:before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item::after { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active .ico { background: none !important; color: var(--cl-ink) !important; box-shadow: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item .cnt, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item .ry-selo {
+  background: var(--cl-acento) !important; color: var(--cl-acento-tinta) !important; font-weight: 600; box-shadow: none !important;
+}
+/* grupos (rotulo posto pelo JS no 1o item de cada area; clique recolhe a area) */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-grupo {
+  display: flex; align-items: center; gap: 6px; width: 100%; margin: 16px 0 4px; padding: 2px 10px;
+  border: 0; background: none; cursor: pointer; text-align: left;
+  font: 500 12px/1.4 var(--cl-sans); color: var(--cl-ink-3);
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-grupo svg { width: 12px; height: 12px; transition: transform .15s ease; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-grupo[aria-expanded="false"] svg { transform: rotate(-90deg); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-grupo:hover { color: var(--cl-ink); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .nav-item[data-cl-oculto] { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed .cl-grupo { font-size: 0; justify-content: center; margin: 10px 0 4px; padding: 0; height: 1px; background: var(--cl-borda); pointer-events: none; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed .cl-grupo svg { display: none; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar.collapsed .nav-item { padding: 8px 0 !important; justify-content: center; }
+
+/* rodape: a pessoa logada */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .side-user {
+  margin-top: 14px; padding: 10px 8px 4px; border-top: 1px solid var(--cl-borda) !important;
+  background: none !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-av {
+  background: var(--cl-ink) !important; color: var(--cl-bg) !important; border-radius: 50% !important; border: 0 !important;
+  font-family: var(--cl-sans) !important; font-weight: 600 !important; font-size: 13px !important; box-shadow: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-info b { color: var(--cl-ink) !important; font-weight: 500 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-info span { color: var(--cl-ink-3) !important; font-size: 12px !important; text-transform: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-out { background: transparent !important; border-color: var(--cl-borda) !important; color: var(--cl-ink-2) !important; box-shadow: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-out:hover { background: var(--cl-side-hover) !important; color: var(--cl-ink) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-btn, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .esc-tema-btn {
+  border-color: var(--cl-borda) !important; color: var(--cl-ink-2) !important; background: transparent !important; box-shadow: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-btn:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .esc-tema-btn:hover { background: var(--cl-side-hover) !important; color: var(--cl-ink) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-txt small { opacity: 1; color: var(--cl-ink-3); }
+
+/* ------------------------------------------------------------ BARRA DE TOPO */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar {
+  background: var(--cl-bg) !important; background-image: none !important;
+  border: 0 !important; border-bottom: 1px solid transparent !important; box-shadow: none !important; border-radius: 0 !important;
+  margin: 0 !important; padding: 14px 32px 10px !important; gap: 14px; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar::after, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar .tb-left::after, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar .tb-left::before { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar h1 {
+  font-family: var(--cl-serif) !important; font-weight: 500 !important; font-size: 22px !important; line-height: 1.2 !important;
+  letter-spacing: -.01em !important; color: var(--cl-ink) !important; text-shadow: none !important; text-transform: none !important;
+  -webkit-text-fill-color: currentColor !important; background: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar .tb-sub { display: block; margin-top: 2px; color: var(--cl-ink-3) !important; font-family: var(--cl-sans) !important; font-size: 12px !important; font-weight: 400; letter-spacing: 0 !important; text-transform: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar [class*="dot"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar .tb-left > i { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-ask {
+  background: var(--cl-papel) !important; border: 1px solid var(--cl-borda) !important; color: var(--cl-ink-3) !important;
+  box-shadow: var(--cl-sombra) !important; border-radius: 12px !important; font-family: var(--cl-sans) !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-ask:hover { border-color: var(--cl-borda-forte) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-ask i { background: var(--cl-papel-2) !important; color: var(--cl-ink-2) !important; border: 1px solid var(--cl-borda); font-weight: 600 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-alertas { border-right-color: var(--cl-borda) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-al { color: var(--cl-ink-2) !important; border-radius: 8px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-al:hover { background: var(--cl-side-hover) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-al b { background: var(--cl-acento) !important; color: var(--cl-acento-tinta) !important; box-shadow: 0 0 0 2px var(--cl-bg) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-al b.zero { background: var(--vv-sup-3) !important; color: var(--cl-ink-2) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-tema { background: transparent !important; border: 1px solid var(--cl-borda) !important; box-shadow: none !important; border-radius: 10px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-tema button { color: var(--cl-ink-3) !important; border-radius: 7px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-tema button[aria-pressed="true"] { background: var(--cl-side-ativo) !important; color: var(--cl-ink) !important; box-shadow: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn {
+  background: var(--cl-ink) !important; color: var(--cl-bg) !important; box-shadow: none !important; border: 0 !important;
+  border-radius: 10px !important; padding: 8px 12px 8px 14px !important; font-weight: 500 !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn:hover { filter: none !important; opacity: .88; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn * { color: inherit !important; border-color: color-mix(in srgb, var(--cl-bg) 30%, transparent) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-av { background: var(--cl-ink) !important; color: var(--cl-bg) !important; box-shadow: none !important; font-family: var(--cl-sans); font-weight: 600 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-ola { color: var(--cl-ink) !important; font-weight: 500 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-menu, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .esc-ap-pop { background: var(--cl-papel) !important; border: 1px solid var(--cl-borda) !important; box-shadow: var(--cl-sombra-pop) !important; border-radius: 14px !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-menu button:hover { background: var(--cl-papel-2) !important; }
+
+/* titulos com degrade recortado no texto (cravados no bundle) viram tinta solida */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background-clip: text"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="-webkit-text-fill-color: transparent"] {
+  background: none !important; -webkit-text-fill-color: var(--cl-ink) !important; color: var(--cl-ink) !important; text-shadow: none !important;
+}
+
+/* --------------------------------------------- COLUNA CENTRAL DO CONTEUDO */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content { padding: 26px 32px 56px !important; max-width: 1160px; margin-left: auto !important; margin-right: auto !important; width: 100%; box-sizing: border-box; }
+/* telas largas (funil, chat, quadros) usam a largura toda */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content:has(div[style*="flex: 0 0 250px"]), html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content:has(.panel[style*="flex: 0 0 320px"]),
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content:has([draggable="true"]), html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content:has(table[style*="min-width"]) { max-width: none; }
+
+/* ------------------------------------------------------------------ LOGIN */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-page, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-wrap, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login { background: var(--cl-bg) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-hero { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-wrap { grid-template-columns: 1fr !important; display: grid !important; min-height: 100vh; background: var(--cl-bg) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-form-side {
+  background: var(--cl-bg) !important; background-image: none !important;
+  flex: 1 1 100% !important; max-width: none !important; width: 100% !important;
+  display: flex !important; align-items: center; justify-content: center; min-height: 100vh;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card {
+  width: min(420px, calc(100vw - 32px)) !important; max-width: 420px !important;
+  background: var(--cl-papel) !important; background-image: none !important;
+  border: 1px solid var(--cl-borda) !important; border-radius: 18px !important; box-shadow: var(--cl-sombra-pop) !important;
+  padding: 36px 34px 30px !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card::after { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .form-logo { border-radius: 12px !important; background: #0B3335 !important; padding: 8px; box-shadow: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card h2 {
+  font-family: var(--cl-serif) !important; font-weight: 400 !important; font-size: 34px !important; line-height: 1.15 !important;
+  letter-spacing: -.015em !important; color: var(--cl-ink) !important; -webkit-text-fill-color: currentColor !important; background: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .sub, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card p { color: var(--cl-ink-2) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card label { color: var(--cl-ink-2) !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 500 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card input { background: var(--cl-bg) !important; border: 1px solid var(--cl-borda) !important; border-radius: 10px !important; color: var(--cl-ink) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .btn, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card button[type="submit"] {
+  background: var(--cl-ink) !important; color: var(--cl-bg) !important; border: 0 !important; border-radius: 10px !important;
+  box-shadow: none !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .btn:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card button[type="submit"]:hover { opacity: .88; filter: none !important; }
+
+/* ---------------------------------------------------- TELA INICIAL (CLAUDE) */
+/* a abertura original (saudacao com emoji + selo) sai; entra a do JS */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content:has(> .grid-mods) { max-width: 980px; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content:has(> .grid-mods) > div:first-child:not(#cl-inicio) { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content:has(> .grid-mods) > :not(#cl-inicio):not(.grid-mods):not(.cl-mod-titulo) { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio { padding: 7vh 0 10px; text-align: center; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio .cl-marca {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 12px;
+  background: #0B3335 url("/logo-esc-simbolo.svg") center / 28px no-repeat;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio h2 {
+  margin: 0 0 26px !important; font-family: var(--cl-serif) !important; font-weight: 400 !important;
+  font-size: clamp(34px, 4.2vw, 46px) !important; line-height: 1.12 !important; letter-spacing: -.02em !important;
+  color: var(--cl-ink) !important; -webkit-text-fill-color: currentColor !important; background: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa {
+  position: relative; max-width: 680px; margin: 0 auto; text-align: left;
+  background: var(--cl-papel); border: 1px solid var(--cl-borda); border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, .04), 0 6px 24px -12px rgba(20, 20, 19, .12);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-tema="escuro"] #cl-caixa { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .7); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa:focus-within { border-color: var(--cl-borda-forte); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa textarea {
+  display: block; width: 100%; min-height: 64px; max-height: 200px; resize: none; box-sizing: border-box;
+  padding: 18px 20px 6px !important; border: 0 !important; outline: none !important; background: transparent !important;
+  box-shadow: none !important; color: var(--cl-ink) !important; font: 400 16px/1.5 var(--cl-sans) !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa textarea::placeholder { color: var(--cl-ink-3); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa .cl-caixa-pe { display: flex; align-items: center; gap: 8px; padding: 6px 10px 10px 16px; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa .cl-caixa-dica { flex: 1; font: 400 12.5px/1.3 var(--cl-sans); color: var(--cl-ink-3); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa .cl-enviar {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; border: 0; cursor: pointer;
+  background: var(--cl-acento); color: var(--cl-acento-tinta);
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa .cl-enviar:hover { background: var(--cl-acento-hover); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa .cl-enviar[disabled] { opacity: .45; cursor: default; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa .cl-enviar svg { width: 17px; height: 17px; }
+/* sugestoes enquanto digita */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-sug { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; padding: 6px; background: var(--cl-papel); border: 1px solid var(--cl-borda); border-radius: 14px; box-shadow: var(--cl-sombra-pop); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-sug[hidden] { display: none; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-sug button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 9px; cursor: pointer;
+  background: none; color: var(--cl-ink); font: 400 14px/1.3 var(--cl-sans); text-align: left;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-sug button small { margin-left: auto; color: var(--cl-ink-3); font-size: 12px; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-sug button:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-sug button[aria-selected="true"] { background: var(--cl-papel-2); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-sug svg { width: 16px; height: 16px; color: var(--cl-ink-2); flex-shrink: 0; }
+/* chips */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 720px; margin: 16px auto 0; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-chips button {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 10px; cursor: pointer;
+  background: transparent; border: 1px solid var(--cl-borda); color: var(--cl-ink-2); font: 400 13.5px/1.2 var(--cl-sans);
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-chips button:hover { background: var(--cl-papel); color: var(--cl-ink); border-color: var(--cl-borda-forte); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-chips button svg { width: 15px; height: 15px; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-chips button b { font-weight: 600; color: var(--cl-acento-texto); }
+
+/* modulos em lista de cartoes leves */
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .cl-mod-titulo {
+  display: flex; align-items: baseline; justify-content: space-between; margin: 56px 0 12px; padding: 0 2px;
+  font: 500 13px/1.3 var(--cl-sans); color: var(--cl-ink-3);
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods {
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto !important; gap: 10px !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card {
+  position: relative; display: flex !important; flex-direction: column; gap: 4px !important; min-width: 0; min-height: 0 !important; height: auto !important;
+  padding: 14px 16px 14px 52px !important; overflow: hidden !important; opacity: 1 !important; transform: none !important;
+  background: var(--cl-papel) !important; background-image: none !important;
+  border: 1px solid var(--cl-borda) !important; border-radius: 14px !important; box-shadow: none !important;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card:hover { border-color: var(--cl-borda-forte) !important; background: var(--cl-papel) !important; transform: none !important; box-shadow: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card::before {
+  content: "" !important; position: absolute !important; left: 14px !important; top: 14px !important; right: auto !important; bottom: auto !important;
+  width: 26px !important; height: 26px !important; border-radius: 8px !important; display: block !important; opacity: 1 !important; transform: none !important;
+  background: var(--cl-papel-2) !important; box-shadow: inset 0 0 0 1px var(--cl-borda) !important; inset: 14px auto auto 14px !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card::after { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[style*="--cl-ico"]::after {
+  content: "" !important; display: block !important; position: absolute !important; inset: 19px auto auto 19px !important;
+  width: 16px !important; height: 16px !important; border-radius: 0 !important; box-shadow: none !important; opacity: 1 !important; transform: none !important;
+  background: var(--cl-ink-2) !important;
+  -webkit-mask: var(--cl-ico) center / contain no-repeat; mask: var(--cl-ico) center / contain no-repeat;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card h3 {
+  margin: 0 !important; font-family: var(--cl-sans) !important; font-weight: 500 !important; font-size: 15px !important; line-height: 1.3 !important;
+  color: var(--cl-ink) !important; letter-spacing: 0 !important; text-shadow: none !important; text-transform: none !important;
+  -webkit-text-fill-color: currentColor !important; background: none !important;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card p {
+  margin: 0 !important; font-size: 13px !important; line-height: 1.45 !important; color: var(--cl-ink-2) !important;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card .tag-lock { margin-top: 4px; align-self: flex-start; font-size: 11.5px !important; font-weight: 500; color: var(--cl-ink-3) !important; background: none !important; padding: 0 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card.locked { border-style: dashed !important; background: transparent !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card .vv-luz, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card .m-ico, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card [class*="mod-num"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card [class*="head"]:not(h3) { display: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card .cl-num {
+  position: absolute; top: 13px; right: 14px; padding: 2px 8px; border-radius: 999px;
+  background: var(--cl-acento-suave); color: var(--cl-acento-texto); font: 600 12px/1.4 var(--cl-sans);
+}
+@media (max-width: 1100px) { html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 620px) {
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods { grid-template-columns: 1fr !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio { padding-top: 28px; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-chips::-webkit-scrollbar { display: none; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-chips button { flex-shrink: 0; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .cl-mod-titulo { margin-top: 36px; }
+}
+
+/* --------------------------------------------------- MENU NO CELULAR (JS) */
+#cl-menu, #cl-veu { display: none; }
+@media (max-width: 860px) {
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-menu {
+    display: grid; place-items: center; position: fixed; top: 10px; left: 10px; z-index: 70;
+    width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--cl-borda); cursor: pointer;
+    background: var(--cl-papel); color: var(--cl-ink); box-shadow: var(--cl-sombra);
+  }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-menu svg { width: 20px; height: 20px; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-cl-menu="1"] #cl-veu { display: block; position: fixed; inset: 0; z-index: 49; background: rgba(20, 20, 19, .35); }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar { width: min(300px, 86vw) !important; z-index: 60 !important; box-shadow: none !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-cl-menu="1"] .sidebar { transform: none !important; box-shadow: 20px 0 50px rgba(20, 20, 19, .18) !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-cl-menu="1"] #cl-menu { left: auto; right: 10px; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > .sidebar-toggle { display: none !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar { padding: 12px 14px 8px 62px !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar h1 { font-size: 20px !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-ask span { display: block !important; min-width: 0; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content { padding: 16px 16px 72px !important; }
+}
+
+/* celular: topo enxuto como o app do Claude (titulo + busca; o resto fica no menu e no Inicio) */
+@media (max-width: 620px) {
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar { flex-wrap: wrap !important; row-gap: 8px !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar .tb-sub, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-alertas, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-tema, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-ola { display: none !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .esc-topo { flex-wrap: nowrap !important; width: 100% !important; gap: 8px !important; margin: 0 !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-ask { flex: 1 1 auto !important; margin: 0 !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn span, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn > svg:last-child { display: none !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn { padding: 8px 10px !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa .cl-caixa-dica { display: none; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa .cl-caixa-pe { justify-content: flex-end; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio h2 { font-size: 34px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-mods .mod-card, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .cl-grupo svg { transition: none; }
+}
+

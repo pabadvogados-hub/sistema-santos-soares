@@ -1,0 +1,54 @@
+{
+ "etapa_gatilho": "Fechou! Boas-vindas e Documentos",
+ "pausa_seg": 25,
+ "apresentacao_file_id": "",
+ "apresentacao_nome": "APRESENTACAO-ADV-PARTNERS.pdf",
+ "ebook_file_id": "",
+ "ebook_nome": "",
+ "site_url": "",
+ "alerta_telefone": "",
+ "artigos_url": "",
+ "checklist_contratacao": [
+  "Documento oficial com foto (RG ou CNH), frente e verso, ou o arquivo da CNH digital",
+  "CPF, caso o número não conste no documento com foto",
+  "Comprovante de endereço atual (conta de consumo dos últimos 3 meses)",
+  "Seu e-mail, estado civil e profissão (constam no contrato e na procuração)"
+ ],
+ "depoimentos_video_ids_reserva": [],
+ "pipeline_gatilho": 20,
+ "_doc": "Preencher com os dados do escritorio (ids de arquivo no Drive do escritorio, site, WhatsApp de alerta). Vazio = o robo pula o item. O alerta tambem pode vir de TEL_ALERTA_EQUIPE no .env.",
+ "_doc_comercial": "Blocos consulta_especialista, especialistas e mensagens_comerciais: processo comercial da Santos & Soares (POP de 17/06/2026, Juris Hub) trazido para o sistema em 01/12/2026. Fonte unica dos valores e textos para a equipe copiar. O sistema ja le: especialistas (nome citado na confirmacao/lembrete pelo campo Responsavel do card) e mensagens_comerciais > confirmacao_agendamento, confirmacao_reuniao_especialista e resposta_valores (SISTEMA/backend/app/whatsapp/mensagens_padrao.py). Os demais textos (cobranca, lembretes de pagamento/agendamento) nao sao enviados por robo: a cobranca da consulta e manual (ver docs/POP_COMERCIAL_SANTOS_SOARES.md e docs/AJUSTES_CRM_PENDENTES.md). Placeholders entre chaves. Sem emoji, tom institucional. Ao mudar um texto aqui, mude tambem no POP.",
+ "consulta_especialista": {
+  "valor": 550.0,
+  "valor_texto": "R$ 550,00",
+  "forma_pagamento": "PIX",
+  "cobranca_via": "Asaas (link de pagamento com Pix/QR Code) ou chave Pix do escritorio",
+  "vencimento_dias": 1,
+  "descricao_cobranca": "Consulta de analise de viabilidade com advogada especialista - Santos & Soares Advogados",
+  "favorecido": "CRISTIANE DE OLIVEIRA SILVA SOCIEDADE INDIVIDUAL DE ADVOCACIA - CNPJ 55.233.303/0001-46",
+  "chave_pix": "",
+  "primeira_consulta_gratuita": true
+ },
+ "especialistas": [
+  {"chave": "cristiane", "nome": "Dr. João Pedro Silveira Soares", "usuario_id": 1, "cor_agenda": "dourado", "areas": [], "link_agenda": ""},
+  {"chave": "magda", "nome": "Dra. Magda", "usuario_id": 3, "cor_agenda": "azul", "areas": [], "link_agenda": ""},
+  {"chave": "carla", "nome": "Dra. Carla", "usuario_id": 4, "cor_agenda": "verde", "areas": [], "link_agenda": ""}
+ ],
+ "mensagens_comerciais": {
+  "primeiro_contato": "Olá, {nome}. Aqui é da Santos & Soares Advogados. Recebemos o seu contato e agradecemos a confiança.\n\nPara direcionarmos o seu atendimento à profissional certa, poderia nos contar brevemente a sua situação? Se preferir, pode enviar por áudio.",
+  "agendar_atendimento_inicial": "{nome}, para darmos sequência, vamos agendar o seu atendimento inicial. Por gentileza, escolha o melhor dia e horário pelo link: {link_agenda}\n\nFique tranquilo(a): esse primeiro atendimento não tem custo. Eventual custo só existe nas fases seguintes, caso seja necessário avançar, e ele é informado com clareza pela advogada antes de qualquer contratação.",
+  "agendar_atendimento_inicial_sem_link": "{nome}, para darmos sequência, vamos agendar o seu atendimento inicial. Temos disponibilidade em: {opcoes_horario}. Qual opção fica melhor para você?\n\nFique tranquilo(a): esse primeiro atendimento não tem custo. Eventual custo só existe nas fases seguintes, caso seja necessário avançar, e ele é informado com clareza pela advogada antes de qualquer contratação.",
+  "confirmacao_agendamento": "Olá, {nome}. Aqui é da Santos & Soares Advogados.\n\nConfirmamos o seu atendimento:\n\nData: {data} ({dia_semana})\nHorário: {hora}\n{onde}\nCom: {com_quem}\n\nSe possível, traga ou envie antes um documento com foto e os papéis que tiver sobre o assunto. Caso precise remarcar, basta nos avisar por aqui com antecedência.\n\nAtenciosamente,\nEquipe Santos & Soares Advogados",
+  "lembrete_agendar_1": "Olá, {nome}. Passando para lembrar que o seu atendimento inicial ainda não foi agendado. Assim que nos informar o melhor dia e horário, deixamos tudo reservado. Lembramos que esse primeiro atendimento não tem custo.",
+  "lembrete_agendar_2": "{nome}, seguimos à disposição para agendar o seu atendimento. Se preferir conversar mais adiante, é só nos avisar por aqui.",
+  "lembrete_agendar_final": "{nome}, este é o nosso último contato sobre o agendamento. Caso queira retomar, basta responder esta mensagem. Será um prazer atendê-lo(a).\n\nEquipe Santos & Soares Advogados",
+  "cobranca_consulta_pix": "{nome}, conforme conversamos, a consulta de análise de viabilidade do seu caso com a advogada especialista tem o valor de R$ 550,00, com pagamento via Pix.\n\nLink de pagamento (Pix ou QR Code): {link_pagamento}\n\nPor segurança, confira que o favorecido é CRISTIANE DE OLIVEIRA SILVA SOCIEDADE INDIVIDUAL DE ADVOCACIA (CNPJ 55.233.303/0001-46). O escritório não solicita pagamento em nome de outra pessoa ou empresa.\n\nApós o pagamento, por gentileza, envie o comprovante por aqui. Com a confirmação, encaminhamos as agendas das especialistas para você escolher o melhor horário.",
+  "lembrete_pagamento_1": "{nome}, passando para lembrar do pagamento da consulta com a especialista (R$ 550,00 via Pix). O link continua disponível: {link_pagamento}\n\nSe já realizou o pagamento, pedimos a gentileza de enviar o comprovante por aqui.",
+  "lembrete_pagamento_2": "{nome}, a sua consulta com a especialista segue reservada. Caso tenha ficado alguma dúvida sobre o pagamento ou prefira conversar antes, estamos à disposição.",
+  "pagamento_confirmado_boas_vindas": "{nome}, recebemos a confirmação do seu pagamento. Muito obrigado.\n\nVocê acaba de dar um passo importante ao garantir a sua reunião com uma das especialistas da Santos & Soares. É uma honra recebê-lo(a).\n\nA Santos & Soares é um escritório reconhecido em 13 estados do Brasil, com unidades próprias em Portugal e em Barcelona, na Espanha, fruto de mais de 20 anos de história, sede própria e dedicação à excelência no cuidado com cada cliente.\n\nA partir de agora, o seu caso será conduzido com a seriedade e o zelo que a sua confiança merece. Abaixo estão as agendas das nossas especialistas; basta escolher o horário mais conveniente:\n\nDr. João Pedro Soares: {link_agenda_cristiane}\nDra. Magda: {link_agenda_magda}\nDra. Carla: {link_agenda_carla}\n\nSerá um prazer atendê-lo(a).\nEquipe Santos & Soares Advogados",
+  "confirmacao_reuniao_especialista": "Olá, {nome}. Aqui é da Santos & Soares Advogados.\n\nConfirmamos a sua reunião com a {especialista}:\n\nData: {data} ({dia_semana})\nHorário: {hora}\n{onde}\n\nSe possível, envie antes por aqui os documentos que tiver sobre o caso; assim a reunião rende mais. Caso precise remarcar, basta nos avisar com antecedência.\n\nAtenciosamente,\nEquipe Santos & Soares Advogados",
+  "encerramento_sem_retorno": "Olá, {nome}. Como não tivemos retorno, estamos encerrando este atendimento por ora. Caso queira retomar, basta nos chamar por aqui; será um prazer ajudar.\n\nEquipe Santos & Soares Advogados",
+  "resposta_valores": "Esse primeiro atendimento não tem custo. Valores de eventuais fases seguintes são informados pela advogada especialista, com clareza, antes de qualquer contratação.",
+  "aviso_gravacao_presencial": "Para a sua segurança e para a transparência do atendimento, esta reunião será gravada. O arquivo fica guardado de forma sigilosa na pasta do seu atendimento, com acesso restrito à equipe do escritório."
+ }
+}

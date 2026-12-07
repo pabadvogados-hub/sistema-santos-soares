@@ -1,0 +1,283 @@
+# =============================================================================
+# Rotinas automaticas do Sistema Santos & Soares
+# Rodam com o MESMO usuario do servico (escsistema), para o banco SQLite nunca ficar
+# com arquivo de dono diferente.
+#
+# Instalar:   crontab -u escsistema /opt/escritorio/deploy/crontab.txt   (SUBSTITUI o atual)
+# Conferir:   crontab -u escsistema -l
+#
+# Regra: cada rotina so deve ser LIGADA (sem o # na frente) depois que a integracao
+# dela estiver configurada no config/.env e testada a mao com --simular/sem --enviar.
+# As linhas comentadas abaixo estao prontas, so tirar o #.
+#
+# Logs em /var/log/escritorio/*.log   |   travas em /tmp/esc-*.lock (flock evita rodar dobrado)
+# Horario: o da VPS. Ajuste o fuso: timedatectl set-timezone America/Sao_Paulo
+# =============================================================================
+SHELL=/bin/bash
+R=/opt/escritorio
+PY=/opt/escritorio/venv/bin/python
+ESC_CONFIG_ENV=/opt/escritorio/config/.env
+
+# ---------- BASICO (ligado desde o primeiro dia) ----------
+# backup do banco 3h (guarda 14 dias)
+0 3 * * *  $R/backup_db.sh >> /var/log/escritorio/backup.log 2>&1
+# vigia geral das automacoes (avisa se alguma rotina parou)
+# transcricao das ligacoes feitas pela plataforma
+* * * * *  cd $R && flock -n /tmp/esc-ligacoes.lock $PY transcrever_ligacoes.py >> /var/log/escritorio/ligacoes.log 2>&1
+# motor de fluxos do CRM (chama a API local com o CRON_TOKEN do config/.env). Manda mensagem a lead/cliente:
+# 10h e 18h de Brasilia (o 13,21 herdado era UTC; com o fuso America/Sao_Paulo saia mensagem as 21h)
+# le SO a linha do CRON_TOKEN: dar "source" no .env inteiro executa valores com espaco/| como comando
+0 10,18 * * *  T=$(sed -n 's/^CRON_TOKEN=//p' $ESC_CONFIG_ENV | tr -d '\r') && curl -s -X POST http://127.0.0.1:8000/api/atendimento/fluxos/processar -H "Content-Type: application/json" -d "{\"token\":\"$T\"}" >> /var/log/escritorio/fluxos.log 2>&1
+
+# ---------- ATENDIMENTO / COMERCIAL (ligar com o WhatsApp conectado) ----------
+#*/2 * * * *  cd $R && flock -n /tmp/esc-lead-quente.lock $PY SYNC/lead_quente_tarefa.py --enviar >> /var/log/escritorio/lead-quente.log 2>&1
+#*/5 8-21 * * *  cd $R && flock -n /tmp/esc-alarme.lock $PY SYNC/alarme_qualificado.py --enviar >> /var/log/escritorio/alarme.log 2>&1
+#0 10,13,16,19 * * *  cd $R && flock -n /tmp/esc-quentes.lock $PY SYNC/fluxo_quentes_esc.py --enviar >> /var/log/escritorio/quentes.log 2>&1
+#5 10 * * *  cd $R && flock -n /tmp/esc-fechamento.lock $PY SYNC/fluxo_fechamento_esc.py --enviar >> /var/log/escritorio/fechamento.log 2>&1
+#*/15 9-17 * * 1-5  cd $R && flock -w 600 /tmp/esc-fluxo-saiu.lock $PY SYNC/fluxo_saiu_esc.py --enviar >> /var/log/escritorio/fluxo-saiu.log 2>&1
+#*/10 8-21 * * *  cd $R && flock -w 600 /tmp/esc-fluxo-saiu.lock $PY SYNC/fluxo_saiu_esc.py --varrer >> /var/log/escritorio/fluxo-saiu.log 2>&1
+#0 18 * * 1-5  cd $R && flock -w 600 /tmp/esc-fluxo-saiu.lock $PY SYNC/fluxo_saiu_esc.py --resumo >> /var/log/escritorio/fluxo-saiu.log 2>&1
+#30 13 * * *  cd $R && $PY SYNC/termometro_leads.py >> /var/log/escritorio/termometro.log 2>&1
+#0 14 * * 1-5  cd $R && flock -n /tmp/esc-aferido.lock $PY SYNC/termometro_tarefa.py --enviar >> /var/log/escritorio/termometro.log 2>&1
+#*/20 8-20 * * *  cd $R && flock -n /tmp/esc-com-baixa.lock $PY SYNC/comercial.py --baixa --enviar >> /var/log/escritorio/comercial.log 2>&1
+#0 18 * * 1-5  cd $R && $PY SYNC/comercial.py --painel --enviar >> /var/log/escritorio/comercial.log 2>&1
+#* * * * *  cd $R && flock -n /tmp/esc-crm-dona.lock $PY -W ignore SYNC/crm_dona.py --novos >> /var/log/escritorio/crm-dona.log 2>&1
+#*/10 8-20 * * 1-6  cd $R && flock -n /tmp/esc-pos-ligacao.lock $PY SYNC/pos_ligacao.py --aplicar >> /var/log/escritorio/pos-ligacao.log 2>&1
+#*/15 8-21 * * 1-6  cd $R/SYNC && flock -n /tmp/esc-card-lig.lock $PY card_apos_ligacao.py --aplicar >> /var/log/escritorio/card-ligacao.log 2>&1
+#20 4 * * *  cd $R && $PY SYNC/fotos_contatos.py >> /var/log/escritorio/fotos-contatos.log 2>&1
+
+# ---------- MARKETING (ligar com o Meta configurado) ----------
+#17 * * * *  cd $R && flock -n /tmp/esc-capi.lock $PY SYNC/capi_meta.py --enviar >> /var/log/escritorio/capi-meta.log 2>&1
+#* * * * *  cd $R && flock -n /tmp/esc-estudio.lock $PY SYNC/estudio_conteudo.py >> /var/log/escritorio/estudio.log 2>&1
+#*/5 * * * *  cd $R && flock -n /tmp/esc-carrossel.lock $PY SYNC/render_carrossel.py --todas >> /var/log/escritorio/carrossel.log 2>&1
+
+# ---------- CONTRATACAO (ligar com ZapSign + Google configurados) ----------
+#*/30 7-22 * * *  cd $R && flock -n /tmp/esc-contratacao.lock $PY SYNC/contratacao_watcher.py --executar >> /var/log/escritorio/contratacao.log 2>&1
+#0 8,13,19 * * *  cd $R && $PY SYNC/cobranca_assinatura.py --enroll-etapa --enviar >> /var/log/escritorio/cobranca-assinatura.log 2>&1
+#2,12,22,32,42,52 9-19 * * 1-5  cd $R/SYNC && flock -n /tmp/esc-vigia-assinatura.lock $PY -W ignore vigia_assinatura.py --aplicar >> /var/log/escritorio/vigia-assinatura.log 2>&1
+# varredura dos documentos que o cliente mandou: confere com o checklist da area, arquiva no Drive e, quando
+# completa, leva o card para a Producao (rodar ANTES da cobranca de documentos). Teste a mao sem --executar.
+#0 10 * * 1-5  cd $R && flock -n /tmp/esc-varredura.lock $PY SYNC/varredura_provas.py --executar >> /var/log/escritorio/varredura-provas.log 2>&1
+#30 14 * * 1-5  cd $R && flock -n /tmp/esc-varredura.lock $PY SYNC/varredura_provas.py --executar >> /var/log/escritorio/varredura-provas.log 2>&1
+#30 18 * * 1-5  cd $R && flock -n /tmp/esc-varredura.lock $PY SYNC/varredura_provas.py --executar >> /var/log/escritorio/varredura-provas.log 2>&1
+# cobranca de documentos: so dia util (fala com cliente) e com a MESMA trava da varredura (as duas gravam
+# cobranca_documentos_fila.json; varredura demorada + cobranca ao mesmo tempo = toque perdido e repetido)
+#30 10 * * 1-5  cd $R && flock -w 1800 /tmp/esc-varredura.lock $PY SYNC/cobranca_documentos.py --enviar >> /var/log/escritorio/cobranca-documentos.log 2>&1
+#26 9,14,19 * * *  cd $R/SYNC && flock -n /tmp/esc-assinados.lock $PY sync_assinados.py --aplicar >> /var/log/escritorio/assinados.log 2>&1
+#0 9 * * 1-5  cd $R && flock -n /tmp/esc-quadro-contr.lock $PY SYNC/quadro_contratacao.py --enviar >> /var/log/escritorio/quadro-contratacao.log 2>&1
+
+# ---------- PRODUCAO DE PECAS / OPERACIONAL (ligar com Claude + Drive + publicacoes) ----------
+#*/2 * * * *  cd $R && flock -n /tmp/esc-pecas-agente.lock $PY SYNC/pecas_agente.py >> /var/log/escritorio/pecas-agente.log 2>&1
+#* * * * *  cd $R && flock -n /tmp/esc-operador.lock $PY SYNC/operador_agente.py >> /var/log/escritorio/operador.log 2>&1
+#0 9,15 * * *  cd $R && flock -n /tmp/esc-producao.lock $PY SYNC/producao_watcher.py --executar >> /var/log/escritorio/producao.log 2>&1
+#*/5 7-21 * * *  cd $R && flock -n /tmp/esc-aviso-producao.lock $PY SYNC/aviso_producao.py --enviar >> /var/log/escritorio/aviso-producao.log 2>&1
+#3,23,43 8-20 * * 1-5  cd $R/SISTEMA/backend && flock -n /tmp/esc-distribuicao.lock $PY $R/SYNC/vigia_distribuicao.py --aplicar >> /var/log/escritorio/distribuicao.log 2>&1
+#10 7,13 * * 1-5  cd $R/SYNC && $PY tarefas_conferir.py >> /var/log/escritorio/tarefas-conferir.log 2>&1
+#*/5 7-20 * * 1-6  cd $R/SYNC && flock -n /tmp/esc-avisos.lock $PY avisos_agendados.py --enviar >> /var/log/escritorio/avisos-agendados.log 2>&1
+
+# ---------- PRAZOS PELO DJEN (OAB/RS 126.126; ligar com Google Agenda configurado) ----------
+# testar antes a mao, sem --enviar (so simula). Le o DJEN pela OAB (PRAZOS_OABS), grava o prazo (tela Controladoria > Prazos do DJEN;
+# com SISTEMA_JURIDICO=nenhum nada sai para sistema externo),
+# evento no Google Agenda no vencimento interno e manda o resumo do dia. Nao duplica (estado em PRAZOS_ESTADO_DB).
+#30 7 * * 1-5  cd $R && flock -n /tmp/esc-prazos-djen.lock $PY SYNC/prazos_djen_diario.py --enviar >> /var/log/escritorio/prazos-djen.log 2>&1
+# segunda leitura do dia (a API do DJEN as vezes entrega atrasado), sem repetir o resumo
+#0 18 * * 1-5  cd $R && flock -n /tmp/esc-prazos-djen.lock $PY SYNC/prazos_djen_diario.py --enviar --sem-resumo >> /var/log/escritorio/prazos-djen.log 2>&1
+
+# ---------- AGENDA / AUDIENCIAS ----------
+#50 6 * * *  cd $R/SISTEMA/backend && flock -n /tmp/esc-audiencias.lock $PY $R/audiencias_vigia.py --aplicar >> /var/log/escritorio/audiencias.log 2>&1
+#0 13 * * 5  cd $R/SISTEMA/backend && $PY $R/relatorio_audiencias_semana.py --enviar >> /var/log/escritorio/relatorio-audiencias.log 2>&1
+#0 7 * * *  cd $R/SISTEMA/backend && $PY $R/lembretes_compromisso.py >> /var/log/escritorio/lembretes.log 2>&1
+
+# ---------- PORTAL DO CLIENTE ----------
+#*/5 * * * *  cd $R && flock -n /tmp/esc-vigia-portal.lock $PY SYNC/vigia_portal.py >> /var/log/escritorio/vigia-portal.log 2>&1
+#40 9 * * 1-5  cd $R && flock -n /tmp/esc-regua-portal.lock $PY SYNC/regua_portal.py --enviar --limite 12 >> /var/log/escritorio/portal.log 2>&1
+#20 11 * * *  cd $R && $PY SYNC/convite_nps_portal.py --enviar >> /var/log/escritorio/portal.log 2>&1
+
+# ---------- FINANCEIRO (ligar so depois de configurar o .env e simular sem --executar) ----------
+# aviso no WhatsApp quando entra tarefa para o financeiro (papel 'financeiro' da equipe.json).
+# Na 1a execucao sela o que ja existe (nao avisa retroativo); corte opcional AVISO_FIN_DESDE=AAAA-MM-DD.
+#*/10 7-21 * * *  cd $R && flock -n /tmp/esc-aviso-fin.lock $PY SYNC/avisar_tarefa_financeiro.py --executar >> /var/log/escritorio/aviso-financeiro.log 2>&1
+# nota fiscal depois de pago + envio ao cliente. So emite com FIN_NF_AUTO_ATIVO=1, FIN_NF_SERVICO e o
+# corte FIN_NF_DESDE=AAAA-MM-DD (lancamento pago antes do corte nunca gera nota).
+#*/30 7-21 * * *  cd $R && flock -n /tmp/esc-fin-nf.lock $PY SYNC/fin_nf_auto.py --executar >> /var/log/escritorio/fin-nf.log 2>&1
+
+# ---------- TAREFAS DE ROTINA (recorrentes; gera so as do dia, nunca retroativo) ----------
+#0 6 * * *  cd $R/SISTEMA/backend && flock -n /tmp/esc-rotinas.lock $PY -m app.tarefas_rotina gerar >> /var/log/escritorio/tarefas-rotina.log 2>&1
+
+# #############################################################################
+# ROTINAS GENERICAS PORTADAS EM 01/12/2026 (grupos A-D). Todas comentadas: ligar uma a uma,
+# depois de rodar a mao sem a flag de envio. Variaveis em config/.env.example (fim do arquivo).
+# #############################################################################
+
+# =============================================================================
+# GRUPO A: leads e follow-up comercial (portado do sistema-base em 01/12/2026)
+# Linhas para JUNTAR ao deploy/crontab.txt, no bloco "ATENDIMENTO / COMERCIAL".
+# Todas comentadas: so ligar depois de rodar a mao, sem --enviar/--aplicar (simulacao), e conferir.
+# Mesmas variaveis do crontab.txt: R=/opt/escritorio  PY=/opt/escritorio/venv/bin/python
+# =============================================================================
+
+# Relatorio dos leads no vacuo (lead falou por ultimo, ninguem respondeu), para a SDR/equipe.
+# Nao usa IA, nao fala com lead. Dia util 8h40 (pega a noite e, na segunda, o fim de semana) e 13h40.
+# Destino: RELATORIO_VACUO_DESTINO (ou TEL_ALERTA_EQUIPE). Janela padrao: ultimas 72h (VACUO_HORAS_PADRAO).
+#40 8,13 * * 1-5  cd $R && flock -n /tmp/esc-vacuo.lock $PY SYNC/varredura_sem_resposta.py --enviar >> /var/log/escritorio/vacuo.log 2>&1
+
+# Fila dos qualificados ("Aguardando a Dra." nos quadros das areas) vira tarefa do dia, do mais antigo
+# para o mais novo, em porcoes por pessoa (FILA_QUENTES_POR_DIA). Uma tarefa por lead, nao duplica.
+# Quem recebe: FILA_QUENTES_USUARIOS (ids) > VENDEDORES_EMAILS > TAREFA_RESPONSAVEL_EMAIL > titular.
+#0 7 * * 1-5  cd $R && flock -n /tmp/esc-fila-qualif.lock $PY SYNC/fila_quentes_tarefas.py --aplicar >> /var/log/escritorio/fila-qualificados.log 2>&1
+
+# Avisos da regua de reaquecimento (depende do SYNC/fluxo_quentes_esc.py ligado).
+# Parcial: so quem respondeu desde o ultimo aviso, com sugestao de resposta (Claude Code do servidor,
+# ESC_CLAUDE_BIN). Sem novidade nao manda nada. Destino: QUENTES_AVISO_TEL (ou TEL_ALERTA_EQUIPE).
+# Obs.: o lead_quente_tarefa.py ja abre TAREFA para cada resposta; ligar este parcial so se a equipe
+# quiser TAMBEM o aviso no WhatsApp.
+#15,45 8-20 * * *  cd $R && flock -n /tmp/esc-reaquec-rel.lock $PY SYNC/relatorio_reaquecimento.py --parcial --enviar >> /var/log/escritorio/reaquecimento.log 2>&1
+# Fechamento do dia da regua
+#5 20 * * *  cd $R && flock -n /tmp/esc-reaquec-rel.lock $PY SYNC/relatorio_reaquecimento.py --fechamento --enviar >> /var/log/escritorio/reaquecimento.log 2>&1
+
+# SEM CRON (rodar a mao, sempre primeiro sem --enviar/--executar):
+#   SYNC/recuperar_vacuo.py --desde AAAA-MM-DD [--ate AAAA-MM-DD] [--enviar]
+#       depois de uma queda do atendimento automatico: retoma quem nunca recebeu resposta.
+#   SYNC/ultimo_contato.py --cards ID1,ID2 [--executar]
+#       mensagem de encerramento para cards de Contratacao > "Ligação: lembrete de documentos" escolhidos
+#       pela equipe; a perda acontece no dia seguinte pelo contratacao_watcher.py (fase_perda).
+
+
+# =============================================================================
+# Rotinas do GRUPO B (qualidade, monitoramento e relatorios) - linhas PRONTAS PARA COLAR
+# no deploy/crontab.txt (mesmo cabecalho: R, PY, ESC_CONFIG_ENV, usuario escsistema).
+# Todas comentadas: ligar (tirar o #) so depois de rodar a mao sem a flag de envio.
+# Variaveis novas: docs/ENV_grupo_b.md. Base comum dos scripts: SYNC/qualidade_base.py.
+# Horarios em America/Sao_Paulo (timedatectl set-timezone America/Sao_Paulo): a sentinela
+# compara o horario do cron com o relogio de Brasilia.
+# =============================================================================
+
+# ---------- BASICO (entra no lugar do comentario "vigia geral das automacoes" do crontab.txt) ----------
+# Sentinela: confere backend, servico, cron, cada rotina ATIVA do crontab (frescor do log e Traceback),
+# WhatsApp, Google, Asaas, backup e disco. Fala so quando quebra e quando volta. Teste a mao:
+#   $PY SYNC/sentinela_automacoes.py --rotinas      (lista o que vai vigiar)
+#   $PY SYNC/sentinela_automacoes.py                (simula: so o que e local, nao envia)
+#   $PY SYNC/sentinela_automacoes.py --enviar --teste   (1a vez: manda a mensagem de "ativada")
+#*/30 * * * *  cd $R && flock -n /tmp/esc-sentinela.lock $PY SYNC/sentinela_automacoes.py --enviar >> /var/log/escritorio/sentinela.log 2>&1
+
+# Coluna fantasma: card em coluna que nao existe no quadro volta para a coluna de onde veio (trilha do
+# board). Nao fala com cliente: pode rodar o dia inteiro. Minutos quebrados de proposito (as esteiras
+# pesadas rodam em :00 e :30 e disputa de escrita no SQLite da "database is locked").
+#7,17,27,37,47,57 * * * *  cd $R && flock -n /tmp/esc-coluna-fantasma.lock $PY -W ignore SYNC/vigia_coluna_fantasma.py --aplicar >> /var/log/escritorio/coluna-fantasma.log 2>&1
+
+# Backup do banco com aviso de falha (SUBSTITUI a linha do backup_db.sh do BASICO, se quiser o aviso
+# imediato + tarefa urgente para a titular quando o backup falhar; com GIT_BACKUP_LOG=/var/log/escritorio/backup.log)
+#0 3 * * *  ($R/backup_db.sh >> /var/log/escritorio/backup.log 2>&1 && $PY $R/SYNC/alerta_git_backup.py ok || $PY $R/SYNC/alerta_git_backup.py falha "backup_db.sh terminou com erro") >> /var/log/escritorio/alerta-backup.log 2>&1
+
+# ---------- RELATORIOS PARA A TITULAR ----------
+# Relatorio diario dos fluxos (contratacao, assinatura, documentos, producao, revisao, protocolo, regua dos
+# quentes, midia do Meta, distribuicao). substituiu a antiga linha "relatorio_fluxos.py --enviar" (7h30) do
+# crontab.txt: o relatorio_fluxos.py era de outro produto e nao faz parte deste sistema.
+#45 7 * * 1-5  cd $R && flock -n /tmp/esc-relatorio-diario.lock $PY SYNC/relatorio_diario.py --enviar >> /var/log/escritorio/relatorio-diario.log 2>&1
+
+# Qualidade das ligacoes pelo WhatsApp do dia (so le banco e log do nginx). Pula fim de semana, feriado e
+# RECESSO_EQUIPE; dia sem ligacao nao manda nada. O usuario escsistema precisa ler /var/log/nginx/*access*.log
+# (grupo adm) para a parte "ligacoes que nao sairam"; sem leitura, essa linha so some do relatorio.
+#0 19 * * 1-5  cd $R && $PY SYNC/relatorio_qualidade_ligacoes.py --enviar >> /var/log/escritorio/qualidade-ligacoes.log 2>&1
+
+# ---------- TERMOMETRO DAS 14H: ESCOLHER UM DOS DOIS (nunca os dois) ----------
+# (a) PADRAO, ja no crontab.txt: termometro_tarefa.py --enviar (14h). Ele chama o relatorio_leads_aferido.py
+#     (portado agora: le a trilha de cada lead com IA e reparte entre os VENDEDORES) e abre uma tarefa por
+#     vendedor. Falta so preencher USUARIOS no termometro_tarefa.py com os vendedores do .env.
+#     Sem tarefas, o aferido tambem pode mandar o texto inteiro pelo WhatsApp:
+#0 14 * * 1-5  cd $R && flock -n /tmp/esc-aferido.lock $PY SYNC/relatorio_leads_aferido.py --enviar >> /var/log/escritorio/termometro.log 2>&1
+# (b) SIMPLES, sem IA e sem custo: so a lista do termometro para a titular.
+#0 14 * * 1-5  cd $R && flock -n /tmp/esc-aferido.lock $PY SYNC/relatorio_termometro.py --enviar >> /var/log/escritorio/termometro.log 2>&1
+
+# ---------- SEM CRON ----------
+# painel_fluxos.py           consulta a mao (python SYNC/painel_fluxos.py [--dados]); o relatorio_diario usa.
+# alerta_git_backup.py       chamado pelo proprio script de backup (ok | falha "motivo" | aviso "motivo").
+
+# =============================================================================
+# Grupo C (documentos, Drive, contratos, processos e fiscal): linhas para juntar ao deploy/crontab.txt
+# Todas COMENTADAS. Ligar so depois de configurar o config/.env (ver docs/ENV_grupo_c.md) e rodar
+# a mao sem a flag de execucao (simulacao). Usam as mesmas variaveis R, PY e os logs em
+# /var/log/escritorio/ do crontab.txt.
+# =============================================================================
+
+# ---------- CONTRATACAO (ligar com o WhatsApp D-API conectado) ----------
+# Lembrete diario (1 por dia, ate 5) para quem esta na coluna "Documentos" dos quadros de AREA
+# (Familia, Imobiliario, Civel, Trabalhista, Previdenciario). O quadro Contratacao (20) fica com o
+# contratacao_watcher. So envia em dia util, das 9h as 19h (COBRANCA_DOCS_JANELA). Card com IA
+# desligada (atendimento manual) nao recebe nada. Depois do 5o toque avisa TEL_ALERTA_EQUIPE.
+#0 10 * * 1-5  cd $R && flock -n /tmp/esc-docs-contrato.lock $PY SYNC/cobranca_docs_contrato.py --enviar >> /var/log/escritorio/cobranca-docs-contrato.log 2>&1
+
+# Relatorios so de leitura (nao movem card nem mandam mensagem). Opcionais: o resultado fica no log.
+# Triagem do quadro Contratacao: quem anda sozinho, quem esta a uma coisa de mudar de fase.
+#30 8 * * 1-5  cd $R && $PY SYNC/triagem_contratacao.py >> /var/log/escritorio/triagem-contratacao.log 2>&1
+# Varredura semanal de documento no ZapSign sem telefone/e-mail (cliente nunca avisado) ou aberto 3+ vezes.
+#0 8 * * 1  cd $R && $PY SYNC/varredura_assinatura_muda.py >> /var/log/escritorio/assinatura-muda.log 2>&1
+
+# ---------- PORTAL DO CLIENTE ----------
+# Transitou e o cliente perguntou no Portal: abre tarefa ATUALIZAR CLIENTE (papel TAREFA_SENTENCA_PAPEL)
+# e grava como atualizacao a tarefa concluida (libera o assistente do Portal a explicar o resultado).
+# Consulta os andamentos pelo SYNC (SNC_API_URL); sem o SYNC configurado, nao abre nada.
+#*/30 8-19 * * 1-5  cd $R && flock -n /tmp/esc-sentenca-aviso.lock $PY SYNC/tarefa_sentenca_aviso.py --executar >> /var/log/escritorio/sentenca-aviso.log 2>&1
+
+# ---------- FISCAL DOS FLUXOS ----------
+# Relatorio do dia como TAREFA para a dona das tarefas (FISCAL_PAPEL), so em dia util, as 11h.
+# Nao conserta nada e nao manda mensagem. Uma tarefa por dia (idempotente).
+#0 11 * * 1-5  cd $R && flock -n /tmp/esc-fiscal.lock $PY SYNC/fiscal_diario.py --entregar >> /var/log/escritorio/fiscal.log 2>&1
+
+# ---------- SEM CRON (bibliotecas e ferramentas de uso manual) ----------
+# transcricao_drive.py ......... biblioteca (contratacao_watcher, producao_watcher, checklist_documentos)
+# organizador_drive.py ......... biblioteca de arquivamento por subpasta/PDF (autoteste: --simular)
+# guarda_cobranca.py ........... biblioteca: pode_enviar(telefone, texto) antes de cada toque de cobranca
+# subir_para_drive.py .......... manual: --arquivo X --pasta <id|VARIAVEL> [--simular]
+# limpar_pastas_duplicadas_drive.py  manual: --nome "CLIENTE" --fica <id> [--aplicar]
+# limpar_processos_duplicados.py     manual: --detectar | --par FICA:APAGA [--aplicar]
+
+# =============================================================================
+# GRUPO D: backups fora da VPS, saude do WhatsApp/cadastro, Portal do Cliente e cerebro dos agentes
+# (portado do sistema-base em 01/12/2026)
+# Linhas para JUNTAR ao deploy/crontab.txt. Todas comentadas: so ligar depois de rodar a mao em
+# simulacao (--simular, ou sem --aplicar/--enviar) e conferir a saida.
+# Mesmas variaveis do crontab.txt: R=/opt/escritorio  PY=/opt/escritorio/venv/bin/python
+# Variaveis novas: docs/ENV_grupo_d.md
+# =============================================================================
+
+# ---------- BACKUP (bloco BASICO; o backup_db.sh das 3h ja existe e vem antes) ----------
+# Pre-requisitos: openssl e git na VPS; senha do cofre em config/.cofre_pass (chmod 600, guardar copia
+# FORA da VPS); token do Google em config/token.json (ou GOOGLE_TOKEN_BACKUP). Testar com --simular.
+# 03:20 sobe o backup do banco (sistema_esc_*.db.gz, SEM cifra) para o Drive e grava backups/.ultimo_envio_drive
+#        (a sentinela pode vigiar a idade desse arquivo). Se o Drive nao for so do escritorio, deixe desligado
+#        e fique so com o cofre (cifrado).
+#20 3 * * *  cd $R && flock -n /tmp/esc-backup-drive.lock $PY backup_para_drive.py >> /var/log/escritorio/backup-drive.log 2>&1
+# 03:30 cofre: segredos (config/.env, *.json) + copia do banco, CIFRADO, para a pasta do cofre no Drive (guarda 14)
+#30 3 * * *  cd $R && flock -n /tmp/esc-cofre.lock $PY backup_cofre.py >> /var/log/escritorio/backup-cofre.log 2>&1
+# 03:40 codigo: git bundle de /opt/escritorio (+ BACKUP_CODIGO_EXTRAS), cifrado, para o cofre (14 no Drive, 3 local)
+#40 3 * * *  cd $R && flock -n /tmp/esc-backup-codigo.lock $PY backup_codigo.py >> /var/log/escritorio/backup-codigo.log 2>&1
+# 03:50 documentos do RH (RH_ARQUIVOS_DIR), cifrados, para o cofre (14 no Drive, 3 local). Sem arquivo = nao faz nada.
+#50 3 * * *  cd $R && flock -n /tmp/esc-backup-rh.lock $PY backup_rh.py >> /var/log/escritorio/backup-rh.log 2>&1
+# 20h dia util: CSV das intimacoes conferidas do dia (backups/conferidas) + copia no Drive (CONFERIDAS_DRIVE_CAMINHO).
+# Fim de semana/feriado nao roda; a execucao seguinte cobre os dias sem backup.
+#0 20 * * 1-5  cd $R/SISTEMA/backend && flock -n /tmp/esc-backup-conferidas.lock $PY $R/backup_conferidas.py >> /var/log/escritorio/backup-conferidas.log 2>&1
+
+# ---------- WHATSAPP / CADASTRO (ligar com o WhatsApp conectado) ----------
+# De hora em hora: junta conversas-fantasma "@lid" na conversa real usando o mapa wa_lid_map que o
+# proprio webhook grava. Sem consulta externa. So conversas mexidas nos ultimos 4 dias.
+#17 * * * *  cd $R && flock -n /tmp/esc-lid.lock $PY reconciliar_lid.py --dias 4 --aplicar >> /var/log/escritorio/reconciliar-lid.log 2>&1
+# Domingo 4h30: junta cards duplicados do mesmo numero (ultimos 8 digitos). Nomes diferentes no mesmo
+# numero NUNCA sao juntados sozinhos (saem no log para conferencia).
+#30 4 * * 0  cd $R && flock -n /tmp/esc-lid.lock $PY merge_duplicatas.py --aplicar >> /var/log/escritorio/merge-duplicatas.log 2>&1
+# 2x por hora em horario de expediente: completa o cadastro do cliente (jur_clientes) com o telefone,
+# e-mail e nome do card da Contratacao/Producao. Nunca troca valor valido; CPF nunca e inventado.
+# Duplicidade de cadastro avisada uma vez (CADASTRO_AVISO_TEL ou TEL_ALERTA_EQUIPE).
+#11,41 8-21 * * *  cd $R && flock -n /tmp/esc-cadastro.lock $PY SYNC/corrigir_cadastro_cliente.py --aplicar >> /var/log/escritorio/cadastro.log 2>&1
+
+# ---------- PORTAL DO CLIENTE ----------
+# Trilha O: boas-vindas a quem entrou em "Assinado" (quadro Contratacao) + o Portal por dentro 20 min depois.
+# Sem janela de horario (porta de entrada). Videos opcionais (PORTAL_VIDEOS_URL + TRILHA_O_VIDEO_*).
+#*/5 * * * *  cd $R && flock -n /tmp/esc-trilha-o.lock $PY SYNC/onboarding_trilha_o.py --enviar >> /var/log/escritorio/portal.log 2>&1
+# Domingo 4h: aquece os resumos de IA dos processos do portal (so gasta token em processo que andou).
+#0 4 * * 0  cd $R && flock -n /tmp/esc-aquecer.lock $PY aquecer_resumos.py >> /var/log/escritorio/aquecer-resumos.log 2>&1
+
+# ---------- AGENTES ----------
+# 5h10: reindexa o cerebro dos agentes (cerebro/cerebro_agentes.json + extras/*.json + documentos/<area>/*.md).
+# Troca atomica do cerebro/cerebro.db. Tambem pode rodar a mao logo depois de salvar um POP/tese novo.
+#10 5 * * *  cd $R && flock -n /tmp/esc-cerebro.lock $PY SYNC/cerebro_indexar.py >> /var/log/escritorio/cerebro.log 2>&1

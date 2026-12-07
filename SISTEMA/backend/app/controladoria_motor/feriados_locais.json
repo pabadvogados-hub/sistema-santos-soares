@@ -1,0 +1,509 @@
+{
+ "_doc": "Feriados estaduais e por comarca usados pelo motor geral (feriados.py). Editavel pela controladoria sem deploy. Datas fixas no formato MM-DD. Chave UF ou \"UF:comarca\" (comarca normalizada sem acento, minuscula). Os calendarios por TRIBUNAL (TJMG, TRT3, TRF6, TJSP, TRT2, TRF3) ficam em TRIBUNAIS e sao usados pela rotina de prazos do DJEN (controladoria_motor/prazos_tribunal.py).",
+ "UF": {
+  "SP": [
+   "07-09"
+  ]
+ },
+ "COMARCA": {
+  "SP:sao paulo": [
+   "01-25"
+  ]
+ },
+ "_doc_datas": "DATAS: feriado de um ano so (adiamento ou suspensao por ato do tribunal), chave UF ou \"UF:comarca\", data ISO AAAA-MM-DD -> descricao com a normativa que a sustenta.",
+ "DATAS": {
+  "SP:sao paulo": {
+   "2026-06-04": "Corpus Christi, feriado municipal de Sao Paulo (Lei Mun. SP 14.485/2007); sem expediente no TJSP (Prov. CSM 2.813/2025, art. 1), TRT2 sede (Portaria GP 50/2025, Anexo) e TRF3/JF SP (Portaria CATRF3R 48/2025 e CJF3R 764/2025, art. 1)"
+  }
+ },
+ "_doc_ferias": "FERIAS_EQUIPE: recesso/ferias coletivas da equipe {inicio, fim, descricao} (AAAA-MM-DD). As etapas internas que cairiam no periodo sao empurradas para depois da volta; o fatal nunca muda.",
+ "FERIAS_EQUIPE": [],
+ "_doc_tribunais": "TRIBUNAIS: calendario forense por tribunal, SO com fonte oficial conferida. 'lei_fixos' (MM-DD), 'lei_faixas' ([MM-DD, MM-DD, nome]) e 'lei_pascoa' (dias em relacao ao Domingo de Pascoa) valem TODO ano; 'anos' -> {AAAA: {fonte, datas: {AAAA-MM-DD: descricao}}} vale so naquele ano (ato anual do tribunal); 'comarcas' -> {comarca: {fonte, anos: {...}}}. Ano sem calendario carregado = so feriado nacional + suspensao 20/12-20/01, e o prazo sai com AVISO para conferir. Na duvida NAO cadastre: feriado falso empurra o vencimento para frente. Conferido em 25/11/2026. TJSP/TRT2/TRF3 (escritorio em Sao Paulo/SP) conferidos em 01/12/2026; '_aviso' em cada tribunal lista o que ficou de fora de proposito.",
+ "TRIBUNAIS": {
+  "TJMG": {
+   "fonte": "Portaria Conjunta TJMG/CGJ 1.798/PR/2026, alterada pelas PCs 1.814, 1.828 e 1.860/2026 (www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf)",
+   "lei_fixos": {},
+   "lei_faixas": [],
+   "lei_pascoa": {},
+   "anos": {
+    "2026": {
+     "fonte": "PC TJMG 1.798/2026, art. 1; prazos tambem suspensos de 07 a 20/01/2026 (art. 4, par. unico)",
+     "datas": {
+      "2026-01-01": "Confraternizacao Universal (PC TJMG 1.798/2026, art. 1, I)",
+      "2026-01-02": "Feriado forense 1 a 6/01 (PC TJMG 1.798/2026, art. 1, II)",
+      "2026-01-03": "Feriado forense 1 a 6/01 (PC TJMG 1.798/2026, art. 1, II)",
+      "2026-01-04": "Feriado forense 1 a 6/01 (PC TJMG 1.798/2026, art. 1, II)",
+      "2026-01-05": "Feriado forense 1 a 6/01 (PC TJMG 1.798/2026, art. 1, II)",
+      "2026-01-06": "Feriado forense 1 a 6/01 (PC TJMG 1.798/2026, art. 1, II)",
+      "2026-02-16": "Carnaval segunda (PC TJMG 1.798/2026, art. 1, III)",
+      "2026-02-17": "Carnaval terca (PC TJMG 1.798/2026, art. 1, III)",
+      "2026-02-18": "Quarta-feira de Cinzas (PC TJMG 1.798/2026, art. 1, III)",
+      "2026-04-01": "Semana Santa (PC TJMG 1.798/2026, art. 1, IV)",
+      "2026-04-02": "Semana Santa (PC TJMG 1.798/2026, art. 1, IV)",
+      "2026-04-03": "Semana Santa (PC TJMG 1.798/2026, art. 1, IV)",
+      "2026-04-20": "Sem expediente forense (PC TJMG 1.798/2026, art. 1, par. unico)",
+      "2026-04-21": "Tiradentes e Data Magna de MG (PC TJMG 1.798/2026, art. 1, V)",
+      "2026-05-01": "Dia do Trabalho (PC TJMG 1.798/2026, art. 1, VI)",
+      "2026-09-07": "Independencia (PC TJMG 1.798/2026, art. 1, VII)",
+      "2026-10-12": "N. Sra. Aparecida (PC TJMG 1.798/2026, art. 1, VIII)",
+      "2026-10-30": "Dia do Funcionario Publico em MG (PC TJMG 1.798/2026, art. 1, IX)",
+      "2026-11-02": "Finados (PC TJMG 1.798/2026, art. 1, X)",
+      "2026-11-20": "Consciencia Negra (PC TJMG 1.798/2026, art. 1, XII)",
+      "2026-12-07": "Sem expediente forense (PC TJMG 1.798/2026, art. 1, par. unico)",
+      "2026-12-08": "Dia da Justica (PC TJMG 1.798/2026, art. 1, XIII)",
+      "2026-12-20": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-21": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-22": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-23": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-24": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-25": "Natal (PC TJMG 1.798/2026, art. 1, XV)",
+      "2026-12-26": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-27": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-28": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-29": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-30": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)",
+      "2026-12-31": "Feriado forense 20 a 31/12 (PC TJMG 1.798/2026, art. 1, XIV)"
+     }
+    }
+   },
+   "comarcas": {
+    "extrema": {
+     "fonte": "Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026 (24/09/2026)",
+     "anos": {
+      "2026": {
+       "datas": {
+        "2026-04-03": "Paixao de Cristo, Extrema (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-05-22": "Santa Rita, padroeira de Extrema (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-06-04": "Corpus Christi, Extrema (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-06-05": "Sem expediente: Corpus Christi e feriado municipal em Extrema (PC TJMG 1.798/2026, art. 3, par. 1)",
+        "2026-09-18": "Aniversario de Extrema (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)"
+       }
+      }
+     }
+    },
+    "pouso alegre": {
+     "fonte": "Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026 (24/09/2026)",
+     "anos": {
+      "2026": {
+       "datas": {
+        "2026-04-03": "Paixao de Cristo, Pouso Alegre (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-06-04": "Corpus Christi, Pouso Alegre (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-06-05": "Sem expediente: Corpus Christi e feriado municipal em Pouso Alegre (PC TJMG 1.798/2026, art. 3, par. 1)",
+        "2026-08-06": "Senhor Bom Jesus, padroeiro de Pouso Alegre (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-10-19": "Emancipacao de Pouso Alegre (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)"
+       }
+      }
+     }
+    }
+   }
+  },
+  "TRT3": {
+   "fonte": "Resolucao Administrativa TRT3 n. 109, de 12/08/2025 (calendario institucional 2026), DEJT 13/08/2025",
+   "lei_fixos": {},
+   "lei_faixas": [],
+   "lei_pascoa": {},
+   "anos": {
+    "2026": {
+     "fonte": "RA TRT3 109/2025, item I",
+     "datas": {
+      "2026-01-01": "Confraternizacao Universal (RA TRT3 109/2025)",
+      "2026-01-02": "Recesso 1 a 6/01 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-01-03": "Recesso 1 a 6/01 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-01-04": "Recesso 1 a 6/01 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-01-05": "Recesso 1 a 6/01 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-01-06": "Recesso 1 a 6/01 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-02-16": "Carnaval segunda (RA TRT3 109/2025; Lei 5.010/66, art. 62, III)",
+      "2026-02-17": "Carnaval terca (RA TRT3 109/2025; Lei 5.010/66, art. 62, III)",
+      "2026-02-18": "Quarta-feira de Cinzas: suspensao de expediente (RA TRT3 109/2025)",
+      "2026-04-01": "Semana Santa (RA TRT3 109/2025; Lei 5.010/66, art. 62, II)",
+      "2026-04-02": "Semana Santa (RA TRT3 109/2025; Lei 5.010/66, art. 62, II)",
+      "2026-04-03": "Semana Santa (RA TRT3 109/2025; Lei 5.010/66, art. 62, II)",
+      "2026-04-20": "Suspensao de expediente, vespera de Tiradentes (RA TRT3 109/2025)",
+      "2026-04-21": "Tiradentes (RA TRT3 109/2025)",
+      "2026-05-01": "Dia do Trabalhador (RA TRT3 109/2025)",
+      "2026-08-14": "Dia dos Cursos Juridicos, transferido de 11 para 14/08 (RA TRT3 109/2025)",
+      "2026-09-07": "Independencia (RA TRT3 109/2025)",
+      "2026-10-12": "N. Sra. Aparecida (RA TRT3 109/2025)",
+      "2026-10-30": "Dia do Servidor, transferido de 28 para 30/10 (RA TRT3 109/2025)",
+      "2026-11-02": "Finados (RA TRT3 109/2025)",
+      "2026-11-20": "Consciencia Negra (RA TRT3 109/2025)",
+      "2026-12-08": "Dia da Justica (RA TRT3 109/2025)",
+      "2026-12-20": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-21": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-22": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-23": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-24": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-25": "Natal (RA TRT3 109/2025)",
+      "2026-12-26": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-27": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-28": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-29": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-30": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)",
+      "2026-12-31": "Recesso 20 a 31/12 (RA TRT3 109/2025; Lei 5.010/66, art. 62, I)"
+     }
+    }
+   },
+   "comarcas": {
+    "extrema": {
+     "fonte": "RA TRT3 109/2025, item III (os orgaos observam os feriados locais pela norma municipal); datas da lei municipal conforme o Anexo Unico da PC TJMG 1.798/2026. O 05/06 depende de comunicacao previa a SGP e NAO entra (so aviso).",
+     "anos": {
+      "2026": {
+       "datas": {
+        "2026-04-03": "Paixao de Cristo, Extrema (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-05-22": "Santa Rita, padroeira de Extrema (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-06-04": "Corpus Christi, Extrema (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-09-18": "Aniversario de Extrema (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)"
+       }
+      }
+     }
+    },
+    "pouso alegre": {
+     "fonte": "RA TRT3 109/2025, item III (os orgaos observam os feriados locais pela norma municipal); datas da lei municipal conforme o Anexo Unico da PC TJMG 1.798/2026. O 05/06 depende de comunicacao previa a SGP e NAO entra (so aviso).",
+     "anos": {
+      "2026": {
+       "datas": {
+        "2026-04-03": "Paixao de Cristo, Pouso Alegre (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-06-04": "Corpus Christi, Pouso Alegre (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-08-06": "Senhor Bom Jesus, padroeiro de Pouso Alegre (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)",
+        "2026-10-19": "Emancipacao de Pouso Alegre (Anexo Unico da PC TJMG 1.798/2026, red. PC 1.860/2026)"
+       }
+      }
+     }
+    }
+   }
+  },
+  "TRF6": {
+   "fonte": "Lei 5.010/1966, art. 62 (redacao da Lei 6.741/1979), planalto.gov.br/ccivil_03/leis/l5010.htm. A portaria anual do TRF6 (pontos facultativos, feriados municipais das subsecoes) NAO foi conferida.",
+   "lei_fixos": {
+    "08-11": "Dia dos Cursos Juridicos (Lei 5.010/66, art. 62, IV)",
+    "11-01": "Todos os Santos (Lei 5.010/66, art. 62, IV)",
+    "11-02": "Finados (Lei 5.010/66, art. 62, IV)",
+    "12-08": "Dia da Justica (Lei 5.010/66, art. 62, IV)"
+   },
+   "lei_faixas": [
+    [
+     "12-20",
+     "12-31",
+     "Recesso (Lei 5.010/66, art. 62, I)"
+    ],
+    [
+     "01-01",
+     "01-06",
+     "Recesso (Lei 5.010/66, art. 62, I)"
+    ]
+   ],
+   "lei_pascoa": {
+    "-48": "Carnaval segunda (Lei 5.010/66, art. 62, III)",
+    "-47": "Carnaval terca (Lei 5.010/66, art. 62, III)",
+    "-4": "Quarta-feira Santa (Lei 5.010/66, art. 62, II)",
+    "-3": "Quinta-feira Santa (Lei 5.010/66, art. 62, II)"
+   },
+   "anos": {},
+   "comarcas": {}
+  },
+  "TJSP": {
+   "fonte": "CSM/TJSP: Prov. CSM TJSP 2.813/2025 (exercicio 2026) - DJE-SP ed. 4334, 25/11/2025, Adm. p. 2-3, cod. autenticidade 110-P-20251124215652-2 (esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K); Prov. CSM TJSP 2.850/2026 (exercicio 2027) - DJE-SP ed. 4561, 17/11/2026, Adm. p. 1-2, cod. autenticidade 337-P-20261116193643-1 (www.tjsp.jus.br/dejesp; copia do DJE em aojesp.org.br/wp-content/uploads/2026/11/Prov-Dias-sem-expediente-2027.pdf). Recesso 1-6/01 e 20-31/12 = art. 1, par. 1 (RITJSP art. 116, par. 2). Conferido no texto do DJE em 01/12/2026.",
+   "_aviso": "NAO cadastrado de proposito (Advogada confere): Quarta-feira de Cinzas (18/02/2026 e 10/02/2027) tem atendimento so a partir das 13h (art. 2, par. 2) = dia util, com CPC art. 224 par. 1 no dia do inicio/vencimento; 29/06/2026 (jogo da Copa) expediente remoto 8h-13h, prazos de processos fisicos suspensos e digitais pelo CPC art. 224 par. 1 (Comunicado da Presidencia TJSP 184/2026); suspensoes por unidade/predio (migracao eproc, SEEU, Patio do Colegio 02/10/2026 so fisicos) nao entram no calendario geral.",
+   "lei_fixos": {},
+   "lei_faixas": [],
+   "lei_pascoa": {},
+   "anos": {
+    "2026": {
+     "fonte": "Prov. CSM TJSP 2.813/2025, art. 1 e par. 1 (DJE-SP ed. 4334, 25/11/2025, Adm. p. 2-3, cod. autenticidade 110-P-20251124215652-2 (esaj.tjsp.jus.br/gcn-services/api/publico/origemnormaleg/arquivo/lXJ1041xK4/RY1PXz518K))",
+     "datas": {
+      "2026-01-01": "Confraternizacao Universal / recesso forense (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-01-02": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-01-03": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-01-04": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-01-05": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-01-06": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-02-16": "Carnaval (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-02-17": "Carnaval (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-04-02": "Endoencas (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-04-03": "Sexta-feira da Paixao (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-04-20": "Suspensao do expediente (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-04-21": "Tiradentes (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-05-01": "Dia do Trabalho (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-06-04": "Corpus Christi (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-06-05": "Suspensao do expediente (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-07-09": "Data Magna do Estado de SP (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-07-10": "Suspensao do expediente (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-09-07": "Independencia (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-10-12": "N. Sra. Aparecida (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-10-28": "Dia do Servidor Publico (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-11-02": "Finados (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-11-20": "Consciencia Negra (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-12-07": "Suspensao do expediente (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-12-08": "Dia da Justica (Prov. CSM TJSP 2.813/2025, art. 1)",
+      "2026-12-20": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-21": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-22": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-23": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-24": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-25": "Natal / recesso forense (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-26": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-27": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-28": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-29": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-30": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)",
+      "2026-12-31": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.813/2025, art. 1, par. 1)"
+     }
+    },
+    "2027": {
+     "fonte": "Prov. CSM TJSP 2.850/2026, art. 1 e par. 1 (DJE-SP ed. 4561, 17/11/2026, Adm. p. 1-2, cod. autenticidade 337-P-20261116193643-1 (www.tjsp.jus.br/dejesp; copia do DJE em aojesp.org.br/wp-content/uploads/2026/11/Prov-Dias-sem-expediente-2027.pdf))",
+     "datas": {
+      "2027-01-01": "Confraternizacao Universal / recesso forense (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-01-02": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-01-03": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-01-04": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-01-05": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-01-06": "Recesso forense 1 a 6/01 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-02-08": "Carnaval (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-02-09": "Carnaval (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-03-25": "Endoencas (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-03-26": "Sexta-feira da Paixao (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-04-21": "Tiradentes (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-05-27": "Corpus Christi (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-05-28": "Suspensao do expediente (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-07-09": "Data Magna do Estado de SP (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-09-06": "Suspensao do expediente (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-09-07": "Independencia (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-10-11": "Suspensao do expediente (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-10-12": "N. Sra. Aparecida (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-10-28": "Dia do Servidor Publico (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-11-01": "Suspensao do expediente (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-11-02": "Finados (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-11-15": "Proclamacao da Republica (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-12-08": "Dia da Justica (Prov. CSM TJSP 2.850/2026, art. 1)",
+      "2027-12-20": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-21": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-22": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-23": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-24": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-25": "Natal / recesso forense (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-26": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-27": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-28": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-29": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-30": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)",
+      "2027-12-31": "Recesso forense 20 a 31/12 (Prov. CSM TJSP 2.850/2026, art. 1, par. 1)"
+     }
+    }
+   },
+   "comarcas": {
+    "sao paulo": {
+     "fonte": "Relacao de feriados municipais aprovada pelo CSM/TJSP junto aos Provimentos 2.813/2025 e 2.850/2026: \"SAO PAULO - 25/01, Sexta-Feira Santa, Corpus Christi, 20/11 e finados\" (Lei Municipal SP 14.485/2007)",
+     "anos": {
+      "2026": {
+       "datas": {
+        "2026-01-25": "Aniversario de Sao Paulo (Relacao de feriados municipais 2026 aprovada pelo CSM em 24/11/2025 (DJE-SP ed. 4334, 25/11/2025))",
+        "2026-04-03": "Sexta-Feira Santa, Sao Paulo (Relacao de feriados municipais 2026 aprovada pelo CSM em 24/11/2025 (DJE-SP ed. 4334, 25/11/2025))",
+        "2026-06-04": "Corpus Christi, Sao Paulo (Relacao de feriados municipais 2026 aprovada pelo CSM em 24/11/2025 (DJE-SP ed. 4334, 25/11/2025))",
+        "2026-11-02": "Finados, Sao Paulo (Relacao de feriados municipais 2026 aprovada pelo CSM em 24/11/2025 (DJE-SP ed. 4334, 25/11/2025))",
+        "2026-11-20": "Consciencia Negra, Sao Paulo (Relacao de feriados municipais 2026 aprovada pelo CSM em 24/11/2025 (DJE-SP ed. 4334, 25/11/2025))"
+       }
+      },
+      "2027": {
+       "datas": {
+        "2027-01-25": "Aniversario de Sao Paulo (Relacao de feriados municipais 2027 aprovada pelo CSM em 16/11/2026 (DJE-SP ed. 4561, 17/11/2026))",
+        "2027-03-26": "Sexta-Feira Santa, Sao Paulo (Relacao de feriados municipais 2027 aprovada pelo CSM em 16/11/2026 (DJE-SP ed. 4561, 17/11/2026))",
+        "2027-05-27": "Corpus Christi, Sao Paulo (Relacao de feriados municipais 2027 aprovada pelo CSM em 16/11/2026 (DJE-SP ed. 4561, 17/11/2026))",
+        "2027-11-02": "Finados, Sao Paulo (Relacao de feriados municipais 2027 aprovada pelo CSM em 16/11/2026 (DJE-SP ed. 4561, 17/11/2026))",
+        "2027-11-20": "Consciencia Negra, Sao Paulo (Relacao de feriados municipais 2027 aprovada pelo CSM em 16/11/2026 (DJE-SP ed. 4561, 17/11/2026))"
+       }
+      }
+     }
+    }
+   }
+  },
+  "TRT2": {
+   "fonte": "TRT2: Portaria GP TRT2 50/2025 (calendario 2026) - DEJT Adm. TRT2 n. 4322, 03/10/2025, p. 2-3 (basis.trt2.jus.br/handle/123456789/17686); Portaria GP TRT2 19/2026 (calendario 2027) - DEJT Adm. TRT2 n. 4537, 14/08/2026, p. 1-2 (basis.trt2.jus.br/handle/123456789/18580); suspensoes suplementares de prazo de janeiro: Portaria GP/CR TRT2 15/2025, DEJT Adm. n. 4340, 29/10/2025, p. 3 (basis.trt2.jus.br/handle/123456789/17736) e Portaria GP/CR TRT2 30/2026, DEJT Adm. n. 4591, 23/11/2026, p. 26-27 (basis.trt2.jus.br/handle/123456789/18973). Repositorio oficial basis.trt2.jus.br. Conferido em 01/12/2026.",
+   "_aviso": "NAO cadastrado de proposito: 11/08/2026 e 08/12/2026 NAO sao feriado no TRT2 (antecipados para 10/08 e 07/12 pela Portaria GP 50/2025); jogos do Brasil na Copa 2026 so mudaram horario (Portarias GP/CR 14 e 15/2026: CPC art. 224 par. 1 no dia do inicio/vencimento); suspensoes de predio/vara (Portarias GP/CR 2026, ex.: 12a VT de SP em 21/08/2026, Forum Zona Sul em 20/03 e 25/09/2026, Zona Leste 10a VT em 24/04/2026) valem so para a unidade e nao entram no calendario geral: conferir no portal do TRT2 (Servicos > Agenda > Feriados e Suspensoes de Expediente). O art. 1, par. unico das portarias manda observar CPC arts. 219 e 224, par. 1.",
+   "lei_fixos": {},
+   "lei_faixas": [],
+   "lei_pascoa": {},
+   "anos": {
+    "2026": {
+     "fonte": "Portaria GP TRT2 50/2025, Anexo (DEJT Adm. TRT2 n. 4322, 03/10/2025, p. 2-3 (basis.trt2.jus.br/handle/123456789/17686)); Portaria GP/CR TRT2 15/2025, DEJT Adm. n. 4340, 29/10/2025, p. 3 (basis.trt2.jus.br/handle/123456789/17736)",
+     "datas": {
+      "2026-01-01": "Confraternizacao Universal / recesso forense (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-01-02": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-01-03": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-01-04": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-01-05": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-01-06": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-01-21": "Suspensao de prazos processuais em todos os orgaos do TRT2, retomada em 26/01 (Portaria GP/CR TRT2 15/2025, DEJT Adm. n. 4340, 29/10/2025, p. 3 (basis.trt2.jus.br/handle/123456789/17736), art. 1)",
+      "2026-01-22": "Suspensao de prazos processuais em todos os orgaos do TRT2, retomada em 26/01 (Portaria GP/CR TRT2 15/2025, DEJT Adm. n. 4340, 29/10/2025, p. 3 (basis.trt2.jus.br/handle/123456789/17736), art. 1)",
+      "2026-01-23": "Suspensao de prazos processuais em todos os orgaos do TRT2, retomada em 26/01 (Portaria GP/CR TRT2 15/2025, DEJT Adm. n. 4340, 29/10/2025, p. 3 (basis.trt2.jus.br/handle/123456789/17736), art. 1)",
+      "2026-02-16": "Carnaval (Lei 5.010/66) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-02-17": "Carnaval (Lei 5.010/66) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-02-18": "Quarta-feira de Cinzas: suspensao do expediente (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-04-01": "Semana Santa (Lei 5.010/66) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-04-02": "Semana Santa (Lei 5.010/66) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-04-03": "Semana Santa (Lei 5.010/66) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-04-20": "Suspensao do expediente (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-04-21": "Tiradentes (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-05-01": "Dia do Trabalhador (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-06-05": "Suspensao do expediente (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-07-09": "Data Magna do Estado de SP (Lei Est. 9.497/97) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-07-10": "Suspensao do expediente (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-08-10": "Dia dos Cursos Juridicos antecipado de 11 para 10/08 (Lei 5.010/66) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-09-07": "Independencia (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-10-12": "N. Sra. Aparecida (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-10-30": "Dia do Servidor transferido de 28 para 30/10 (Lei 8.112/90) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-11-02": "Finados (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-11-20": "Consciencia Negra (Lei 14.759/2023) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-12-07": "Dia da Justica antecipado de 08 para 07/12 (Lei 5.010/66) (Portaria GP TRT2 50/2025, Anexo)",
+      "2026-12-20": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-21": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-22": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-23": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-24": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-25": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-26": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-27": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-28": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-29": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-30": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)",
+      "2026-12-31": "Recesso forense (Portaria GP TRT2 50/2025, Anexo; Lei 5.010/66, art. 62, I)"
+     }
+    },
+    "2027": {
+     "fonte": "Portaria GP TRT2 19/2026, Anexo (DEJT Adm. TRT2 n. 4537, 14/08/2026, p. 1-2 (basis.trt2.jus.br/handle/123456789/18580)); Portaria GP/CR TRT2 30/2026, DEJT Adm. n. 4591, 23/11/2026, p. 26-27 (basis.trt2.jus.br/handle/123456789/18973)",
+     "datas": {
+      "2027-01-01": "Confraternizacao Universal / recesso forense (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-01-02": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-01-03": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-01-04": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-01-05": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-01-06": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-01-21": "Suspensao de prazos processuais em todos os orgaos do TRT2, retomada em 25/01 (26/01 no municipio de Sao Paulo) (Portaria GP/CR TRT2 30/2026, DEJT Adm. n. 4591, 23/11/2026, p. 26-27 (basis.trt2.jus.br/handle/123456789/18973), art. 1)",
+      "2027-01-22": "Suspensao de prazos processuais em todos os orgaos do TRT2, retomada em 25/01 (26/01 no municipio de Sao Paulo) (Portaria GP/CR TRT2 30/2026, DEJT Adm. n. 4591, 23/11/2026, p. 26-27 (basis.trt2.jus.br/handle/123456789/18973), art. 1)",
+      "2027-02-08": "Carnaval (Lei 5.010/66) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-02-09": "Carnaval (Lei 5.010/66) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-02-10": "Quarta-feira de Cinzas: suspensao do expediente (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-03-24": "Semana Santa (Lei 5.010/66) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-03-25": "Semana Santa (Lei 5.010/66) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-03-26": "Semana Santa (Lei 5.010/66) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-04-21": "Tiradentes (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-05-28": "Suspensao do expediente (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-07-09": "Data Magna do Estado de SP (Lei Est. 9.497/97) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-08-11": "Dia dos Cursos Juridicos (Lei 5.010/66) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-09-06": "Suspensao do expediente (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-09-07": "Independencia (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-10-11": "Suspensao do expediente (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-10-12": "N. Sra. Aparecida (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-10-29": "Dia do Servidor transferido de 28 para 29/10 (Lei 8.112/90) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-11-01": "Todos os Santos (Lei 5.010/66) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-11-02": "Finados (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-11-15": "Proclamacao da Republica (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-12-08": "Dia da Justica (Lei 5.010/66) (Portaria GP TRT2 19/2026, Anexo)",
+      "2027-12-20": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-21": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-22": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-23": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-24": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-25": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-26": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-27": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-28": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-29": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-30": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)",
+      "2027-12-31": "Recesso forense (Portaria GP TRT2 19/2026, Anexo; Lei 5.010/66, art. 62, I)"
+     }
+    }
+   },
+   "comarcas": {
+    "sao paulo": {
+     "fonte": "Anexo das Portarias GP TRT2 50/2025 e 19/2026, abrangencia \"Sao Paulo (sede)\", fundamento Lei Municipal SP 14.485/2007",
+     "anos": {
+      "2026": {
+       "datas": {
+        "2026-01-25": "Aniversario de Sao Paulo (Portaria GP TRT2 50/2025, Anexo; Lei Mun. SP 14.485/2007)",
+        "2026-06-04": "Corpus Christi, Sao Paulo (sede) (Portaria GP TRT2 50/2025, Anexo; Lei Mun. SP 14.485/2007)"
+       }
+      },
+      "2027": {
+       "datas": {
+        "2027-01-25": "Aniversario de Sao Paulo (Portaria GP TRT2 19/2026, Anexo; Lei Mun. SP 14.485/2007)",
+        "2027-05-27": "Corpus Christi, Sao Paulo (sede) (Portaria GP TRT2 19/2026, Anexo; Lei Mun. SP 14.485/2007)"
+       }
+      }
+     }
+    }
+   }
+  },
+  "TRF3": {
+   "fonte": "2026: Portaria CATRF3R 48/2025 - DE JF3R Adm. n. 170, 12/09/2025, SEI 12304053 (www.trf3.jus.br/documentos/seju/Feriados/2025/Portaria_CATRF3R_12304053.pdf) (alterada pela Portaria CATRF3R 58/2026, SEI 13298862, so MS) e Portaria CJF3R 764/2025 - DE JF3R Adm. n. 170, 12/09/2025, SEI 12304190 (web.trf3.jus.br/atos-normativos/atos-normativos-dir/Conselho%20da%20Justi%C3%A7a/Portarias/2025/Portaria0764.htm). Lei 5.010/1966, art. 62 (planalto.gov.br/ccivil_03/leis/l5010.htm) vale todo ano. 2027: so a Lei 5.010/66 - a Portaria CATRF3R 59/2026 (TRF3, SEI 13451408, DE JF3R Adm. n. 161, 01/09/2026) foi lida, mas a Portaria CJF3R 867/2026 (1o grau SP/MS, 2027) NAO foi conferida (site do TRF3 inacessivel), entao 2027 sai com AVISO. Sites do TRF3 lidos pela copia do Wayback Machine (web.archive.org) em 01/12/2026.",
+   "_aviso": "NAO cadastrado: 18/02/2026 Quarta de Cinzas (expediente a partir das 14h em SP = CPC art. 224 par. 1); 02/03/2026 (Portaria CATRF3R 53/2026: so Edificio Sede Torre Sul, prazos prorrogados p/ dia util seguinte); 24 e 29/06/2026 jogos da Copa (Portarias CATRF3R 56 e 57/2026: so horario/trabalho remoto); suspensoes por subsecao/forum (ex.: Portaria CJF3R 862/2026, Ribeirao Preto, so fisicos). 2027 do Tribunal (Portaria CATRF3R 59/2026, 2o grau): 25/01 so sede SP, 08-09/02, 24-26/03, 21/04, 27/05, 28/05, 09/07 so sede SP, 11/08, 06-07/09, 11-12/10, 29/10, 01-02/11, 15/11, 08/12, 24 e 31/12 - fica de fora ate conferir a Portaria CJF3R 867/2026 do 1o grau.",
+   "lei_fixos": {
+    "08-11": "Dia dos Cursos Juridicos (Lei 5.010/66, art. 62, IV)",
+    "11-01": "Todos os Santos (Lei 5.010/66, art. 62, IV)",
+    "11-02": "Finados (Lei 5.010/66, art. 62, IV)",
+    "12-08": "Dia da Justica (Lei 5.010/66, art. 62, IV)"
+   },
+   "lei_faixas": [
+    [
+     "12-20",
+     "12-31",
+     "Recesso (Lei 5.010/66, art. 62, I)"
+    ],
+    [
+     "01-01",
+     "01-06",
+     "Recesso (Lei 5.010/66, art. 62, I)"
+    ]
+   ],
+   "lei_pascoa": {
+    "-48": "Carnaval segunda (Lei 5.010/66, art. 62, III)",
+    "-47": "Carnaval terca (Lei 5.010/66, art. 62, III)",
+    "-4": "Quarta-feira Santa (Lei 5.010/66, art. 62, II)",
+    "-3": "Quinta-feira Santa (Lei 5.010/66, art. 62, II)"
+   },
+   "anos": {
+    "2026": {
+     "fonte": "Portaria CATRF3R 48/2025 (DE JF3R Adm. n. 170, 12/09/2025, SEI 12304053 (www.trf3.jus.br/documentos/seju/Feriados/2025/Portaria_CATRF3R_12304053.pdf)) e Portaria CJF3R 764/2025 (DE JF3R Adm. n. 170, 12/09/2025, SEI 12304190 (web.trf3.jus.br/atos-normativos/atos-normativos-dir/Conselho%20da%20Justi%C3%A7a/Portarias/2025/Portaria0764.htm))",
+     "datas": {
+      "2026-01-01": "Confraternizacao Universal (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-01-02": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-01-03": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-01-04": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-01-05": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-01-06": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-02-16": "Carnaval (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-02-17": "Carnaval (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-04-01": "Feriado legal (Semana Santa) (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-04-02": "Feriado legal (Semana Santa) (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-04-03": "Sexta-feira Santa (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-04-20": "Sem expediente (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 2)",
+      "2026-04-21": "Tiradentes (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-05-01": "Dia do Trabalho (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-06-04": "Corpus Christi (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-06-05": "Sem expediente (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 2)",
+      "2026-07-09": "Revolucao Constitucionalista (Estado de SP) (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-08-11": "Feriado legal (Cursos Juridicos) (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-09-07": "Independencia (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-10-12": "N. Sra. Aparecida (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-10-30": "Dia do Servidor, transferido de 28/10 (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-11-02": "Finados (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-11-20": "Consciencia Negra (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-12-08": "Dia da Justica (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-12-20": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-21": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-22": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-23": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-24": "Feriado legal (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-12-25": "Natal (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)",
+      "2026-12-26": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-27": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-28": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-29": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-30": "Feriado judiciario 20/12 a 06/01 (Lei 5.010/66, art. 62, I; Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 4)",
+      "2026-12-31": "Feriado legal (Portaria CATRF3R 48/2025 (TRF3) e Portaria CJF3R 764/2025 (1o grau SP/MS), art. 1)"
+     }
+    }
+   },
+   "comarcas": {}
+  }
+ }
+}

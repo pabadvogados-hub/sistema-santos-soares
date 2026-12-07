@@ -1,0 +1,1752 @@
+{
+ "_doc": "CHECKLISTS DE DOCUMENTOS POR AREA (contrato, item c). Usado pela Analise de Documentos (juridico/analise_documentos.py) para dizer o que chegou e o que falta em cada caso. Cada item: id (nao mudar), nome (como aparece no relatorio), obrigatorio (true = sem ele a peca nao sai), palavras (termos, sem acento e em minusculas, que identificam o documento pelo nome do arquivo ou pelo texto lido; a IA confirma depois), por_que (para a equipe explicar ao cliente). 'base' entra em todo caso; 'areas.<area>.comuns' entra em todo caso da area; 'areas.<area>.tipos.<tipo>' e o checklist proprio do beneficio/materia/peca.",
+ "versao": "1.0 - 01/12/2026 (Santos & Soares)",
+ "base": [
+  {
+   "id": "identidade",
+   "nome": "Documento de identidade com CPF (RG, CNH ou equivalente)",
+   "obrigatorio": true,
+   "palavras": [
+    "rg",
+    "cpf",
+    "cnh",
+    "carteira de identidade",
+    "habilitacao",
+    "registro geral",
+    "identidade"
+   ],
+   "por_que": "Qualificação da parte (DOC01)."
+  },
+  {
+   "id": "comprovante_endereco",
+   "nome": "Comprovante de endereço atualizado",
+   "obrigatorio": true,
+   "palavras": [
+    "comprovante de endereco",
+    "comprovante de residencia",
+    "conta de luz",
+    "conta de agua",
+    "fatura",
+    "enel",
+    "sabesp",
+    "comgas"
+   ],
+   "por_que": "Competência e qualificação (DOC02)."
+  },
+  {
+   "id": "procuracao",
+   "nome": "Procuração assinada",
+   "obrigatorio": true,
+   "palavras": [
+    "procuracao",
+    "outorgante",
+    "ad judicia"
+   ],
+   "por_que": "Representação processual."
+  },
+  {
+   "id": "hipossuficiencia",
+   "nome": "Declaração de hipossuficiência (se pedir gratuidade)",
+   "obrigatorio": false,
+   "palavras": [
+    "hipossuficiencia",
+    "declaracao de pobreza",
+    "gratuidade"
+   ],
+   "por_que": "Pedido de gratuidade da justiça."
+  },
+  {
+   "id": "contrato_honorarios",
+   "nome": "Contrato de honorários assinado",
+   "obrigatorio": true,
+   "palavras": [
+    "contrato de honorarios",
+    "prestacao de servicos advocaticios",
+    "honorarios advocaticios"
+   ],
+   "por_que": "Regularidade da contratação e destaque de honorários."
+  }
+ ],
+ "areas": {
+  "familia_sucessoes": {
+   "comuns": [
+    {
+     "id": "certidao_casamento_nascimento",
+     "nome": "Certidão de casamento atualizada e/ou de nascimento (partes e filhos)",
+     "obrigatorio": true,
+     "palavras": [
+      "certidao de casamento",
+      "certidao de nascimento",
+      "registro civil"
+     ],
+     "por_que": "Vínculo familiar, regime de bens e legitimidade."
+    }
+   ],
+   "tipos": {
+    "divorcio": {
+     "nome": "Divórcio / união estável",
+     "itens": [
+      {
+       "id": "prova_uniao_estavel",
+       "nome": "Provas da união estável (endereço comum, filhos, dependência em plano/INSS, fotos)",
+       "obrigatorio": false,
+       "palavras": [
+        "uniao estavel",
+        "escritura de uniao",
+        "mesmo endereco",
+        "dependente"
+       ],
+       "por_que": "Início, duração e fim da união."
+      },
+      {
+       "id": "documentos_bens",
+       "nome": "Documentos dos bens (matrícula, CRLV, extratos) com data de aquisição",
+       "obrigatorio": false,
+       "palavras": [
+        "matricula",
+        "crlv",
+        "escritura",
+        "extrato",
+        "financiamento"
+       ],
+       "por_que": "Partilha e inventário."
+      },
+      {
+       "id": "pacto_antenupcial",
+       "nome": "Pacto antenupcial ou contrato de união estável (se houver)",
+       "obrigatorio": false,
+       "palavras": [
+        "pacto antenupcial",
+        "contrato de convivencia",
+        "escritura de uniao"
+       ],
+       "por_que": "Regime de bens."
+      },
+      {
+       "id": "dados_filhos",
+       "nome": "Dados dos filhos menores e proposta de guarda, convivência e alimentos",
+       "obrigatorio": false,
+       "palavras": [
+        "guarda",
+        "convivencia",
+        "pensao",
+        "escola"
+       ],
+       "por_que": "Cláusulas sobre os filhos; define a via (judicial x cartório)."
+      },
+      {
+       "id": "dividas_casal",
+       "nome": "Dívidas e financiamentos do casal",
+       "obrigatorio": false,
+       "palavras": [
+        "financiamento",
+        "emprestimo",
+        "divida"
+       ],
+       "por_que": "Partilha do passivo."
+      }
+     ]
+    },
+    "inventario": {
+     "nome": "Inventário / arrolamento / alvará",
+     "itens": [
+      {
+       "id": "certidao_obito",
+       "nome": "Certidão de óbito",
+       "obrigatorio": true,
+       "palavras": [
+        "certidao de obito",
+        "obito",
+        "falecimento"
+       ],
+       "por_que": "Abertura da sucessão e prazo."
+      },
+      {
+       "id": "docs_falecido",
+       "nome": "RG, CPF e certidão de casamento do falecido",
+       "obrigatorio": true,
+       "palavras": [
+        "falecido",
+        "de cujus",
+        "autor da heranca"
+       ],
+       "por_que": "Qualificação e regime de bens."
+      },
+      {
+       "id": "docs_herdeiros",
+       "nome": "Documentos e certidões de todos os herdeiros (e cônjuges)",
+       "obrigatorio": true,
+       "palavras": [
+        "herdeiro",
+        "filho",
+        "conjuge"
+       ],
+       "por_que": "Legitimidade e capacidade (define a via extrajudicial)."
+      },
+      {
+       "id": "bens_heranca",
+       "nome": "Matrículas dos imóveis, CRLV, extratos e saldos na data do óbito",
+       "obrigatorio": true,
+       "palavras": [
+        "matricula",
+        "crlv",
+        "extrato",
+        "saldo",
+        "aplicacao"
+       ],
+       "por_que": "Relação de bens e ITCMD."
+      },
+      {
+       "id": "testamento",
+       "nome": "Testamento ou certidão negativa da CENSEC",
+       "obrigatorio": false,
+       "palavras": [
+        "testamento",
+        "censec"
+       ],
+       "por_que": "Via e partilha."
+      },
+      {
+       "id": "dividas_espolio",
+       "nome": "Dívidas do falecido e certidões negativas fiscais",
+       "obrigatorio": false,
+       "palavras": [
+        "divida",
+        "certidao negativa",
+        "debito"
+       ],
+       "por_que": "Passivo do espólio."
+      },
+      {
+       "id": "itcmd",
+       "nome": "Declaração / guia do ITCMD (Sefaz-SP)",
+       "obrigatorio": false,
+       "palavras": [
+        "itcmd",
+        "sefaz",
+        "imposto de transmissao"
+       ],
+       "por_que": "Recolhimento do imposto."
+      }
+     ]
+    },
+    "planejamento_sucessorio": {
+     "nome": "Planejamento sucessório e patrimonial",
+     "itens": [
+      {
+       "id": "relacao_patrimonio",
+       "nome": "Relação do patrimônio (imóveis com matrícula, empresas, aplicações)",
+       "obrigatorio": true,
+       "palavras": [
+        "matricula",
+        "contrato social",
+        "aplicacao",
+        "patrimonio"
+       ],
+       "por_que": "Base do planejamento."
+      },
+      {
+       "id": "estrutura_familiar",
+       "nome": "Composição familiar (cônjuge/companheiro, filhos de cada relacionamento)",
+       "obrigatorio": true,
+       "palavras": [
+        "filhos",
+        "casamento",
+        "uniao"
+       ],
+       "por_que": "Herdeiros necessários e legítima."
+      },
+      {
+       "id": "ir_declaracao",
+       "nome": "Última declaração de Imposto de Renda",
+       "obrigatorio": false,
+       "palavras": [
+        "imposto de renda",
+        "declaracao de ir",
+        "dirpf"
+       ],
+       "por_que": "Valores declarados e custo tributário."
+      },
+      {
+       "id": "contrato_social",
+       "nome": "Contratos sociais das empresas da família",
+       "obrigatorio": false,
+       "palavras": [
+        "contrato social",
+        "cnpj",
+        "quotas"
+       ],
+       "por_que": "Holding e sucessão empresarial."
+      }
+     ]
+    },
+    "alimentos_guarda": {
+     "nome": "Alimentos e guarda",
+     "itens": [
+      {
+       "id": "renda_alimentante",
+       "nome": "Indícios da renda do alimentante (holerite, redes sociais, bens)",
+       "obrigatorio": false,
+       "palavras": [
+        "holerite",
+        "renda",
+        "instagram",
+        "veiculo",
+        "empresa"
+       ],
+       "por_que": "Binômio necessidade-possibilidade."
+      },
+      {
+       "id": "gastos_menor",
+       "nome": "Comprovantes de gastos do(s) filho(s)",
+       "obrigatorio": false,
+       "palavras": [
+        "escola",
+        "mensalidade",
+        "farmacia",
+        "plano de saude",
+        "recibo"
+       ],
+       "por_que": "Necessidade do alimentando."
+      },
+      {
+       "id": "titulo_alimentos",
+       "nome": "Decisão/acordo anterior de alimentos (revisional ou cumprimento)",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca",
+        "acordo",
+        "homologacao",
+        "alimentos provisorios"
+       ],
+       "por_que": "Base da revisão ou da execução."
+      },
+      {
+       "id": "rotina_criancas",
+       "nome": "Rotina das crianças (escola, saúde, quem cuida)",
+       "obrigatorio": false,
+       "palavras": [
+        "escola",
+        "rotina",
+        "pediatra"
+       ],
+       "por_que": "Guarda e plano de convivência."
+      }
+     ]
+    },
+    "medida_protetiva": {
+     "nome": "Medidas protetivas",
+     "itens": [
+      {
+       "id": "boletim_ocorrencia",
+       "nome": "Boletim de ocorrência",
+       "obrigatorio": false,
+       "palavras": [
+        "boletim de ocorrencia",
+        "b.o.",
+        "delegacia"
+       ],
+       "por_que": "Registro dos fatos."
+      },
+      {
+       "id": "provas_violencia",
+       "nome": "Prints, áudios, fotos, laudos e testemunhas",
+       "obrigatorio": true,
+       "palavras": [
+        "print",
+        "audio",
+        "laudo",
+        "exame de corpo de delito",
+        "testemunha"
+       ],
+       "por_que": "Prova da violência ou ameaça."
+      }
+     ]
+    },
+    "fase_processual": {
+     "nome": "Processo em curso",
+     "itens": [
+      {
+       "id": "numero_processo",
+       "nome": "Número do processo e juízo",
+       "obrigatorio": true,
+       "palavras": [
+        "processo n",
+        "autos n",
+        "pje",
+        "8.26."
+       ],
+       "por_que": "Endereçamento e protocolo."
+      },
+      {
+       "id": "inicial_autos",
+       "nome": "Petição inicial",
+       "obrigatorio": true,
+       "palavras": [
+        "peticao inicial",
+        "dos pedidos",
+        "da a causa o valor"
+       ],
+       "por_que": "Delimita a demanda."
+      },
+      {
+       "id": "contestacao",
+       "nome": "Contestação e documentos",
+       "obrigatorio": false,
+       "palavras": [
+        "contestacao",
+        "preliminar",
+        "requerido"
+       ],
+       "por_que": "Necessária para a réplica."
+      },
+      {
+       "id": "citacao",
+       "nome": "Mandado/carta de citação com data (para contestação)",
+       "obrigatorio": false,
+       "palavras": [
+        "citacao",
+        "mandado",
+        "aviso de recebimento",
+        "ar "
+       ],
+       "por_que": "Prazo de 15 dias úteis (art. 335 do CPC)."
+      },
+      {
+       "id": "sentenca",
+       "nome": "Sentença e data da intimação",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca",
+        "julgo",
+        "dispositivo"
+       ],
+       "por_que": "Apelação e contrarrazões (15 dias úteis)."
+      },
+      {
+       "id": "recurso_contrario",
+       "nome": "Apelação da parte contrária (para contrarrazões)",
+       "obrigatorio": false,
+       "palavras": [
+        "apelacao",
+        "razoes de apelacao",
+        "apelante"
+       ],
+       "por_que": "Delimita o que responder."
+      }
+     ]
+    }
+   }
+  },
+  "imobiliario": {
+   "comuns": [
+    {
+     "id": "dados_imovel",
+     "nome": "Endereço completo do imóvel e número da matrícula ou do contribuinte (IPTU)",
+     "obrigatorio": true,
+     "palavras": [
+      "matricula",
+      "iptu",
+      "contribuinte",
+      "endereco do imovel"
+     ],
+     "por_que": "Identificação e competência."
+    }
+   ],
+   "tipos": {
+    "usucapiao": {
+     "nome": "Usucapião (judicial ou extrajudicial)",
+     "itens": [
+      {
+       "id": "certidao_matricula",
+       "nome": "Certidão da matrícula/transcrição atualizada (ou negativa do Registro de Imóveis)",
+       "obrigatorio": true,
+       "palavras": [
+        "certidao de matricula",
+        "transcricao",
+        "registro de imoveis",
+        "onus reais"
+       ],
+       "por_que": "Titular registral a citar/notificar."
+      },
+      {
+       "id": "planta_memorial",
+       "nome": "Planta e memorial descritivo com ART/RRT",
+       "obrigatorio": true,
+       "palavras": [
+        "planta",
+        "memorial descritivo",
+        "art",
+        "rrt",
+        "engenheiro",
+        "agrimensor"
+       ],
+       "por_que": "Descrição exigida (art. 216-A LRP / inicial)."
+      },
+      {
+       "id": "prova_posse_tempo",
+       "nome": "Prova da posse ao longo do tempo: contas de luz/água, IPTU, recibos, fotos, correspondências",
+       "obrigatorio": true,
+       "palavras": [
+        "conta de luz",
+        "conta de agua",
+        "iptu",
+        "recibo",
+        "foto",
+        "carne"
+       ],
+       "por_que": "Tempo e ânimo de dono, ano a ano."
+      },
+      {
+       "id": "justo_titulo",
+       "nome": "Contrato de gaveta, cessão de direitos ou recibo de compra (se houver)",
+       "obrigatorio": false,
+       "palavras": [
+        "contrato de gaveta",
+        "cessao de direitos",
+        "compromisso de compra"
+       ],
+       "por_que": "Usucapião ordinária / sucessão de posses."
+      },
+      {
+       "id": "confrontantes",
+       "nome": "Nome e endereço dos confrontantes (vizinhos de lado e fundo)",
+       "obrigatorio": true,
+       "palavras": [
+        "confrontante",
+        "vizinho"
+       ],
+       "por_que": "Citação/notificação dos confrontantes."
+      },
+      {
+       "id": "certidoes_distribuidores",
+       "nome": "Certidões negativas dos distribuidores (estadual e federal) em nome do possuidor e do titular",
+       "obrigatorio": false,
+       "palavras": [
+        "certidao de distribuicao",
+        "distribuidor",
+        "acoes civeis"
+       ],
+       "por_que": "Ausência de oposição à posse."
+      },
+      {
+       "id": "testemunhas_posse",
+       "nome": "Testemunhas da posse (nome e contato)",
+       "obrigatorio": false,
+       "palavras": [
+        "testemunha"
+       ],
+       "por_que": "Prova oral / ata notarial."
+      }
+     ]
+    },
+    "regularizacao": {
+     "nome": "Regularização (adjudicação, retificação, averbação)",
+     "itens": [
+      {
+       "id": "compromisso_quitado",
+       "nome": "Compromisso de compra e venda e prova de quitação",
+       "obrigatorio": true,
+       "palavras": [
+        "compromisso de compra",
+        "quitacao",
+        "recibo",
+        "contrato"
+       ],
+       "por_que": "Adjudicação compulsória."
+      },
+      {
+       "id": "certidao_matricula_reg",
+       "nome": "Certidão da matrícula atualizada",
+       "obrigatorio": true,
+       "palavras": [
+        "matricula",
+        "registro de imoveis"
+       ],
+       "por_que": "Situação registral."
+      },
+      {
+       "id": "dados_vendedor",
+       "nome": "Dados do vendedor (vivo, falecido, empresa ativa/baixada)",
+       "obrigatorio": false,
+       "palavras": [
+        "vendedor",
+        "construtora",
+        "loteadora"
+       ],
+       "por_que": "Quem notificar/citar."
+      },
+      {
+       "id": "habite_se",
+       "nome": "Habite-se / alvará / certidão de construção (para averbação)",
+       "obrigatorio": false,
+       "palavras": [
+        "habite-se",
+        "alvara",
+        "averbacao de construcao"
+       ],
+       "por_que": "Averbação da construção."
+      }
+     ]
+    },
+    "compra_venda_distrato": {
+     "nome": "Compra e venda / distrato",
+     "itens": [
+      {
+       "id": "contrato_imovel",
+       "nome": "Contrato ou proposta de compra e venda",
+       "obrigatorio": true,
+       "palavras": [
+        "contrato",
+        "proposta",
+        "compromisso"
+       ],
+       "por_que": "Cláusulas, preço e penalidades."
+      },
+      {
+       "id": "comprovantes_pagamento",
+       "nome": "Comprovantes dos valores pagos",
+       "obrigatorio": false,
+       "palavras": [
+        "comprovante",
+        "boleto",
+        "pagamento",
+        "sinal"
+       ],
+       "por_que": "Restituição / quitação."
+      },
+      {
+       "id": "certidoes_vendedor",
+       "nome": "Certidões do vendedor e do imóvel (matrícula, IPTU, condomínio)",
+       "obrigatorio": false,
+       "palavras": [
+        "certidao",
+        "matricula",
+        "iptu",
+        "condominio"
+       ],
+       "por_que": "Análise de risco da compra."
+      },
+      {
+       "id": "comunicacoes_empresa",
+       "nome": "E-mails, notificações e respostas da construtora/vendedor",
+       "obrigatorio": false,
+       "palavras": [
+        "email",
+        "notificacao",
+        "protocolo"
+       ],
+       "por_que": "Recusa ou mora da outra parte."
+      }
+     ]
+    },
+    "locacao": {
+     "nome": "Locação e despejo",
+     "itens": [
+      {
+       "id": "contrato_locacao",
+       "nome": "Contrato de locação e garantia",
+       "obrigatorio": true,
+       "palavras": [
+        "contrato de locacao",
+        "fiador",
+        "caucao",
+        "seguro fianca"
+       ],
+       "por_que": "Base do despejo/cobrança."
+      },
+      {
+       "id": "debito_aluguel",
+       "nome": "Planilha de aluguéis e encargos em atraso",
+       "obrigatorio": false,
+       "palavras": [
+        "aluguel",
+        "atraso",
+        "condominio",
+        "iptu"
+       ],
+       "por_que": "Valor da cobrança."
+      },
+      {
+       "id": "notificacoes_locacao",
+       "nome": "Notificações trocadas com o inquilino/locador",
+       "obrigatorio": false,
+       "palavras": [
+        "notificacao",
+        "denuncia"
+       ],
+       "por_que": "Prova da mora ou da denúncia."
+      }
+     ]
+    },
+    "posse": {
+     "nome": "Posse",
+     "itens": [
+      {
+       "id": "prova_posse",
+       "nome": "Prova da posse (contrato de compra e venda/cessão, contas, IPTU, fotos, testemunhas)",
+       "obrigatorio": true,
+       "palavras": [
+        "posse",
+        "cessao de direitos",
+        "compra e venda",
+        "iptu",
+        "conta de luz"
+       ],
+       "por_que": "Art. 561, I, do CPC."
+      },
+      {
+       "id": "prova_esbulho",
+       "nome": "Prova do esbulho/turbação/ameaça e da DATA (fotos, B.O., notificação, mensagens)",
+       "obrigatorio": true,
+       "palavras": [
+        "esbulho",
+        "invasao",
+        "turbacao",
+        "ameaca",
+        "boletim de ocorrencia"
+       ],
+       "por_que": "Art. 561, II e III, do CPC; posse nova (menos de ano e dia) permite liminar."
+      },
+      {
+       "id": "documentos_imovel",
+       "nome": "Matrícula/croqui/localização do imóvel",
+       "obrigatorio": false,
+       "palavras": [
+        "matricula",
+        "croqui",
+        "planta",
+        "localizacao",
+        "lote"
+       ],
+       "por_que": "Individualização do bem."
+      }
+     ]
+    },
+    "fase_processual": {
+     "nome": "Processo em curso",
+     "itens": [
+      {
+       "id": "numero_processo",
+       "nome": "Número do processo e juízo",
+       "obrigatorio": true,
+       "palavras": [
+        "processo n",
+        "autos n",
+        "pje",
+        "8.26."
+       ],
+       "por_que": "Endereçamento e protocolo."
+      },
+      {
+       "id": "inicial_autos",
+       "nome": "Petição inicial",
+       "obrigatorio": true,
+       "palavras": [
+        "peticao inicial",
+        "dos pedidos",
+        "da a causa o valor"
+       ],
+       "por_que": "Delimita a demanda."
+      },
+      {
+       "id": "contestacao",
+       "nome": "Contestação e documentos",
+       "obrigatorio": false,
+       "palavras": [
+        "contestacao",
+        "preliminar",
+        "requerido"
+       ],
+       "por_que": "Necessária para a réplica."
+      },
+      {
+       "id": "citacao",
+       "nome": "Mandado/carta de citação com data (para contestação)",
+       "obrigatorio": false,
+       "palavras": [
+        "citacao",
+        "mandado",
+        "aviso de recebimento",
+        "ar "
+       ],
+       "por_que": "Prazo de 15 dias úteis (art. 335 do CPC)."
+      },
+      {
+       "id": "sentenca",
+       "nome": "Sentença e data da intimação",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca",
+        "julgo",
+        "dispositivo"
+       ],
+       "por_que": "Apelação e contrarrazões (15 dias úteis)."
+      },
+      {
+       "id": "recurso_contrario",
+       "nome": "Apelação da parte contrária (para contrarrazões)",
+       "obrigatorio": false,
+       "palavras": [
+        "apelacao",
+        "razoes de apelacao",
+        "apelante"
+       ],
+       "por_que": "Delimita o que responder."
+      }
+     ]
+    }
+   }
+  },
+  "civel": {
+   "comuns": [
+    {
+     "id": "provas_fatos",
+     "nome": "Provas dos fatos (conversas, e-mails, fotos, protocolos)",
+     "obrigatorio": false,
+     "palavras": [
+      "whatsapp",
+      "print",
+      "conversa",
+      "e-mail",
+      "foto",
+      "protocolo"
+     ],
+     "por_que": "O juiz precisa enxergar o caso."
+    }
+   ],
+   "tipos": {
+    "contratos": {
+     "nome": "Contratos",
+     "itens": [
+      {
+       "id": "contrato",
+       "nome": "Contrato (e aditivos) assinado",
+       "obrigatorio": true,
+       "palavras": [
+        "contrato",
+        "instrumento particular",
+        "aditivo",
+        "clausula"
+       ],
+       "por_que": "Fonte da obrigação."
+      },
+      {
+       "id": "prova_pagamento",
+       "nome": "Comprovantes de pagamento / extratos",
+       "obrigatorio": false,
+       "palavras": [
+        "comprovante",
+        "pix",
+        "ted",
+        "boleto",
+        "extrato",
+        "recibo"
+       ],
+       "por_que": "Prova do cumprimento pela parte."
+      },
+      {
+       "id": "notificacao",
+       "nome": "Notificação extrajudicial e resposta",
+       "obrigatorio": false,
+       "palavras": [
+        "notificacao",
+        "constituicao em mora",
+        "interpelacao"
+       ],
+       "por_que": "Mora e tentativa de solução."
+      }
+     ]
+    },
+    "consumidor": {
+     "nome": "Consumidor",
+     "itens": [
+      {
+       "id": "prova_relacao_consumo",
+       "nome": "Nota fiscal, contrato, fatura ou extrato que prove a relação",
+       "obrigatorio": true,
+       "palavras": [
+        "nota fiscal",
+        "fatura",
+        "contrato",
+        "extrato",
+        "pedido"
+       ],
+       "por_que": "Relação de consumo (arts. 2º e 3º do CDC)."
+      },
+      {
+       "id": "extrato_descontos",
+       "nome": "Extrato do INSS (histórico de empréstimos) ou bancário com os descontos",
+       "obrigatorio": false,
+       "palavras": [
+        "historico de emprestimos",
+        "extrato",
+        "desconto",
+        "consignado",
+        "rmc",
+        "rcc"
+       ],
+       "por_que": "Descontos indevidos e repetição em dobro."
+      },
+      {
+       "id": "extrato_negativacao",
+       "nome": "Extrato oficial da negativação (Serasa/SPC/Boa Vista), não só print de aplicativo",
+       "obrigatorio": false,
+       "palavras": [
+        "serasa",
+        "spc",
+        "boa vista",
+        "negativacao",
+        "protesto"
+       ],
+       "por_que": "Prova da inscrição; conferir negativações anteriores."
+      },
+      {
+       "id": "reclamacao_previa",
+       "nome": "Protocolo de reclamação (SAC, Procon, consumidor.gov.br) e prints de atendimento",
+       "obrigatorio": false,
+       "palavras": [
+        "protocolo",
+        "procon",
+        "consumidor.gov",
+        "sac",
+        "atendimento"
+       ],
+       "por_que": "Tentativa de solução e desvio produtivo."
+      },
+      {
+       "id": "laudo_vicio",
+       "nome": "Ordens de serviço, laudo técnico, fotos e vídeos do vício",
+       "obrigatorio": false,
+       "palavras": [
+        "ordem de servico",
+        "laudo tecnico",
+        "assistencia tecnica",
+        "garantia"
+       ],
+       "por_que": "Vício do produto/serviço (art. 18 do CDC)."
+      },
+      {
+       "id": "boletim_ocorrencia",
+       "nome": "Boletim de ocorrência (se houver fraude)",
+       "obrigatorio": false,
+       "palavras": [
+        "boletim de ocorrencia",
+        "b.o",
+        "registro de ocorrencia"
+       ],
+       "por_que": "Fraude na contratação."
+      }
+     ]
+    },
+    "responsabilidade_civil": {
+     "nome": "Responsabilidade civil",
+     "itens": [
+      {
+       "id": "prova_fato",
+       "nome": "Prova do fato (B.O., fotos, vídeos, mensagens, testemunhas)",
+       "obrigatorio": true,
+       "palavras": [
+        "boletim de ocorrencia",
+        "foto",
+        "video",
+        "mensagem",
+        "testemunha"
+       ],
+       "por_que": "Ato ilícito (arts. 186 e 927 do Código Civil)."
+      },
+      {
+       "id": "prova_dano_material",
+       "nome": "Comprovantes do dano material (orçamentos, notas, recibos)",
+       "obrigatorio": false,
+       "palavras": [
+        "orcamento",
+        "nota fiscal",
+        "recibo",
+        "conserto",
+        "despesa"
+       ],
+       "por_que": "Danos emergentes e lucros cessantes."
+      },
+      {
+       "id": "prova_dano_moral",
+       "nome": "Elementos do dano moral (repercussão, laudos, exposição)",
+       "obrigatorio": false,
+       "palavras": [
+        "laudo",
+        "psicolog",
+        "atestado",
+        "publicacao"
+       ],
+       "por_que": "Quantificação do dano moral."
+      }
+     ]
+    },
+    "fase_processual": {
+     "nome": "Processo em curso",
+     "itens": [
+      {
+       "id": "numero_processo",
+       "nome": "Número do processo e juízo",
+       "obrigatorio": true,
+       "palavras": [
+        "processo n",
+        "autos n",
+        "pje",
+        "8.26."
+       ],
+       "por_que": "Endereçamento e protocolo."
+      },
+      {
+       "id": "inicial_autos",
+       "nome": "Petição inicial",
+       "obrigatorio": true,
+       "palavras": [
+        "peticao inicial",
+        "dos pedidos",
+        "da a causa o valor"
+       ],
+       "por_que": "Delimita a demanda."
+      },
+      {
+       "id": "contestacao",
+       "nome": "Contestação e documentos",
+       "obrigatorio": false,
+       "palavras": [
+        "contestacao",
+        "preliminar",
+        "requerido"
+       ],
+       "por_que": "Necessária para a réplica."
+      },
+      {
+       "id": "citacao",
+       "nome": "Mandado/carta de citação com data (para contestação)",
+       "obrigatorio": false,
+       "palavras": [
+        "citacao",
+        "mandado",
+        "aviso de recebimento",
+        "ar "
+       ],
+       "por_que": "Prazo de 15 dias úteis (art. 335 do CPC)."
+      },
+      {
+       "id": "sentenca",
+       "nome": "Sentença e data da intimação",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca",
+        "julgo",
+        "dispositivo"
+       ],
+       "por_que": "Apelação e contrarrazões (15 dias úteis)."
+      },
+      {
+       "id": "recurso_contrario",
+       "nome": "Apelação da parte contrária (para contrarrazões)",
+       "obrigatorio": false,
+       "palavras": [
+        "apelacao",
+        "razoes de apelacao",
+        "apelante"
+       ],
+       "por_que": "Delimita o que responder."
+      }
+     ]
+    }
+   }
+  },
+  "trabalhista": {
+   "comuns": [
+    {
+     "id": "ctps",
+     "nome": "CTPS (física ou digital)",
+     "obrigatorio": true,
+     "palavras": [
+      "ctps",
+      "carteira de trabalho"
+     ],
+     "por_que": "Prova do vínculo, função, salário e datas."
+    },
+    {
+     "id": "holerites",
+     "nome": "Holerites/contracheques",
+     "obrigatorio": true,
+     "palavras": [
+      "holerite",
+      "contracheque",
+      "recibo de pagamento",
+      "demonstrativo de pagamento"
+     ],
+     "por_que": "Salário, verbas pagas e diferenças."
+    },
+    {
+     "id": "trct",
+     "nome": "TRCT e comprovante de pagamento da rescisão",
+     "obrigatorio": false,
+     "palavras": [
+      "trct",
+      "termo de rescisao",
+      "rescisao do contrato"
+     ],
+     "por_que": "Verbas rescisórias e multa do art. 477."
+    },
+    {
+     "id": "extrato_fgts",
+     "nome": "Extrato analítico do FGTS",
+     "obrigatorio": true,
+     "palavras": [
+      "fgts",
+      "extrato analitico",
+      "caixa economica"
+     ],
+     "por_que": "Depósitos faltantes e multa de 40%."
+    },
+    {
+     "id": "provas_conversas",
+     "nome": "Conversas, prints, e-mails, fotos e vídeos",
+     "obrigatorio": false,
+     "palavras": [
+      "whatsapp",
+      "print",
+      "conversa",
+      "mensagem",
+      "e-mail",
+      "foto"
+     ],
+     "por_que": "Prova dos fatos alegados."
+    },
+    {
+     "id": "testemunhas",
+     "nome": "Nome e contato de testemunhas (até 3 no ordinário, 2 no sumaríssimo)",
+     "obrigatorio": false,
+     "palavras": [
+      "testemunha"
+     ],
+     "por_que": "Prova oral da jornada e dos fatos."
+    }
+   ],
+   "tipos": {
+    "reclamacao_verbas": {
+     "nome": "Verbas rescisórias, horas extras e adicionais",
+     "itens": [
+      {
+       "id": "controles_ponto",
+       "nome": "Controles/cartões de ponto (ou relato detalhado da jornada real)",
+       "obrigatorio": false,
+       "palavras": [
+        "cartao de ponto",
+        "controle de jornada",
+        "espelho de ponto",
+        "registro de ponto"
+       ],
+       "por_que": "Horas extras e intervalo."
+      },
+      {
+       "id": "cct",
+       "nome": "Convenção/acordo coletivo da categoria",
+       "obrigatorio": false,
+       "palavras": [
+        "convencao coletiva",
+        "acordo coletivo",
+        "cct",
+        "act "
+       ],
+       "por_que": "Adicionais e pisos convencionais."
+      },
+      {
+       "id": "ppp_epi",
+       "nome": "PPP, ASOs e fichas de EPI (se pedir insalubridade/periculosidade)",
+       "obrigatorio": false,
+       "palavras": [
+        "ppp",
+        "perfil profissiografico",
+        "aso",
+        "epi",
+        "ltcat"
+       ],
+       "por_que": "Prova da exposição a agentes."
+      }
+     ]
+    },
+    "reclamacao_rescisao_indireta": {
+     "nome": "Rescisão indireta",
+     "itens": [
+      {
+       "id": "prova_falta_grave",
+       "nome": "Prova da falta grave do empregador (FGTS sem depósito, salários atrasados, mensagens, advertências)",
+       "obrigatorio": true,
+       "palavras": [
+        "atraso",
+        "fgts",
+        "assedio",
+        "mensagem",
+        "advertencia"
+       ],
+       "por_que": "Art. 483 da CLT: indicar alínea e fatos com datas."
+      },
+      {
+       "id": "gestante",
+       "nome": "Exame/atestado de gravidez (se gestante)",
+       "obrigatorio": false,
+       "palavras": [
+        "gestante",
+        "gravidez",
+        "ultrassom obstetrico",
+        "beta hcg"
+       ],
+       "por_que": "Estabilidade (art. 10, II, b, do ADCT)."
+      }
+     ]
+    },
+    "reclamacao_doenca_acidente": {
+     "nome": "Doença ocupacional / acidente de trabalho",
+     "itens": [
+      {
+       "id": "cat",
+       "nome": "CAT (comunicação de acidente de trabalho)",
+       "obrigatorio": false,
+       "palavras": [
+        "cat",
+        "comunicacao de acidente"
+       ],
+       "por_que": "Nexo e data do acidente."
+      },
+      {
+       "id": "docs_medicos",
+       "nome": "Atestados, laudos, exames e receitas",
+       "obrigatorio": true,
+       "palavras": [
+        "atestado",
+        "laudo",
+        "exame",
+        "cid",
+        "relatorio medico"
+       ],
+       "por_que": "Dano e nexo causal/concausal."
+      },
+      {
+       "id": "beneficio_inss",
+       "nome": "Carta do INSS (B91 ou B31) e período de afastamento",
+       "obrigatorio": false,
+       "palavras": [
+        "b91",
+        "b31",
+        "auxilio por incapacidade",
+        "auxilio-doenca",
+        "acidentario"
+       ],
+       "por_que": "Estabilidade de 12 meses (art. 118 da Lei nº 8.213/1991)."
+      },
+      {
+       "id": "ppp_aso",
+       "nome": "PPP e ASOs",
+       "obrigatorio": false,
+       "palavras": [
+        "ppp",
+        "aso",
+        "atestado de saude ocupacional"
+       ],
+       "por_que": "Condições de trabalho e exames ocupacionais."
+      }
+     ]
+    },
+    "defesa_empresa": {
+     "nome": "Contestação (defesa da empresa)",
+     "itens": [
+      {
+       "id": "notificacao_inicial",
+       "nome": "Notificação e cópia da reclamação trabalhista",
+       "obrigatorio": true,
+       "palavras": [
+        "notificacao",
+        "reclamacao trabalhista",
+        "reclamante"
+       ],
+       "por_que": "Delimita a defesa e a data da audiência."
+      },
+      {
+       "id": "contrato_social",
+       "nome": "Contrato social/estatuto e documentos do representante",
+       "obrigatorio": true,
+       "palavras": [
+        "contrato social",
+        "estatuto",
+        "cnpj",
+        "alteracao contratual"
+       ],
+       "por_que": "Representação da empresa."
+      },
+      {
+       "id": "carta_preposicao",
+       "nome": "Carta de preposição",
+       "obrigatorio": true,
+       "palavras": [
+        "carta de preposicao",
+        "preposto"
+       ],
+       "por_que": "Art. 843, § 1º, da CLT."
+      },
+      {
+       "id": "docs_contrato_empresa",
+       "nome": "Ficha de registro, contrato de trabalho, cartões de ponto, recibos, TRCT, FGTS",
+       "obrigatorio": true,
+       "palavras": [
+        "ficha de registro",
+        "contrato de trabalho",
+        "cartao de ponto",
+        "recibo",
+        "trct",
+        "fgts"
+       ],
+       "por_que": "Prova de pagamento e da jornada."
+      },
+      {
+       "id": "seguranca_trabalho",
+       "nome": "Fichas de EPI com CA, PGR/PCMSO/LTCAT (se houver pedido de adicional)",
+       "obrigatorio": false,
+       "palavras": [
+        "epi",
+        "certificado de aprovacao",
+        "pgr",
+        "pcmso",
+        "ltcat",
+        "ppra"
+       ],
+       "por_que": "Neutralização dos agentes (art. 191 da CLT)."
+      }
+     ]
+    },
+    "fase_processual": {
+     "nome": "Processo em curso",
+     "itens": [
+      {
+       "id": "numero_processo",
+       "nome": "Número do processo e Vara do Trabalho",
+       "obrigatorio": true,
+       "palavras": [
+        "processo n",
+        "atord",
+        "atsum",
+        "pje"
+       ],
+       "por_que": "Endereçamento e protocolo."
+      },
+      {
+       "id": "inicial_autos",
+       "nome": "Reclamação trabalhista (inicial)",
+       "obrigatorio": true,
+       "palavras": [
+        "reclamacao trabalhista",
+        "dos pedidos",
+        "reclamante"
+       ],
+       "por_que": "Delimita os pedidos."
+      },
+      {
+       "id": "contestacao",
+       "nome": "Contestação e documentos da reclamada",
+       "obrigatorio": false,
+       "palavras": [
+        "contestacao",
+        "defesa",
+        "reclamada"
+       ],
+       "por_que": "Necessária para a réplica."
+      },
+      {
+       "id": "ata_audiencia",
+       "nome": "Atas de audiência e depoimentos",
+       "obrigatorio": false,
+       "palavras": [
+        "ata de audiencia",
+        "depoimento",
+        "testemunha"
+       ],
+       "por_que": "Prova oral para recurso."
+      },
+      {
+       "id": "laudo_pericial",
+       "nome": "Laudo pericial",
+       "obrigatorio": false,
+       "palavras": [
+        "laudo pericial",
+        "perito"
+       ],
+       "por_que": "Insalubridade, periculosidade, doença."
+      },
+      {
+       "id": "sentenca",
+       "nome": "Sentença e data da intimação",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca",
+        "julgo",
+        "dispositivo"
+       ],
+       "por_que": "Recurso ordinário e contrarrazões (8 dias úteis)."
+      },
+      {
+       "id": "recurso_contrario",
+       "nome": "Recurso ordinário da parte contrária (para contrarrazões)",
+       "obrigatorio": false,
+       "palavras": [
+        "recurso ordinario",
+        "razoes recursais",
+        "recorrente"
+       ],
+       "por_que": "Delimita o que responder."
+      }
+     ]
+    }
+   }
+  },
+  "previdenciario": {
+   "comuns": [
+    {
+     "id": "cnis",
+     "nome": "CNIS completo (extrato previdenciário)",
+     "obrigatorio": true,
+     "palavras": [
+      "cnis",
+      "cadastro nacional de informacoes sociais",
+      "extrato previdenciario",
+      "relacoes previdenciarias"
+     ],
+     "por_que": "Qualidade de segurado, carência e vínculos."
+    },
+    {
+     "id": "indeferimento_inss",
+     "nome": "Comunicação de decisão / carta de indeferimento do INSS (com DER e NB)",
+     "obrigatorio": true,
+     "palavras": [
+      "comunicacao de decisao",
+      "indeferimento",
+      "indeferido",
+      "carta de concessao",
+      "numero do beneficio",
+      "nb ",
+      "der "
+     ],
+     "por_que": "Interesse de agir (Tema 350 do STF) e termo inicial."
+    },
+    {
+     "id": "processo_administrativo",
+     "nome": "Cópia do processo administrativo do INSS",
+     "obrigatorio": false,
+     "palavras": [
+      "processo administrativo",
+      "copia do processo",
+      "requerimento de beneficio",
+      "meu inss",
+      "exigencia"
+     ],
+     "por_que": "Mostra o que o INSS analisou e por que negou."
+    },
+    {
+     "id": "ctps",
+     "nome": "CTPS (física ou digital)",
+     "obrigatorio": false,
+     "palavras": [
+      "ctps",
+      "carteira de trabalho",
+      "carteira de trabalho digital"
+     ],
+     "por_que": "Vínculos e atividade habitual."
+    }
+   ],
+   "tipos": {
+    "bpc_loas": {
+     "nome": "BPC/LOAS",
+     "itens": [
+      {
+       "id": "cadunico",
+       "nome": "Cadastro Único (CadÚnico) atualizado",
+       "obrigatorio": true,
+       "palavras": [
+        "cadunico",
+        "cadastro unico",
+        "folha resumo",
+        "nis"
+       ],
+       "por_que": "Requisito do benefício; base da renda familiar."
+      },
+      {
+       "id": "docs_grupo_familiar",
+       "nome": "Documentos de todos do grupo familiar (RG/CPF/certidões)",
+       "obrigatorio": true,
+       "palavras": [
+        "grupo familiar",
+        "certidao de nascimento",
+        "certidao de casamento",
+        "dependentes"
+       ],
+       "por_que": "Composição do grupo (art. 20, § 1º, da Lei nº 8.742/1993)."
+      },
+      {
+       "id": "renda_grupo",
+       "nome": "Comprovantes de renda do grupo familiar",
+       "obrigatorio": true,
+       "palavras": [
+        "holerite",
+        "contracheque",
+        "extrato de pagamento",
+        "renda",
+        "salario"
+       ],
+       "por_que": "Cálculo da renda por pessoa."
+      },
+      {
+       "id": "despesas",
+       "nome": "Comprovantes de despesas (remédios, aluguel, fraldas, transporte)",
+       "obrigatorio": false,
+       "palavras": [
+        "recibo",
+        "aluguel",
+        "farmacia",
+        "nota fiscal",
+        "medicamento",
+        "fralda"
+       ],
+       "por_que": "Miserabilidade por outros meios (art. 20, § 11)."
+      },
+      {
+       "id": "laudos_deficiencia",
+       "nome": "Laudos médicos com CID e impedimento de longo prazo (hipótese deficiência)",
+       "obrigatorio": false,
+       "palavras": [
+        "laudo",
+        "relatorio medico",
+        "cid",
+        "atestado",
+        "deficiencia"
+       ],
+       "por_que": "Impedimento de longo prazo (mínimo 2 anos)."
+      }
+     ]
+    },
+    "incapacidade": {
+     "nome": "Auxílio por incapacidade / aposentadoria por incapacidade permanente",
+     "itens": [
+      {
+       "id": "laudo_atualizado",
+       "nome": "Laudo/relatório médico atualizado com CID, DID, DII e limitações",
+       "obrigatorio": true,
+       "palavras": [
+        "laudo",
+        "relatorio medico",
+        "cid",
+        "atestado",
+        "incapacidade",
+        "afastamento"
+       ],
+       "por_que": "Prova central da incapacidade; o escritório reproduz o laudo na petição."
+      },
+      {
+       "id": "exames",
+       "nome": "Exames de imagem e laboratoriais",
+       "obrigatorio": false,
+       "palavras": [
+        "ressonancia",
+        "tomografia",
+        "raio x",
+        "radiografia",
+        "ultrassom",
+        "eletroneuromiografia",
+        "exame"
+       ],
+       "por_que": "Corroboram o diagnóstico."
+      },
+      {
+       "id": "receitas_tratamento",
+       "nome": "Receitas e comprovantes de tratamento",
+       "obrigatorio": false,
+       "palavras": [
+        "receita",
+        "receituario",
+        "prescricao",
+        "fisioterapia",
+        "tratamento"
+       ],
+       "por_que": "Mostram tratamento em curso."
+      },
+      {
+       "id": "beneficios_anteriores",
+       "nome": "Histórico de benefícios anteriores (se houver)",
+       "obrigatorio": false,
+       "palavras": [
+        "historico de creditos",
+        "beneficio anterior",
+        "cessacao",
+        "alta programada"
+       ],
+       "por_que": "Reconhecimento prévio do INSS e DCB."
+      }
+     ]
+    },
+    "rural": {
+     "nome": "Aposentadoria rural por idade / averbação de tempo rural",
+     "itens": [
+      {
+       "id": "autodeclaracao_rural",
+       "nome": "Autodeclaração do segurado especial (rural)",
+       "obrigatorio": true,
+       "palavras": [
+        "autodeclaracao",
+        "segurado especial"
+       ],
+       "por_que": "Documento exigido pelo INSS para o período rural."
+      },
+      {
+       "id": "prova_material_rural",
+       "nome": "Início de prova material contemporânea (ITR/CCIR, notas de produtor, contrato de arrendamento/parceria, certidões com profissão lavrador, fichas de sindicato, matrícula escolar rural)",
+       "obrigatorio": true,
+       "palavras": [
+        "itr",
+        "ccir",
+        "nota de produtor",
+        "bloco de produtor",
+        "arrendamento",
+        "parceria",
+        "lavrador",
+        "agricultor",
+        "sindicato dos trabalhadores rurais",
+        "incra",
+        "dap",
+        "caf "
+       ],
+       "por_que": "Súmula 149 do STJ: prova só testemunhal não basta."
+      },
+      {
+       "id": "documentos_imovel_rural",
+       "nome": "Documentos do imóvel rural (matrícula, escritura, posse)",
+       "obrigatorio": false,
+       "palavras": [
+        "matricula",
+        "escritura",
+        "imovel rural",
+        "sitio",
+        "fazenda"
+       ],
+       "por_que": "Liga a família à terra trabalhada."
+      },
+      {
+       "id": "rol_testemunhas",
+       "nome": "Nome, endereço e contato de 2 ou 3 testemunhas do trabalho rural",
+       "obrigatorio": true,
+       "palavras": [
+        "testemunha",
+        "rol de testemunhas"
+       ],
+       "por_que": "Complementa o início de prova material em audiência."
+      }
+     ]
+    },
+    "administrativo_crps": {
+     "nome": "Recurso ao CRPS",
+     "itens": [
+      {
+       "id": "decisao_recorrida",
+       "nome": "Decisão do INSS recorrida, com data da ciência",
+       "obrigatorio": true,
+       "palavras": [
+        "comunicacao de decisao",
+        "indeferimento",
+        "ciencia"
+       ],
+       "por_que": "Conta o prazo de 30 dias e define o que atacar."
+      },
+      {
+       "id": "documentos_novos",
+       "nome": "Documentos novos que a decisão não considerou",
+       "obrigatorio": false,
+       "palavras": [
+        "laudo",
+        "relatorio",
+        "declaracao",
+        "certidao"
+       ],
+       "por_que": "Reforçam o pedido de reforma."
+      }
+     ]
+    },
+    "fase_processual": {
+     "nome": "Processo em curso",
+     "itens": [
+      {
+       "id": "numero_processo",
+       "nome": "Número do processo e juízo",
+       "obrigatorio": true,
+       "palavras": [
+        "processo n",
+        "autos n",
+        "pje",
+        "eproc"
+       ],
+       "por_que": "Endereçamento e protocolo."
+      },
+      {
+       "id": "inicial_autos",
+       "nome": "Petição inicial do processo",
+       "obrigatorio": true,
+       "palavras": [
+        "peticao inicial",
+        "dos pedidos",
+        "da a causa o valor"
+       ],
+       "por_que": "Delimita o pedido."
+      },
+      {
+       "id": "contestacao_inss",
+       "nome": "Contestação do INSS e documentos",
+       "obrigatorio": false,
+       "palavras": [
+        "contestacao",
+        "procuradoria federal",
+        "advocacia-geral da uniao"
+       ],
+       "por_que": "Necessária para réplica."
+      },
+      {
+       "id": "laudo_pericial",
+       "nome": "Laudo pericial judicial",
+       "obrigatorio": false,
+       "palavras": [
+        "laudo pericial",
+        "perito",
+        "quesitos"
+       ],
+       "por_que": "Base para quesitos complementares, impugnação e recurso."
+      },
+      {
+       "id": "sentenca",
+       "nome": "Sentença/decisão recorrida e data da intimação",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca",
+        "julgo procedente",
+        "julgo improcedente",
+        "dispositivo",
+        "acordao"
+       ],
+       "por_que": "Necessária para recurso e contrarrazões (prazo)."
+      },
+      {
+       "id": "recurso_contrario",
+       "nome": "Recurso da parte contrária (para contrarrazões)",
+       "obrigatorio": false,
+       "palavras": [
+        "razoes de recurso",
+        "apelacao",
+        "recurso inominado",
+        "recorrente"
+       ],
+       "por_que": "Delimita o que responder."
+      }
+     ]
+    }
+   }
+  }
+ }
+}
