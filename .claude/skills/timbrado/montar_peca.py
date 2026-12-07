@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coloca um texto (um paragrafo por linha) no timbrado do escritorio. Uso:
+"""Coloca um texto (um parágrafo por linha) no papel timbrado da Santos & Soares. Uso:
     python montar_peca.py --texto PECA.txt --saida PECA.docx
 """
 import argparse

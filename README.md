@@ -1,81 +1,85 @@
-# Sistema Santos & Soares
+# Santos & Soares Advogados: Sistema e Automações
 
-> **Santos & Soares Advogados** — Dr. João Pedro Soares de Oliveira Silva, OAB/RS 126.126
-> (CRISTIANE DE OLIVEIRA SILVA SOCIEDADE INDIVIDUAL DE ADVOCACIA, CNPJ 55.233.303/0001-46),
-> Av. Deputado Emílio Carlos, nº 188, Limão, São Paulo/SP. Equipe: Dr. João Pedro Soares (titular, admin),
-> Dra. Magda e Dra. Carla. Áreas: família e sucessões, imobiliário/regularização (carro-chefe),
-> cível/consumidor, trabalhista e previdenciário. Stack dela: ADVBOX, Asaas, ZapSign.
->
-> Montado em 01/12/2026 a partir da versão atual do sistema-base (de 25/11/2026).
-> Pendências de implantação em `docs/IMPLANTACAO_SANTOS_SOARES.md`.
+Sistema web do **Santos & Soares Advogados**, escritório de advocacia **tributária para empresas**, de atuação
+nacional. Sede em Porto Alegre/RS (Av. Sen. Tarso Dutra, 565, sala 1405, 14º andar, Petrópolis, CEP 90690-140).
 
-Central de operação do escritório: atendimento por WhatsApp com IA, CRM de leads,
-contratação com assinatura digital, cadastro de clientes e processos, controladoria
-(publicações e prazos), tarefas, produção de peças no timbrado, financeiro, marketing,
-RH, painel de metas e Portal do Cliente.
+> Mote do escritório: "Ajudamos sua empresa a economizar impostos em até 90%".
+> Nunca prometer porcentagem de desconto ao lead. "Até 70%" só como teto legal, nunca como garantia.
 
-> Domínio de produção: `sistema.santossoares.com.br` (**A CONFIRMAR**).
+## O que o sistema faz
+
+- **Comercial (CRM)**: funil tributário único, do lead ao contrato e à execução (ver abaixo), com painel comercial.
+- **Atendimento por WhatsApp**: linha própria do escritório, robô de triagem (IA) e fila de aprovação dos sócios.
+  Nada de conteúdo jurídico ou valor sai sem aprovação. O robô nunca cita preço.
+- **Contratação**: boas-vindas, lista de documentos, procuração eletrônica no e-CAC, contrato e assinatura (ZapSign).
+- **Portal do cliente** e **sincronização** de documentos assinados para a pasta da empresa no Drive.
+- **Financeiro** (Asaas) e **rotinas automáticas** (robôs em `SYNC/`).
+
+## Funil comercial (quadro 10, entrada única)
+
+| # | Coluna | Significado |
+| --- | --- | --- |
+| 1 | Caixa de Entrada | lead novo, ainda sem triagem |
+| 2 | Em qualificação | robô ou SDR conversando |
+| 3 | Qualificado | os 7 campos preenchidos, pronto para a R1 |
+| 4 | Falta agendar R1 | falta marcar o diagnóstico gratuito |
+| 5 | R1 agendada | diagnóstico marcado (confirmações na véspera e no dia) |
+| 6 | R1 feita | diagnóstico realizado |
+| 7 | Parecer vendido | empresa comprou o parecer de viabilidade |
+| 8 | Parecer em elaboração | parecer sendo feito pela equipe técnica |
+| 9 | R2 agendada | reunião de proposta depois do parecer |
+| 10 | Proposta | proposta enviada (fixo parcelado + êxito) |
+| 11 | Fechou! Contrato enviado | contrato enviado para assinatura |
+| 12 | Contrato assinado | contrato assinado (passa à esteira pós-venda) |
+| 13 | Em execução | pedido à PGFN, revisão da CAPAG ou adesão em andamento |
+| 14 | Follow-up 48h | retorno com data marcada |
+| 15 | Perdidos | não respondeu, não quis, não pagou o parecer; o motivo fica na nota |
+| 16 | Desqualificado | fora do perfil (sem CNPJ, dívida baixa, já tem advogado tributário) |
+
+Ids e nomes em `SISTEMA/backend/app/whatsapp/funis.py`. Os ids dos quadros (10, 11, 18, 20) são fixos.
 
 ## Estrutura
 
 ```
-SISTEMA/
-  backend/            API FastAPI (app/main_vps.py = entrada de produção)
-  frontend/dist/      tela que vai para o ar (bundle + blocos .js)
-  frontend/portal/    Portal do Cliente
-  frontend/src_referencia/  código-fonte React antigo, só referência
-  deploy/deploy.py    envio de mudanças para a VPS com trava (--puxar / --simular)
-INTEGRACOES/          Google, ZapSign, Asaas, Meta, e-mail, agenda
-SYNC/                 rotinas automáticas (fluxos do CRM, cobranças, vigias)
-voz_ia/               ligação feita pela IA (ElevenLabs)
-deploy/               instalador da VPS, systemd, nginx, crontab, Windows
-config/.env.example   todas as chaves e dados do escritório (copiar para config/.env)
-docs/                 COMECE_AQUI, MAPA_DO_SISTEMA, ONBOARDING
+SISTEMA/backend/      API (FastAPI): atendimento, CRM, financeiro, portal, comercial
+SISTEMA/frontend/     telas (React)
+SYNC/                 robôs e rotinas (contratação, boas-vindas, cobrança, produção de documentos, relatórios)
+INTEGRACOES/          integrações: Google, ZapSign, Asaas, WhatsApp (D-API), Infinitum (opcional)
+config/.env.example   modelo de configuração (copiar para config/.env; NUNCA versionar o .env)
+deploy/               crontab, systemd, nginx e scripts de instalação na VPS
+docs/                 implantação, POP comercial, onboarding, ajustes pendentes
+voz_ia/               agente de voz (ElevenLabs), opcional
 ```
 
-## Subir numa VPS nova (Ubuntu)
+## Como subir
 
-```bash
-git clone <repositorio> /opt/escritorio
-cd /opt/escritorio
-cp config/.env.example config/.env && nano config/.env
-bash deploy/instalar_vps.sh sistema.escritorio.adv.br email@do-escritorio
+Local (desenvolvimento):
+
+```
+cp config/.env.example config/.env        # preencher os valores (ver docs/IMPLANTACAO_SANTOS_SOARES.md)
+pip install -r SISTEMA/backend/requirements.txt
+cd SISTEMA/backend && uvicorn app.main:app --reload
 ```
 
-O instalador cria o usuário de serviço, o ambiente Python, o banco vazio, o serviço
-`esc-sistema`, o nginx, o firewall e o HTTPS. As rotinas automáticas **não** são ligadas
-sozinhas: veja `deploy/crontab.txt`.
+VPS (produção): `deploy/instalar_vps.sh` e o serviço `deploy/systemd/esc-sistema.service`.
+Rotinas automáticas: `deploy/crontab.txt` (a maior parte vem comentada; ligar uma a uma, depois de testar).
+O passo a passo completo está em `docs/IMPLANTACAO_SANTOS_SOARES.md`.
 
-Primeiro acesso:
+## Documentos de referência
 
-```bash
-cd /opt/escritorio/SISTEMA/backend
-sudo -u escsistema ESC_CONFIG_ENV=/opt/escritorio/config/.env \
-  /opt/escritorio/venv/bin/python seed_equipe.py titular@... advogada@...
-```
+- `docs/IMPLANTACAO_SANTOS_SOARES.md`: o que falta para colocar no ar e quem decide cada item.
+- `docs/POP_COMERCIAL_SANTOS_SOARES.md`: processo comercial (lead até contrato), com as etapas do funil.
+- `docs/ONBOARDING.md`: o que o cliente recebe e envia depois da contratação (e-CAC, documentos).
+- `docs/AJUSTES_CRM_PENDENTES.md`: o que ainda precisa ser ajustado no código e nos robôs.
+- `docs/ENV_COMERCIAL.md`, `docs/ATENDIMENTO_WHATSAPP.md`, `docs/PASSO_A_PASSO_VPS_E_DOMINIO.md`.
 
-As senhas são geradas na hora e aparecem uma única vez. Rode o `seed_equipe.py` com o banco
-vazio, antes de qualquer `seed_admin.py`, para os ids (1 titular, 2 automação, 3 e 4 advogadas)
-baterem com `app/juridico/equipe.json`.
+## Módulo tributário separado
 
-Tokens do Google (`config/token*.json`) copiados depois da instalação precisam ser do usuário
-de serviço, porque o backend renova e regrava o arquivo:
-`chown escsistema:escsistema /opt/escritorio/config/token*.json && chmod 600 /opt/escritorio/config/token*.json`
-(ou rode o instalador de novo, que faz isso).
+O cálculo de dívida, a remessa à PGFN, a revisão da CAPAG e a integração com o e-CAC (Integra Contador, SERPRO)
+ficam no projeto **tributario-santos-soares** (github.com/pabadvogados-hub/tributario-santos-soares). Este sistema
+não substitui esse módulo: ele cuida do comercial, do atendimento e da contratação.
 
-## Rodar no Windows (teste)
+## Pendências antes de ir ao ar
 
-Duplo clique em `deploy\windows\iniciar.bat`. Na primeira vez ele copia o
-`config\.env.example`, abre para preencher e instala tudo. A tela abre em
-`http://localhost:8000`.
-
-## Mudanças depois de no ar
-
-Sempre: `python SISTEMA/deploy/deploy.py --puxar` → mudança → `--simular` → deploy.
-O script sobe só o que mudou, guarda backup na VPS e desfaz sozinho se o backend não subir.
-
-## Segurança
-
-- `config/.env`, banco, mídia e documentos de cliente **nunca** vão para o git (`.gitignore`).
-- Em produção (`AMBIENTE=producao`) o sistema não sobe sem `JWT_SECRET`.
-- A documentação da API (`/docs`) fica desligada em produção.
+Ver `docs/IMPLANTACAO_SANTOS_SOARES.md`, seção "Pendências". Resumo: domínio e VPS, número de WhatsApp do escritório,
+tokens (Asaas, ZapSign, IA, WhatsApp), valor do parecer (a definir), razão social no cartão CNPJ e quem é a SDR.

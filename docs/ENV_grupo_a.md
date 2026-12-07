@@ -22,7 +22,7 @@ VACUO_JANELA=8-20
 FILA_QUENTES_USUARIOS=
 # tarefas por pessoa por dia útil (padrão 12)
 FILA_QUENTES_POR_DIA=12
-# colunas dos quadros das áreas que entram na fila (vírgula); padrão "Aguardando a Dra."
+# colunas dos quadros das áreas que entram na fila (vírgula); padrão "Qualificado"
 FILA_QUENTES_COLUNAS=
 # prioridade das tarefas: normal | importante | urgente (padrão importante)
 FILA_QUENTES_PRIORIDADE=importante

@@ -15,7 +15,7 @@ O que ele faz, nesta ordem:
  2. AVISO DO PRAZO. Tarefa de PROTOCOLO com prazo fatal vencido e processo ainda sem numero
     nao fica calada: entra no relatorio e avisa o time uma vez por tarefa.
  3. CARD ANDA. Processo com numero: o card do cliente vai de Producao da Inicial, Revisao ou
-    Distribuicao para "Distribuida", que e a coluna que abre o ciclo do Portal (o convite
+    Distribuicao para "Protocolado", que e a coluna que abre o ciclo do Portal (o convite
     olha quem entrou nela).
  4. CLIENTE SABE. Sai o video da distribuicao e as duas mensagens aprovadas pela Advogada em
     06/10/2026, pela D-API, com `regua_portal.enviar` (video primeiro, texto depois, porque
@@ -66,11 +66,11 @@ DB = os.getenv('SISTEMA_DB', '/opt/escritorio/SISTEMA/backend/sistema_esc.db')
 ESTADO = os.path.join(HERE, 'vigia_distribuicao_state.json')
 
 PIPE_PRODUCAO = 18
-ETAPAS_ORIGEM = ('Producao da Inicial', 'Revisao', 'Distribuicao')
-ETAPA_PRODUCAO = 'Producao da Inicial'
-ETAPA_REVISAO = 'Revisao'
+ETAPAS_ORIGEM = ('Produção do Requerimento', 'Revisão', 'Protocolo')
+ETAPA_PRODUCAO = 'Produção do Requerimento'
+ETAPA_REVISAO = 'Revisão'
 DIAS_TAREFA_REVISAO = 15
-ETAPA_DESTINO = 'Distribuida'
+ETAPA_DESTINO = 'Protocolado'
 PIPE_CLIENTES = 11
 ETAPA_CLIENTE = 'Processo Ativo'   # coluna do quadro Clientes em whatsapp/funis.py (o nome herdado nao existe aqui)
 DIAS_ATE_CLIENTES = 7
@@ -225,7 +225,7 @@ def fase_revisao(con, estado, aplicar):
 
 
 # ------------------------------------------- parte 0-B: encaminhada ao protocolo
-ETAPA_DISTRIBUICAO = 'Distribuicao'
+ETAPA_DISTRIBUICAO = 'Protocolo'
 DIAS_PROTOCOLO = 15
 RE_TITULO_CLIENTE = re.compile(r'^(?:re:\s*)?[^:]*:\s*(.+?)(?:\s+x\s+.*)?$', re.I)
 
@@ -669,7 +669,7 @@ def rodar(aplicar, so_numero=False):
             continue
         chave = str(card['id'])
         ja = estado['cards'].get(chave, {})
-        # (21/10/2026) quem ficou RETIDO ja esta em "Distribuida": o card andou e o cliente nao
+        # (21/10/2026) quem ficou RETIDO ja esta em "Protocolado": o card andou e o cliente nao
         # recebeu nada. Esses continuam no radar, senao o aviso nunca sai.
         etapas_ok = ETAPAS_ORIGEM + ((ETAPA_DESTINO,)
                                      if str(ja.get('obs', '')).startswith('retido') else ())

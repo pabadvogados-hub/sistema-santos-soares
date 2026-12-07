@@ -55,9 +55,9 @@ RESUMO_TEL = os.getenv('FLUXO_SAIU_RESUMO') or os.getenv('TEL_ALERTA_EQUIPE', ''
 TETO_DIA = 30
 JANELA = (9, 18)
 MIN_ENTRE_ENVIOS = 20            # segundos: nunca mais de 3 por minuto
-FORA_ETAPA = ('Perdido', 'Perdido - Sem resposta', 'Perdido - Sem interesse', 'Lead Desqualificado',
-              'Novo Cliente', 'Contrato / Assinatura', 'Assinado', 'Contrato no ZapSign', 'Contrato para Assinatura',
-              'Perdido - Não agendou', 'Perdido - Não pagou a consulta')
+FORA_ETAPA = ('Perdidos', 'Perdidos', 'Perdidos', 'Desqualificado',
+              'Novo Cliente', 'Fechou! Contrato enviado', 'Assinado', 'Contrato no ZapSign', 'Contrato para Assinatura',
+              'Perdidos', 'Perdidos')
 REVISITA_DIAS = int(os.getenv('FLUXO_REVISITA_DIAS') or '60')   # quem disse "ainda trabalho" volta depois disso
 
 
@@ -318,18 +318,18 @@ def varrer():
             vend = ROTA.quem_recebe_demitido()         # rodizio entre os vendedores em horario (ou None)
             con.execute("update lead_termometro set situacao='saiu', temperatura='quentissimo', ultima_msg_id=? "
                         " where conversa_id=?", (ult, int(cid)))
-            # sobe de etapa, mas nunca rebaixa quem ja avancou. "Lead Quente" (coluna da base) NAO existe aqui:
+            # sobe de etapa, mas nunca rebaixa quem ja avancou. "Qualificado" (coluna da base) NAO existe aqui:
             # o card ia para coluna fantasma. Qualificado trabalhista = quadro Trabalhista (43) > "Aguardando a
             # Dra." (whatsapp/funis.py), so saindo das colunas de entrada da Triagem e sem quadro fixado por gente.
             agora_db = datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')
             antes = con.execute("select pipeline_id, etapa from wa_conversas where id=?", (int(cid),)).fetchone()
-            mov = con.execute("update wa_conversas set pipeline_id=43, etapa='Aguardando a Dra.', atualizado_em=? "
+            mov = con.execute("update wa_conversas set pipeline_id=43, etapa='Qualificado', atualizado_em=? "
                               " where id=? and pipeline_id=10 and coalesce(board_fixado,0)=0 "
-                              " and coalesce(etapa,'') in ('Caixa de Entrada','Em Triagem','Área a definir','')",
+                              " and coalesce(etapa,'') in ('Caixa de Entrada','Em qualificação','Área a definir','')",
                               (agora_db, int(cid))).rowcount
             if mov and antes:
                 con.execute("insert into wa_board_hist (conversa_id, de_pipeline, de_etapa, para_pipeline, para_etapa, "
-                            " quem, origem, bloqueado, criado_em) values (?,?,?,43,'Aguardando a Dra.','fluxo:saiu',"
+                            " quem, origem, bloqueado, criado_em) values (?,?,?,43,'Qualificado','fluxo:saiu',"
                             " 'script:fluxo_saiu_esc',0,?)", (int(cid), antes[0], antes[1], agora_db))
             con.execute("insert into wa_mensagens (conversa_id, origem, autor, tipo, conteudo, midia_url, "
                         " criado_em) values (?,?,?,?,?,'',?)",

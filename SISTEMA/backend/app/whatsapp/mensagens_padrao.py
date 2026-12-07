@@ -3,7 +3,7 @@
 
 Tudo aqui é OPERACIONAL (sem conteúdo jurídico), por isso pode sair sem aprovação:
 horário, endereço, como funciona o atendimento, pedido e recebimento de documentos,
-confirmação e lembrete de consulta, lembrete de audiência/perícia com orientações práticas.
+confirmação e lembrete de reunião (R1/R2), lembrete de audiência com orientações práticas.
 Qualquer texto que diga se a pessoa tem direito, quanto recebe, qual a chance ou o que a
 Justiça decidiu NÃO mora aqui: vai para a fila de aprovação (aprovacao.py).
 
@@ -26,7 +26,9 @@ def escritorio() -> str:
 
 
 def nome_advogada() -> str:
-    """Como o robô cita a advogada: .env > equipe.json (papel titular) > genérico."""
+    """Como o robô cita quem responde pelo escritório: .env > equipe.json (papel titular) > genérico.
+    O escritório tem dois sócios (Dr. João Pedro Silveira Soares e Dr. João Pedro Ferreira Santos):
+    sem nome configurado, o robô diz 'a equipe do escritório' (a frase usa 'a %s')."""
     for k in ('SDR_ADVOGADA_RESPONSAVEL', 'ADVOGADA_RESPONSAVEL_NOME'):
         v = (os.getenv(k) or '').strip()
         if v:
@@ -38,14 +40,14 @@ def nome_advogada() -> str:
             return n
     except Exception:
         pass
-    return 'a advogada'
+    return 'equipe do escritório'
 
 
 def cidade() -> str:
     c = (os.getenv('ESCRITORIO_CIDADE') or '').strip()
     uf = (os.getenv('ESCRITORIO_UF') or '').strip()
     if not c or c.lower() == 'cidade':
-        return 'São Paulo/SP'
+        return 'Porto Alegre/RS'
     return '%s/%s' % (c, uf) if uf else c
 
 
@@ -84,7 +86,7 @@ _RESERVA = {
         'Data: {data} ({dia_semana})\nHorário: {hora}\n{onde}\n\nSe possível, envie antes por aqui os documentos '
         'que tiver sobre o caso; assim a reunião rende mais. Caso precise remarcar, basta nos avisar com antecedência.',
     'resposta_valores':
-        'Esse primeiro atendimento não tem custo. Valores de eventuais fases seguintes são informados pela advogada '
+        'Esse primeiro atendimento não tem custo. Valores de eventuais fases seguintes são informados pelo sócio '
         'especialista, com clareza, antes de qualquer contratação.',
 }
 
@@ -112,8 +114,8 @@ def _sem_acento(s) -> str:
 
 
 def especialista_do_card(responsavel) -> str:
-    """Nome da especialista a partir do campo Responsável do card ('Dra. Magda', 'Magda', 'magda').
-    Vazio quando o campo não aponta uma advogada (vazio, e-mail, nome da SDR): aí ninguém é citado errado."""
+    """Nome do sócio/especialista a partir do campo Responsável do card ('Dr. João Pedro', 'João Pedro', 'joao')."
+    Vazio quando o campo não aponta um sócio (vazio, e-mail, nome da SDR): aí ninguém é citado errado."""
     r = ' '.join(str(responsavel or '').split())
     if not r or '@' in r:
         return ''
@@ -140,7 +142,7 @@ def quem_da_consulta(tipo, especialista='', responsavel='') -> str:
 
 
 def _com(quem) -> str:
-    """'Dra. Magda' -> 'a Dra. Magda'; 'Dr. João' -> 'o Dr. João'; 'a advogada' fica como está."""
+    """'Dr. João Pedro' -> 'o Dr. João Pedro'; 'Dra. Fulana' -> 'a Dra. Fulana'; 'a equipe do escritório' fica como está."""
     q = ' '.join(str(quem or '').split())
     b = _sem_acento(q)
     if b.startswith(('a ', 'o ', 'as ', 'os ')):
@@ -270,56 +272,23 @@ def lembrete_consulta(marco, nome, data_iso, hora='', modalidade='presencial', l
 
 # ------------------------------------------------------------------ audiência e perícia
 ORIENTACOES = {
-    # (tipo, area) -> lista; area None = qualquer
-    ('pericia', A.PREVIDENCIARIO): [
-        'Leve documento com foto (RG ou CNH).',
-        'Leve TODOS os laudos, exames, receitas e atestados que tiver, os mais novos e os antigos.',
-        'Se toma remédio, leve as caixas ou a receita.',
-        'Conte ao perito com calma e com sinceridade o que você sente e o que não consegue mais fazer no dia a dia.',
-        'Chegue com 30 minutos de antecedência.',
-    ],
-    ('pericia', None): [
-        'Leve documento com foto (RG ou CNH).',
-        'Leve laudos, exames, receitas e atestados que tiver.',
-        'Chegue com 30 minutos de antecedência.',
-    ],
-    ('audiencia', A.TRABALHISTA): [
-        'Leve documento com foto (RG ou CNH) e a carteira de trabalho.',
-        'Testemunha só vai se a %s tiver combinado com você antes.',
-        'Chegue com 40 minutos de antecedência.',
-        'Use roupa discreta.',
-        'Não converse sobre o processo com ninguém da empresa no dia.',
-    ],
-    ('audiencia', A.FAMILIA): [
-        'Leve documento com foto (RG ou CNH).',
-        'Não precisa levar as crianças, a não ser que a %s tenha pedido.',
+    # (tipo, area) -> lista; area None = qualquer. Escritório tributário: audiência só em contencioso judicial.
+    ('audiencia', A.CONTENCIOSO): [
+        'Leve documento com foto (RG ou CNH) e o CNPJ ou o contrato social da empresa.',
+        'Leve os papéis do processo que tiver (auto de infração, intimação, execução).',
         'Chegue com 40 minutos de antecedência.',
         'Use roupa discreta.',
         'Se a outra parte puxar conversa sobre acordo, não feche nada sem falar com a %s.',
-    ],
-    ('audiencia', A.IMOBILIARIO): [
-        'Leve documento com foto (RG ou CNH) e os papéis do imóvel que tiver (contrato, recibos, IPTU).',
-        'Testemunha só vai se a %s tiver combinado com você antes.',
-        'Chegue com 40 minutos de antecedência.',
-        'Use roupa discreta.',
-    ],
-    ('audiencia', A.CIVEL): [
-        'Leve documento com foto (RG ou CNH).',
-        'Se for assunto de filhos, não precisa levar as crianças, a não ser que a %s tenha pedido.',
-        'Chegue com 40 minutos de antecedência.',
-        'Use roupa discreta.',
-        'Se a outra parte puxar conversa sobre acordo, não feche nada sem falar com a %s.',
-    ],
-    ('audiencia', A.PREVIDENCIARIO): [
-        'Leve documento com foto (RG ou CNH) e os papéis que comprovam o seu trabalho ou a sua situação.',
-        'Testemunha só vai se a %s tiver combinado com você antes.',
-        'Chegue com 40 minutos de antecedência.',
-        'Use roupa discreta.',
     ],
     ('audiencia', None): [
         'Leve documento com foto (RG ou CNH).',
         'Chegue com 40 minutos de antecedência.',
         'Use roupa discreta.',
+    ],
+    ('pericia', None): [
+        'Leve documento com foto (RG ou CNH).',
+        'Leve os documentos que tiver sobre o caso.',
+        'Chegue com 30 minutos de antecedência.',
     ],
 }
 ORIENTACOES_ONLINE = [

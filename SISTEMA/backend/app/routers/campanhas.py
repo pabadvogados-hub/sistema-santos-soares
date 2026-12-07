@@ -43,7 +43,7 @@ router = APIRouter(prefix='/api/campanhas', tags=['campanhas'])
 
 PERIODOS = {'today', 'yesterday', 'last_7d', 'last_14d', 'last_30d', 'maximum'}
 BANCO = Path(__file__).parent.parent.parent / 'sistema_esc.db'
-PIPE_RECLAMANTES = 10
+PIPE_FUNIL = 10                        # funil comercial (whatsapp/funis.py > TRIAGEM)
 # campanhas criadas pela nossa gestao (pelo prefixo no nome); o resto e de agencia/heranca. Ajuste no .env.
 NOSSAS = tuple(x.strip().upper() for x in os.getenv('CAMPANHAS_NOSSAS', '[ESC],[TESTE]').split(',') if x.strip())
 FUSO = '-3 hours'                       # criado_em e UTC, Brasilia e -3

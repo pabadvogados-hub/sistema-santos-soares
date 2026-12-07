@@ -455,7 +455,7 @@ def _so_logradouro(bruto):
     endereco deixa o contrato com a mesma informacao duas vezes na mesma frase.
     """
     texto = re.sub(r"\s+", " ", str(bruto or "")).strip()
-    # corta a partir de CEP, " - São Paulo/SP", "Bairro:" ou "Cidade:"
+    # corta a partir de CEP, " - Porto Alegre/RS", "Bairro:" ou "Cidade:"
     texto = re.split(r"\s*[-,]?\s*CEP\b|\s*[-,]\s*[A-Z\u00c0-\u00dc][\w\u00c0-\u00ff. ]{2,30}/[A-Z]{2}\b"
                      r"|\s*,?\s*Bairro\s*:|\s*,?\s*Cidade\s*:",
                      texto, 1, flags=re.I)[0]

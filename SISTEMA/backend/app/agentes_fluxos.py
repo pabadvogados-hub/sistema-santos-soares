@@ -28,11 +28,11 @@ AREAS_POR_USUARIO = {3: {"juridico", "marketing", "comercial"}, 5: {"juridico"},
                      7: {"comercial"}, 10: {"comercial"}, 11: {"marketing"}}
 PIPE_LEADS, PIPE_CONTRATACAO = 10, 20
 # mover para estas colunas (Triagem e quadros das areas) nao dispara robo que fala com o lead
-COLUNAS_SEGURAS = {"Em Triagem", "Aguardando a Dra.", "Área a definir", "Fora das áreas", "Lead Desqualificado",
-                   "Perdido", "Perdido - Sem resposta", "Perdido - Sem interesse", "Lead Qualificado"}
+COLUNAS_SEGURAS = {"Em qualificação", "Qualificado", "Área a definir", "Fora das áreas", "Desqualificado",
+                   "Perdido", "Perdido - Sem resposta", "Perdido - Sem interesse", "Qualificado"}
 AVISO_COLUNA = {
     "Caixa de Entrada": "o robô de leads quentes pode mandar até 4 mensagens para o lead",
-    "Lead Quente": "o robô de leads quentes pode mandar mensagens para o lead",
+    "Qualificado": "o robô de leads quentes pode mandar mensagens para o lead",
     "Pré fechamento": "entra na régua de fechamento",
     "Fechou! Boas vindas": "o robô manda o kit de boas-vindas (8 mensagens) para o cliente",
     "Fase de Contratação": "o robô gera contrato, procuração e declaração, manda no ZapSign, cadastra no ADVBOX e manda os links para o cliente",
@@ -851,7 +851,7 @@ def girar_documentos(c, ctx, link=None, cliente=None, arquivo=None, graus=None):
 
 
 # ================================================================ COMERCIAL (CRM)
-FECHADAS = ("Lead Desqualificado", "Perdido", "Perdido - Sem resposta", "Perdido - Sem interesse",
+FECHADAS = ("Desqualificado", "Perdido", "Perdido - Sem resposta", "Perdido - Sem interesse",
             "Perdido - Não agendou", "Perdido - Não pagou a consulta", "Ganho")
 # lead comercial mora na Triagem E nos quadros de area/Empresas (whatsapp/funis.py): o qualificado sai da
 # Triagem para o quadro da area, entao filtrar so a Triagem deixava de fora justamente os quentes

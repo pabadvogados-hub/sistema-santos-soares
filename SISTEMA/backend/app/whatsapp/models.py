@@ -34,7 +34,7 @@ class NumeroWhatsapp(Base):
 
 
 class Pipeline(Base):
-    """Um funil/quadro do CRM (ex.: Triagem, Previdenciario, Trabalhista, Civel/Familia). IDs fixos em funis.py."""
+    """Um funil/quadro do CRM (o funil comercial tributário, quadro 10; pós-venda 11, 18, 20). IDs fixos em funis.py."""
     __tablename__ = 'wa_pipelines'
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     nome: Mapped[str] = mapped_column(String(120))
@@ -73,13 +73,13 @@ class Conversa(Base):
     contato_nome: Mapped[str] = mapped_column(String(200), default='')
     foto_url: Mapped[str] = mapped_column(String(600), default='')
     # ===== Ficha do cliente/lead =====
-    tag: Mapped[str] = mapped_column(String(80), default='')          # etiqueta; a IA grava a area: PREVIDENCIARIO/TRABALHISTA/CIVEL/EMPRESA
+    tag: Mapped[str] = mapped_column(String(80), default='')          # etiqueta; a IA grava a area: DIVIDA_FISCAL/RECUPERACAO/PLANEJAMENTO/CONTENCIOSO_FISCAL/SED/EMPRESA
     origem: Mapped[str] = mapped_column(String(80), default='')       # Campanha / Indicacao / Conteudo / WhatsApp
     responsavel: Mapped[str] = mapped_column(String(120), default='') # quem cuida
     email: Mapped[str] = mapped_column(String(200), default='')
     handle: Mapped[str] = mapped_column(String(120), default='')      # @ do social
     valor: Mapped[float] = mapped_column(default=0.0)                 # valor de venda
-    # De que produto e este card: 'trabalhista' (reclamante) ou 'empresarial'.
+    # De que produto e este card: uma das áreas tributárias (areas.py) ou 'empresarial'.
     # NAO se troca por aqui nem pelo PATCH /conversas/{id}/dados: so pelo
     # PATCH /conversas/{id}/produto, que checa papel, valida, versiona e registra quem mudou.
     # A regra inteira esta em app/produto_card.py. Gatilhos no banco barram valor inventado,

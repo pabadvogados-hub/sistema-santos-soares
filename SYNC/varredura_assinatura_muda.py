@@ -50,7 +50,7 @@ def _sa(t):
 
 def nomes_internos():
     """Pedacos de nome que identificam assinante do escritorio (nao e o cliente)."""
-    # De proposito NAO usa os primeiros nomes da equipe.json: cliente chamado "Magda Souza" sumiria
+    # De proposito NAO usa os primeiros nomes da equipe.json: cliente chamado "Maria Souza" sumiria
     # da varredura. O assinante do escritorio no ZapSign e o de signatario_advogada_api()
     # (ZAPSIGN_ADVOGADA_NOME, padrao "Advogada Responsavel"); outros nomes completos vao em
     # ZAPSIGN_NOMES_INTERNOS.

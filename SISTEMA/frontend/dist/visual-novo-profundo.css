@@ -47,7 +47,7 @@ html[data-visual="novo"][data-visual] {
   --esc-chip-borda: rgba(116, 162, 240, .26);
 
   
-  --id-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --id-body: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --id-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --id-display-peso: 600;
   --id-sidebar: #050C18;
@@ -59,7 +59,7 @@ html[data-visual="novo"][data-visual] {
 
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(1),  html[data-visual="novo"] .grid-mods > .mod-card:nth-child(3)  { --k: #46BDB4; }
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(2),  html[data-visual="novo"] .grid-mods > .mod-card:nth-child(11),
-html[data-visual="novo"] .grid-mods > .mod-card:nth-child(13), html[data-visual="novo"] .grid-mods > .mod-card:nth-child(16) { --k: #EAB354; }
+html[data-visual="novo"] .grid-mods > .mod-card:nth-child(13), html[data-visual="novo"] .grid-mods > .mod-card:nth-child(16) { --k: #c89763; }
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(4),  html[data-visual="novo"] .grid-mods > .mod-card:nth-child(5),
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(6),  html[data-visual="novo"] .grid-mods > .mod-card:nth-child(7),
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(12) { --k: #B690EA; }
@@ -253,7 +253,7 @@ html[data-visual="novo"] .topbar::after {
   box-shadow: none; opacity: 1;
 }
 html[data-visual="novo"] .topbar .tb-left::after { display: none !important; }
-html[data-visual="novo"] .topbar .tb-sub { color: #A9C6F7 !important; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important; letter-spacing: 0; }
+html[data-visual="novo"] .topbar .tb-sub { color: #A9C6F7 !important; font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif !important; letter-spacing: 0; }
 html[data-visual="novo"] .topbar .badge {
   background: var(--pf-g3) !important; color: #A9C6F7 !important; border: 1px solid transparent !important; border-radius: 999px !important;
   letter-spacing: .12em; text-transform: uppercase; font-size: 10.5px !important;

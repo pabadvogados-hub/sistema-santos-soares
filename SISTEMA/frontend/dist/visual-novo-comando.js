@@ -1,4 +1,4 @@
-/* COMANDO - layout "central de comando" da Santos & Soares (bordo + dourado).
+/* COMANDO - layout "central de comando" da Santos & Soares (petróleo + cobre).
    JS so monta estrutura em volta do bundle; nao muda o comportamento dele.
    (1) trilho lateral: botao "Nova conversa", areas recolhiveis, icones proprios;
    (2) topo: relogio ao vivo, pontos de status das integracoes, comando Ctrl K;

@@ -226,7 +226,7 @@ def _nomes_internos():
     """Nomes COMPLETOS de quem assina pelo escritorio no ZapSign (nao sao o cliente).
     Vem do .env: ZAPSIGN_ADVOGADA_NOME, ADVOGADA_RESPONSAVEL_NOME, ADVOGADO_TITULAR_NOME e a lista
     ZAPSIGN_NOMES_INTERNOS (virgula). Nome de uma palavra so e descartado: nunca casar pelo primeiro
-    nome (cliente "Cristiane Souza" nao pode sumir da cobranca)."""
+    nome (cliente "Maria Souza" nao pode sumir da cobranca)."""
     brutos = [os.getenv("ZAPSIGN_ADVOGADA_NOME", ""), os.getenv("ADVOGADA_RESPONSAVEL_NOME", ""),
               os.getenv("ADVOGADO_TITULAR_NOME", "")] + os.getenv("ZAPSIGN_NOMES_INTERNOS", "").split(",")
     out = set()
@@ -240,8 +240,8 @@ def _nomes_internos():
 def _signatario_interno(nome, internos=None):
     """True se o signatario e do escritorio: contem "advogada" (regra antiga, ex.: "Advogada
     Responsavel"), ou o nome e igual a um nome interno, o contem inteiro, ou esta contido nele
-    com pelo menos 2 palavras (ex.: "João Pedro Silveira Soares Silva" x "Cristiane de Oliveira Silva" nao
-    casa; "Cristiane de Oliveira" casa). Comparacao por palavra inteira, sem acento/maiusculas."""
+    com pelo menos 2 palavras (ex.: "João Pedro Silveira Soares de Oliveira" x "João Pedro Silveira Soares" nao
+    casa; "João Pedro Silveira" casa). Comparacao por palavra inteira, sem acento/maiusculas."""
     n = _norm_nome(nome)
     if not n:
         return False
@@ -562,7 +562,7 @@ def enroll():
 
 # ------------------------------------------------- auto-inscricao pelo CRM
 DB_CRM = os.getenv("SISTEMA_DB", "/opt/escritorio/SISTEMA/backend/sistema_esc.db")
-ETAPAS_CONTRATO = ("Contrato / Assinatura", "Elaboração de Contrato")
+ETAPAS_CONTRATO = ("Fechou! Contrato enviado", "Elaboração de Contrato")
 # pipeline Contratação (id 20): etapas onde o contrato ja pode existir
 # "Contrato para Assinatura" = nome do quadro em whatsapp/funis.py; "Contrato no ZapSign" = nome herdado da base
 ETAPAS_CONTRATACAO_20 = ("Documentos Conferidos", "Contrato no ZapSign", "Contrato para Assinatura")
@@ -762,32 +762,32 @@ def _disparar(nome, telefone, texto, etapa):
 def autoteste():
     """Sem rede: env e ZapSign falsos. python cobranca_assinatura.py --autoteste"""
     global buscar_documento
-    env = {"ZAPSIGN_ADVOGADA_NOME": "Cristiane de Oliveira Silva",
-           "ADVOGADA_RESPONSAVEL_NOME": "Magda Ferreira Lima", "ADVOGADO_TITULAR_NOME": "",
-           "ZAPSIGN_NOMES_INTERNOS": "Carla Mendes Rocha, Joana"}   # "Joana" sozinha: descartada
+    env = {"ZAPSIGN_ADVOGADA_NOME": "João Pedro Silveira Soares",
+           "ADVOGADA_RESPONSAVEL_NOME": "João Pedro Ferreira Santos", "ADVOGADO_TITULAR_NOME": "",
+           "ZAPSIGN_NOMES_INTERNOS": "Renata Mendes Rocha, Joana"}   # "Joana" sozinha: descartada
     antes = {k: os.environ.get(k) for k in env}
     os.environ.update(env)
     real = buscar_documento
     try:
         internos = _nomes_internos()
-        assert internos == {"cristiane de oliveira silva", "magda ferreira lima", "carla mendes rocha"}, internos
+        assert internos == {"joao pedro silveira soares", "joao pedro ferreira santos", "renata mendes rocha"}, internos
         si = lambda n: _signatario_interno(n, internos)
         assert si("Advogada Responsável")                       # regra antiga continua
-        assert si("CRISTIANE DE OLIVEIRA SILVA")                 # igual, sem caixa
-        assert si("Dr. João Pedro Soares de Olivéira Silva")            # contem o nome inteiro, sem acento
-        assert si("Magda Ferreira")                              # contido, 2+ palavras
-        assert si("carla mendes rocha")
-        assert not si("Cristiane")                               # so o 1o nome: NUNCA
-        assert not si("Cristiane Souza")                         # cliente com o mesmo 1o nome
-        assert not si("Magda Souza Ferreira")
+        assert si("JOÃO PEDRO SILVEIRA SOARES")                 # igual, sem caixa
+        assert si("Dr. João Pedro Silveira Soares")            # contem o nome inteiro, sem acento
+        assert si("João Pedro Ferreira")                              # contido, 2+ palavras
+        assert si("renata mendes rocha")
+        assert not si("Maria")                               # so o 1o nome: NUNCA
+        assert not si("Maria Souza")                         # cliente com o mesmo 1o nome
+        assert not si("Maria Souza Ferreira")
         assert not si("Joana Pereira")                           # interno de 1 palavra foi descartado
         assert not si("Oliveira Silva Neto")                     # pedaco nao contiguo/maior
         assert not si("")
-        assert not si("Cristiane de")                            # particula nao conta como sobrenome
-        docs = {"t1": {"signers": [{"name": "Dr. João Pedro Soares de Oliveira Silva", "status": "new"},
-                                   {"name": "Cristiane Souza", "status": "signed"}]},
-                "t2": {"signers": [{"name": "Magda Ferreira Lima", "status": "new"},
-                                   {"name": "Cristiane Souza", "status": "new"}]}}
+        assert not si("Maria de")                            # particula nao conta como sobrenome
+        docs = {"t1": {"signers": [{"name": "Dr. João Pedro Silveira Soares", "status": "new"},
+                                   {"name": "Maria Souza", "status": "signed"}]},
+                "t2": {"signers": [{"name": "João Pedro Ferreira Santos", "status": "new"},
+                                   {"name": "Maria Souza", "status": "new"}]}}
         buscar_documento = lambda tk: docs.get(tk)
         assert cliente_assinou_tudo({"tokens": [{"token": "t1"}]})          # so o escritorio pendente
         assert not cliente_assinou_tudo({"tokens": [{"token": "t1"}, {"token": "t2"}]})  # cliente pendente

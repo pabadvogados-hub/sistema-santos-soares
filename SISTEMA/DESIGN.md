@@ -3,34 +3,35 @@
 Sistema visual do portal em `sistema.escritorio.adv.br/portal`. Referência de estilo: Stripe (estrutura),
 adaptada para leitura de celular por público de 45 a 60 anos. Nunca copiar marca, nome ou texto da referência.
 
-Paleta da marca: **vinho e vermelho** (a Dr. João Pedro Soares escolheu vermelho; o portal herdou a base bordô/dourado abaixo). Os valores abaixo são a base herdada do
-produto e devem ser conferidos com a tela no ar. **Nada de mudança visual global sem o visto do Dr. Titular e da Dra. Advogada.**
+Paleta da marca: **verde-petróleo e cobre** (`#0B3335` e `#C89763`, tirados do site e do Instagram do escritório; logos oficiais em SVG). Os tons abaixo são derivados dessas duas cores e devem ser conferidos com a tela no ar. **Nada de mudança visual global sem o visto do Dr. Titular e da Dra. Advogada.**
 
 ## Cor
 
-As cores são as que já estavam no ar. A única adição é o dourado, que passa a ter três papéis
+As cores são as que já estavam no ar. A única adição é o cobre, que passa a ter três papéis
 em vez dos sete tons soltos de antes.
 
 | Token | Hex | Papel |
 |---|---|---|
-| `--tinta` | `#4e0a1a` | Texto principal e faixa de estado (bordô) |
+| `--tinta` | `#0b3335` | Texto principal e faixa de estado (verde-petróleo) |
 | `--apoio` | `#5a6478` | Texto secundário e procedência |
-| `--papel` | `#f5f3ee` | Fundo de tela |
+| `--papel` | `#f7f3ec` | Fundo de tela |
 | `--superficie` | `#ffffff` | Só onde o cliente age |
-| `--ouro` | `#A97A12` | Acento único: caminho percorrido, foco, destaque |
-| `--ouro-tinta` | `#7A5200` | Dourado quando é texto (6,92:1 no branco) |
-| `--verde` | `#128C7E` | Só sinal de canal humano |
+| `--cobre` | `#9c6a35` | Acento único: caminho percorrido, foco, destaque (cobre escuro, para fundo claro) |
+| `--cobre-tinta` | `#7a4a1f` | Cobre quando é texto (contraste alto no branco) |
+| `--verde` | `#128C7E` | Só sinal de canal humano (WhatsApp) |
 | `--fio` | `#e7e3da` | Divisor decorativo |
 | `--fio-forte` | `#8f897a` | Contorno de campo e componente (3,48:1 no branco) |
-| `--ouro-faixa` | `#D9A441` | Dourado sobre a faixa bordô (6,90:1) |
+| `--cobre-faixa` | `#C89763` | Cobre sobre a faixa petróleo (cobre oficial) |
 | `--texto-corpo` | `#3f4859` | Corpo de texto sobre papel (8,30:1) |
 
-Regra fixa no produto inteiro: **ouro é caminho, verde é gente.** Nenhuma outra cor carrega significado.
+Regra fixa no produto inteiro: **cobre é caminho, verde é gente.** Nenhuma outra cor carrega significado.
+
+Fundos escuros derivados do petróleo: `#061c1d` (fundo), `#0a2729` (painel), `#0f3335` (painel 2), `#1c4447` (fio).
 
 ## Tipografia
 
-Uma família só: **Geist**. Sem segunda fonte e sem monoespaçada — número usa
-`font-variant-numeric: tabular-nums` na própria Geist.
+Duas famílias: **Merriweather** para títulos (serifada) e **Montserrat** para texto. Número usa
+`font-variant-numeric: tabular-nums` na própria Montserrat.
 
 | Papel | px | Entrelinha | Peso | Tracking |
 |---|---|---|---|---|
@@ -53,18 +54,18 @@ a identidade e o único fato que importa ali. Abaixo, papel, coluna única, seç
 - Margem lateral: 16px no celular.
 - Ritmo vertical: 4px de base. Passos 8 / 12 / 16 / 22 / 32.
 - Raio: 14px nas superfícies de ação, 0 no resto.
-- Trilho da jornada: 6px, `#c9c1ae` no que falta e `--ouro-tinta` no percorrido (3,86:1 entre os dois).
-- Marca: "Santos & Soares" com o monograma AP (logo-esc*), na faixa e no login.
+- Trilho da jornada: 6px, `#c9c1ae` no que falta e `--cobre-tinta` no percorrido (contraste entre os dois conferido na tela).
+- Marca: logo horizontal "Santos & Soares" (logo-esc-*.svg/png) e monograma "JS ADV" (logo-esc-simbolo, favicon, icone-*). Logos vêm dos SVGs oficiais: nunca redesenhar.
 - Alinhamento: tudo à esquerda. Centralizado só o código de 6 dígitos do login.
 - Alvo de toque: 48px na barra fixa, 44px no resto.
-- Tudo que se toca é `<button>` ou `<a>`, nunca `span` ou `div`. Foco visível: anel dourado de 2px.
+- Tudo que se toca é `<button>` ou `<a>`, nunca `span` ou `div`. Foco visível: anel cobre de 2px.
 
 ## Princípios
 
 1. **Uma pergunta por tela.** Cada tela responde uma coisa e aponta o próximo passo.
 2. **Caixa só onde se age.** A caixa da Cláudia e o dock têm superfície. O resto é fio e espaço.
 3. **Número é número.** Data, valor e etapa sempre tabulares, alinhados em coluna.
-4. **Ouro é caminho, verde é gente.**
+4. **Cobre é caminho, verde é gente.**
 5. **A faixa navy é a assinatura** das três telas de estado (lista, processo, painel), sempre com a mesma altura. Entrar e código abrem com a marca em navy: ali não existe estado para a faixa carregar.
 
 ## Proibido neste projeto

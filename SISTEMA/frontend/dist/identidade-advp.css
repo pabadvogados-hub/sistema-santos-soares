@@ -1,7 +1,7 @@
-/* Identidade "Santos & Soares" (kit da Santos & Soares): dourado #C89763, dourado claro #E3CBA8,
-   grafite #211C1D e bordo #0B3335 (cores da logo SANTOS_SOARES, tiradas do timbrado oficial).
-   - advp        = escuro: fundo grafite com dourado
-   - advp-claro  = claro: fundo marfim, texto bordô e dourado
+/* Identidade "Santos & Soares" (kit da Santos & Soares): cobre #C89763, cobre claro #E3CBA8,
+   verde-petróleo #0a2729 e petróleo #0B3335 (cores da logo SANTOS_SOARES, tiradas do timbrado oficial).
+   - advp        = escuro: fundo grafite com cobre
+   - advp-claro  = claro: fundo marfim, texto petróleo e cobre
    So cor/token: nada muda de lugar. Vale com a camada visual-novo ligada (tokens --vv-*) e
    desligada (tokens antigos --bg, --surface, --id-*...). O seletor repete o atributo para ganhar
    de html[data-visual="novo"][data-visual] e de html[data-visual="novo"][data-tema="claro"].
@@ -10,9 +10,9 @@
 html[data-identidade^="advp"] {
   --ry-ouro: #C89763;
   --ry-ouro-claro: #E3CBA8;
-  --ry-preto: #211C1D;
+  --ry-preto: #0a2729;
   --ry-marrom: #0B3335;
-  --ry-marfim: color-mix(in srgb, var(--ry-ouro-claro) 14%, #ffffff);   /* ~ #FAF6F0 */
+  --ry-marfim: color-mix(in srgb, var(--ry-ouro-claro) 14%, #ffffff);   /* ~ #faf6f1 */
 }
 
 /* ------------------------------------------------------------------ ESCURO */
@@ -23,7 +23,7 @@ html[data-identidade="advp"][data-identidade][data-tema] {
   --vv-fundo-4: color-mix(in srgb, var(--ry-preto) 58%, #000000);
   --vv-sup-1: var(--ry-preto);
   --vv-sup-1b: color-mix(in srgb, var(--ry-preto) 96%, var(--ry-ouro-claro));
-  --vv-sup-2: color-mix(in srgb, var(--ry-preto) 94%, var(--ry-ouro-claro));   /* ~ #2B2928 */
+  --vv-sup-2: color-mix(in srgb, var(--ry-preto) 94%, var(--ry-ouro-claro));   /* ~ #0f3335 */
   --vv-sup-3: color-mix(in srgb, var(--ry-preto) 88%, var(--ry-ouro-claro));
   --vv-sup-5: color-mix(in srgb, var(--ry-preto) 91%, var(--ry-ouro-claro));
   --vv-ativo: color-mix(in srgb, var(--ry-preto) 80%, var(--ry-ouro));
@@ -32,11 +32,11 @@ html[data-identidade="advp"][data-identidade][data-tema] {
   --vv-cart-c: var(--vv-cart-a);
   --vv-cart-d: var(--vv-cart-a);
   --vv-borda: color-mix(in srgb, var(--ry-preto) 72%, var(--ry-ouro));
-  --vv-txt: color-mix(in srgb, var(--ry-ouro-claro) 22%, #ffffff);       /* ~ #F7F1EC, 15:1 */
+  --vv-txt: color-mix(in srgb, var(--ry-ouro-claro) 22%, #ffffff);       /* ~ #f7f3ec, 15:1 */
   --vv-txt-forte: #ffffff;
   --vv-txt-2: color-mix(in srgb, var(--ry-ouro-claro) 45%, #ffffff);
   --vv-txt-3: color-mix(in srgb, var(--ry-ouro-claro) 75%, #ffffff);     /* ~ #E2CFBD, 11:1 */
-  --vv-txt-4: color-mix(in srgb, var(--ry-ouro-claro) 78%, #6f6a66);    /* ~ #BCA690, 7:1 sobre #2B2928 */
+  --vv-txt-4: color-mix(in srgb, var(--ry-ouro-claro) 78%, #6f6a66);    /* ~ #BCA690, 7:1 sobre #0f3335 */
   --vv-txt-5: var(--vv-txt-4);
   --vv-txt-6: color-mix(in srgb, var(--ry-ouro-claro) 50%, #4a4643);    /* so detalhes, nao texto corrido */
   --vv-side-mud: color-mix(in srgb, var(--ry-ouro-claro) 80%, #6f6a66);
@@ -45,7 +45,7 @@ html[data-identidade="advp"][data-identidade][data-tema] {
   --vv-azul-3: var(--ry-ouro);
   --vv-azul-4: color-mix(in srgb, var(--ry-ouro) 70%, #6f6a66);
   --vv-petroleo: color-mix(in srgb, #6fb3a6 85%, var(--ry-ouro-claro));
-  --vv-ambar: color-mix(in srgb, #e3ad5c 80%, var(--ry-ouro));
+  --vv-ambar: color-mix(in srgb, #c89763 80%, var(--ry-ouro));
   --vv-verde: color-mix(in srgb, #8fc79c 85%, var(--ry-ouro-claro));
   --vv-ameixa: color-mix(in srgb, #c99bbb 85%, var(--ry-ouro-claro));
   --vv-vermelho: color-mix(in srgb, #ef8a7a 90%, var(--ry-ouro-claro));
@@ -103,7 +103,7 @@ html[data-identidade="advp"][data-identidade][data-tema] {
 
 /* ------------------------------------------------------------------ CLARO */
 html[data-identidade="advp-claro"][data-identidade][data-tema] {
-  --vv-fundo: color-mix(in srgb, var(--ry-ouro-claro) 22%, #ffffff);    /* marfim ~ #F7F1EC */
+  --vv-fundo: color-mix(in srgb, var(--ry-ouro-claro) 22%, #ffffff);    /* marfim ~ #f7f3ec */
   --vv-fundo-2: color-mix(in srgb, var(--ry-ouro-claro) 12%, #ffffff);
   --vv-fundo-3: color-mix(in srgb, var(--ry-ouro-claro) 34%, #ffffff);  /* barra lateral, areia */
   --vv-fundo-4: color-mix(in srgb, var(--ry-ouro-claro) 45%, #ffffff);
@@ -126,12 +126,12 @@ html[data-identidade="advp-claro"][data-identidade][data-tema] {
   --vv-txt-5: var(--vv-txt-4);
   --vv-txt-6: color-mix(in srgb, var(--ry-marrom) 70%, #ffffff);
   --vv-side-mud: color-mix(in srgb, var(--ry-marrom) 86%, #ffffff);
-  --vv-azul: color-mix(in srgb, var(--ry-ouro) 45%, var(--ry-marrom));  /* dourado escurecido ~ #7C6149: 5,2:1 */
+  --vv-azul: color-mix(in srgb, var(--ry-ouro) 45%, var(--ry-marrom));  /* cobre escurecido ~ #7C6149: 5,2:1 */
   --vv-azul-2: color-mix(in srgb, var(--ry-ouro) 55%, var(--ry-marrom));
   --vv-azul-3: var(--ry-ouro);
   --vv-azul-4: color-mix(in srgb, var(--ry-ouro) 70%, #ffffff);
   --vv-petroleo: #1f6b62;
-  --vv-ambar: color-mix(in srgb, #8a5a0a 85%, var(--ry-marrom));
+  --vv-ambar: color-mix(in srgb, #7a4a1f 85%, var(--ry-marrom));
   --vv-verde: #2b7340;
   --vv-ameixa: #7a3f6c;
   --vv-vermelho: #a8321f;
@@ -154,9 +154,9 @@ html[data-identidade="advp-claro"][data-identidade][data-tema] {
   --glow-gold: 0 0 0 1px color-mix(in srgb, var(--ry-ouro) 45%, transparent), 0 6px 18px color-mix(in srgb, var(--ry-ouro) 14%, transparent);
   --chat-bg: var(--vv-sup-1);  --col-bg: var(--vv-fundo);  --chip: var(--vv-sup-3);  --active: var(--vv-ativo);
   --bubble-them: #ffffff;  --bubble-us: color-mix(in srgb, var(--ry-ouro-claro) 38%, #ffffff);
-  --nota-bg: color-mix(in srgb, #e9c46a 16%, #ffffff);
-  --nota-border: color-mix(in srgb, #c99a2e 45%, #ffffff);
-  --nota-text: color-mix(in srgb, #6b5310 90%, #000000);
+  --nota-bg: color-mix(in srgb, #c89763 16%, #ffffff);
+  --nota-border: color-mix(in srgb, #a87849 45%, #ffffff);
+  --nota-text: color-mix(in srgb, #6b4520 90%, #000000);
 
   --esc-azul: var(--vv-azul);  --esc-azul-bg: color-mix(in srgb, var(--ry-ouro-claro) 22%, #ffffff);
   --esc-ciano: var(--vv-petroleo);  --esc-ciano-bg: color-mix(in srgb, var(--vv-petroleo) 10%, #ffffff);
@@ -187,21 +187,21 @@ html[data-identidade="advp-claro"][data-identidade][data-tema] {
 }
 
 /* ------------------------------------------------------------------ ajustes so de cor */
-/* botao ligado do seletor claro/escuro no topo: fundo dourado com tinta legivel */
+/* botao ligado do seletor claro/escuro no topo: fundo cobre com tinta legivel */
 html[data-identidade^="advp"] .pt-tema button[aria-pressed="true"] { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
-/* barra lateral: icone do item ativo sobre o dourado */
+/* barra lateral: icone do item ativo sobre o cobre */
 html[data-identidade^="advp"].esc-id:not([data-visual="novo"]) .nav-item.active .ico { color: var(--id-btn-ink) !important; }
-/* claro: balao enviado era azul cravado na camada vivo; aqui vira dourado claro */
+/* claro: balao enviado era azul cravado na camada vivo; aqui vira cobre claro */
 html[data-identidade="advp-claro"][data-identidade][data-tema] div[style*="var(--bubble-us)"],
 html[data-identidade="advp-claro"][data-identidade][data-tema] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
   background: linear-gradient(160deg, color-mix(in srgb, var(--ry-ouro-claro) 28%, #ffffff) 0%, color-mix(in srgb, var(--ry-ouro-claro) 48%, #ffffff) 100%) !important;
   color: var(--ry-marrom) !important;
 }
-/* escuro: balao enviado com texto claro sobre o marrom-dourado */
+/* escuro: balao enviado com texto claro sobre o marrom-cobre */
 html[data-identidade="advp"] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] { color: var(--vv-txt) !important; }
 html[data-identidade^="advp"] ::selection { background: color-mix(in srgb, var(--ry-ouro) 35%, transparent); }
 /* item ativo do menu (camada vivo): tinta do fundo sobre o realce colorido. Escuro: #1C1C1C sobre #E3CBA8 (9:1);
-   claro: marfim sobre o dourado escurecido (5:1). */
+   claro: marfim sobre o cobre escurecido (5:1). */
 html[data-identidade^="advp"][data-identidade][data-visual="novo"] .sidebar .nav-item.active { color: var(--vv-fundo) !important; }
 /* Gerar Peça: a barra de abas do bundle tem fundo claro cravado (#eef2fa) e aba ativa branca; aqui viram tokens */
 html[data-identidade^="advp"] .content div[style*="background: rgb(238, 242, 250)"] { background: var(--surface-solid) !important; box-shadow: inset 0 0 0 1px var(--border); }

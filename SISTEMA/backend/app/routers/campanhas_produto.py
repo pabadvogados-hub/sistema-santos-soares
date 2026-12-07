@@ -196,7 +196,7 @@ def _crm(p, desde):
 # ---------------------------------------------------------- o que o robo qualificou
 
 # a coluna de cada produto que vira dinheiro: e dela que sai a fila da ligacao
-COLUNA_DE_OURO = {EMP: ('Reunião Marcada', 'Proposta Enviada', 'Negociação'), RT: ('Lead Quente', 'Lead Qualificado')}
+COLUNA_DE_OURO = {EMP: ('Reunião Marcada', 'Proposta Enviada', 'Negociação'), RT: ('Qualificado', 'Qualificado')}
 
 
 def _qualificacao(p, desde):

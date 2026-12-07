@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 MOTOR DA PRODUCAO DA INICIAL - pipeline Produção (18), etapa
-"Producao da Inicial". Plugado em 12/08/2026 (Advogada); dorme ate ter card + credito.
+"Produção do Requerimento". Plugado em 12/08/2026 (Advogada); dorme ate ter card + credito.
 
 DESDE 28/09/2026 (Advogada): o vigia produz PELA SKILL DA ESTEIRA, do inicio ao fim,
 SEM AVAL. Ele continua dono da COLETA (passo 1 abaixo); a skill
@@ -29,7 +29,7 @@ Fluxo por card novo na etapa:
   6. TAREFAS ADVBOX: Advogada REVISAO DE PECA (D+4) e Advogada+Advogada PROTOCOLO
      (D+8 corridos, urgente). Agenda Google: pendente token de calendar
      (403 na VPS) - vai no corpo da tarefa como lembrete.
-  7. Move o card para "Revisao" e avisa a Advogada com os links.
+  7. Move o card para "Revisão" e avisa a Advogada com os links.
 
 Toda falha alerta a Advogada e deixa o card parado (nada e protocolado sem humano).
 USO: py SYNC/producao_watcher.py [--executar] | --status
@@ -73,8 +73,8 @@ STATE = os.path.join(_DIR, "producao_state.json")
 WORK = os.getenv("ESC_PRODUCAO_DIR", "/opt/escritorio/producao")
 DB = vp.DB
 PIPELINE_PRODUCAO = 18
-ETAPA_GATILHO = "Producao da Inicial"
-ETAPA_DEPOIS = "Revisao"
+ETAPA_GATILHO = "Produção do Requerimento"
+ETAPA_DEPOIS = "Revisão"
 TEL_PAM = os.getenv("TEL_ALERTA_EQUIPE", "")   # alertas da producao (vazio = nao avisa)
 MODELO = "sonnet"  # alias do CLI; producao roda pela assinatura, nao pela API
 MODRT = os.getenv("ESC_MODRT", "/opt/escritorio/config/MOD_RT_RECLAMANTE.docx")
@@ -693,8 +693,8 @@ def gerar_peca(dossie, L, total):
         "imotivada, grupo economico se empregadora unica, e SEMPRE remover periculosidade "
         "por tanque). REGRAS DA CASA: 3a pessoa (a Reclamante/a Reclamada); todo valor com "
         "R$; pontos a conferir como [CONFERIR ...]; pedidos numerados com valor e topico; "
-        "valor da causa = soma da liquidacao; assinatura Advogada Responsável OAB/SP "
-        "000.000, Cidade. DENSIDADE: 9.000-13.000 palavras.\n"
+        "valor da causa = soma da liquidacao; assinatura do advogado responsável (OAB/RS), Cidade."
+        " DENSIDADE: 9.000-13.000 palavras.\n"
         "FORMATO DE SAIDA (obrigatorio): uma linha por paragrafo, prefixada por "
         "##H1## (titulo), ##H2## (subtitulo), ##CIT## (citacao/ementa) ou ##P## (normal).\n\n"
         f"=== DOSSIE ===\n{json.dumps(dossie, ensure_ascii=False)[:60000]}\n\n"

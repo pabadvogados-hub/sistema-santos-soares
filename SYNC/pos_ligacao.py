@@ -17,8 +17,8 @@ ligar na segunda seguinte.
 Este script le a transcricao da ligacao e escreve de volta:
   1. RESUMO do que foi tratado, na nota da conversa (uma linha por assunto);
   2. TAREFA de retorno com data, na tabela tarefas (aparece no modulo Tarefas);
-  3. ETAPA do card: quem foi contatado sai de "Lead Quente" e vai para
-     "Contatado", "Pos-Reuniao de Fechamento" ou "Lead Desqualificado" -
+  3. ETAPA do card: quem foi contatado sai de "Qualificado" e vai para
+     "Contatado", "Pos-Reuniao de Fechamento" ou "Desqualificado" -
      e e isso que faz a pessoa sumir da fila de ligacao do dia seguinte;
   4. TEMPERATURA nova no termometro (a ligacao vale mais que o chat);
   5. campos da FICHA DE ENTREVISTA que deram para extrair da conversa.
@@ -54,10 +54,10 @@ CABECA = "=== LIGACAO PELO WHATSAPP"
 ETAPAS = {
     "contatado": "Contatado",
     "fechou": "Pos-Reuniao de Fechamento",
-    "desqualificado": "Lead Desqualificado",
-    "qualificado": "Lead Qualificado",
+    "desqualificado": "Desqualificado",
+    "qualificado": "Qualificado",
 }
-SAI_DA_FILA = ("Lead Quente", "Lead Qualificado")   # de onde a fila_ligacao le
+SAI_DA_FILA = ("Qualificado", "Qualificado")   # de onde a fila_ligacao le
 
 PROMPT = """Voce e o assistente do Santos & Soares, escritorio de advocacia de Sao Paulo (familia e sucessoes, imobiliario/usucapiao, civel e consumidor, trabalhista e previdenciario).
 Acabou uma ligacao com um lead. Leia a transcricao e responda em JSON puro, sem texto fora do JSON:
@@ -221,8 +221,8 @@ FUNIL_FECHADO = {
     20: None,                                   # Contratação
     18: None,                                   # Produção
     11: None,                                   # Clientes
-    10: {"Pós-Reunião de Fechamento", "Contrato / Assinatura",
-         "Elaboração de Contrato", "Ganho"},   # Reclamantes: so o fim do funil
+    10: {"Pós-Reunião de Fechamento", "Fechou! Contrato enviado",
+         "Elaboração de Contrato", "Contrato assinado"},   # Reclamantes: so o fim do funil
 }
 
 
@@ -541,7 +541,7 @@ def segunda_passada(db, a, campos_ficha):
     # ---- segunda passada: ficha a partir da CONVERSA inteira ----------------
     # O laco de cima trata cada ligacao UMA vez e carimba "=== POS-LIGACAO". Só
     # que quem move o card e gente, e move depois de desligar: 2 minutos apos a
-    # ligacao o card ainda esta em "Lead Quente", o portao do funil fecha, a
+    # ligacao o card ainda esta em "Qualificado", o portao do funil fecha, a
     # ficha e pulada e a marca fica gasta. Quando o card vira "Fechou!", ninguem
     # volta. Isto aqui volta: olha o funil e a ficha, nao a marca, e rele as
     # TRANSCRICOES DA LIGACAO (nunca chat solto).

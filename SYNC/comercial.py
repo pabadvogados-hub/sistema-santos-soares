@@ -46,12 +46,12 @@ DB = '/opt/escritorio/SISTEMA/backend/sistema_esc.db'
 ESTADO = os.path.join(HERE, 'comercial_state.json')
 PIPELINE = 10
 ETAPAS_FILA = ('Caixa de Entrada', 'Campanha Fast-food', 'Campanha Supermercado', 'Campanha Acidente de Trabalho',
-               'Campanha Geral', 'Lead Quente', 'Lead Qualificado', 'Contatado')
-ETAPA_FECHOU = 'Contrato / Assinatura'
-ETAPA_DESQUALIFICADO = 'Lead Desqualificado'
+               'Campanha Geral', 'Qualificado', 'Qualificado', 'Contatado')
+ETAPA_FECHOU = 'Fechou! Contrato enviado'
+ETAPA_DESQUALIFICADO = 'Desqualificado'
 ETAPA_TRABALHANDO = 'Em Negociação'
-ETAPA_SEM_INTERESSE = 'Perdido - Sem interesse'
-ETAPA_SEM_RESPOSTA = 'Perdido - Sem resposta'
+ETAPA_SEM_INTERESSE = 'Perdidos'
+ETAPA_SEM_RESPOSTA = 'Perdidos'
 ETAPAS_ENCERRAM = (ETAPA_FECHOU, ETAPA_DESQUALIFICADO, ETAPA_SEM_INTERESSE, ETAPA_SEM_RESPOSTA)
 BLOCO = int(os.getenv('COMERCIAL_BLOCO') or '30')        # total do dia, dividido pela meta de cada vendedor
 JANELA = (8, 20)
@@ -368,7 +368,7 @@ def _contagem_crm(corte, est):
                 crm[info['v']]['fechou'].append((c.get('nome') or info['n'] or str(cid)).split()[0])
     except Exception as e:
         print(f'(contratos via vigia indisponiveis: {str(e)[:80]})')
-    AVANCO = ('Lead Qualificado', 'Contatado', 'Em Negociação',
+    AVANCO = ('Qualificado', 'Contatado', 'Em Negociação',
               'Pré fechamento [fluxo aquecimento]')
     antes = est.get('snapshot_crm', {})
     for cid, cur in atual.items():
@@ -379,7 +379,7 @@ def _contagem_crm(corte, est):
             continue  # fechou ja contado pela entrada no vigia
         if cur['e'] in AVANCO:
             crm[cur['v']]['avancou'] += 1
-        elif cur['e'].startswith('Perdido') or cur['e'] == ETAPA_DESQUALIFICADO:
+        elif cur['e'].startswith('Perdidos') or cur['e'] == ETAPA_DESQUALIFICADO:
             crm[cur['v']]['encerrou'] += 1
     # As ligacoes sao feitas pelo WhatsApp (D-API) e ficam como NOTA no card
     # (autor='ligacao': "Ligacao pelo WhatsApp iniciada por <Nome> para +55...", depois

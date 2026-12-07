@@ -49,7 +49,7 @@ FILA = os.path.join(HERE, 'quentes_fila.json')
 ROTEIROS = os.path.join(HERE, 'fila_ligacao_roteiros.json')   # cache dos roteiros
 ESTADO = os.path.join(HERE, 'fila_ligacao_state.json')        # id do arquivo no Drive
 PASTA_DRIVE = os.getenv('FILA_LIGACAO_PASTA_DRIVE', '')        # ID da pasta no Drive do escritorio
-ETAPAS_NA_FILA = ('Lead Quente', 'Lead Qualificado')
+ETAPAS_NA_FILA = ('Qualificado', 'Qualificado')
 CLAUDE_BIN = os.getenv('ESC_CLAUDE_BIN', os.path.expanduser('~/.local/bin/claude'))
 # aceita lista separada por virgula: quando o vendedor entrar, e so acrescentar
 DESTINOS = [t.strip() for t in (os.getenv('FILA_LIGACAO_DESTINO') or os.getenv('TEL_ALERTA_EQUIPE', '')).split(',') if t.strip()]

@@ -39,7 +39,7 @@ import requests  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = '/opt/escritorio/SISTEMA/backend/sistema_esc.db'
 P_LEADS, P_CONTRATACAO, P_PRODUCAO, P_CLIENTES = 10, 20, 18, 11
-INICIAL_PRONTA = ('Producao da Inicial', 'Revisao', 'Distribuicao', 'Distribuida')
+INICIAL_PRONTA = ('Produção do Requerimento', 'Revisão', 'Protocolo', 'Protocolado')
 FORA = ('perdido - sem interesse', 'lead desqualificado', 'desqualificado')   # decisao ja tomada
 DOCS_CONTRATO = {'cnh': 'documento com foto (RG ou CNH)', 'comprovante_residencia': 'comprovante de residência'}
 RESP = (int(os.getenv('QUADRO_RESP_ID') or '1'), os.getenv('QUADRO_RESP_NOME') or 'a Dr. João Pedro Soares')
@@ -166,7 +166,7 @@ def montar(agora=None):
         vistos.add(cid)
 
     # ---- 2. cobrar assinatura (Contratação com contrato no ZapSign) ---------------------
-    for (cid,) in con.execute("select id from wa_conversas where pipeline_id=? and etapa<>'Perdido'", (P_CONTRATACAO,)):
+    for (cid,) in con.execute("select id from wa_conversas where pipeline_id=? and etapa<>'Perdidos'", (P_CONTRATACAO,)):
         if cid in vistos:
             continue
         c = card(cid=cid)
@@ -198,7 +198,7 @@ def montar(agora=None):
         if not c or c['id'] in vistos or ja_andou(c) or fora(c):
             continue
         it = base(c, s.get('nome_contrato') or s.get('nome'), s.get('pedido_em'))
-        if c['pid'] == P_CONTRATACAO and c['etapa'] != 'Perdido':
+        if c['pid'] == P_CONTRATACAO and c['etapa'] != 'Perdidos':
             falta = [v for k, v in DOCS_CONTRATO.items() if not (s.get('docs') or {}).get(k)]
             if falta:
                 it['trava'].append('fechou e não mandou ' + ' e '.join(falta))
@@ -241,7 +241,7 @@ def montar(agora=None):
             L.append('   ' + ' · '.join(i['trava']))
         L.append(f"   ➜ {i['acao'] or 'acompanhar'}")
     L += ['', 'Esta tarefa nasce todo dia útil às 9h com o quadro do fechamento do dia anterior. Depois de cada '
-              'ligação, atualize o card no CRM (quem desistiu vai para "Perdido - Sem interesse" e sai do quadro) '
+              'ligação, atualize o card no CRM (quem desistiu vai para "Perdidos" e sai do quadro) '
               'e conclua esta tarefa quando terminar.']
     titulo = f'QUADRO DA CONTRATAÇÃO {hoje:%d/%m}: {n[1]} sem documentos, {n[2]} sem assinatura, {n[3]} a recuperar'
     return titulo, '\n'.join(L), len(itens)

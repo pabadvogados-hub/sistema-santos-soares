@@ -28,8 +28,8 @@ BOARD = 10                                  # quadro Reclamantes
 ENTRADA = ('Caixa de Entrada', 'Campanha Fast-food', 'Campanha Supermercado',
            'Campanha Acidente de Trabalho', 'Campanha Geral')
 # "Contatado" era coluna do quadro de origem e NAO existe na Triagem deste escritorio (card sumia do quadro).
-# Equivalente no POP comercial: "Em Atendimento" = coluna "Em Triagem" (whatsapp/funis.py > EM_TRIAGEM).
-PARA = 'Em Triagem'
+# Equivalente no POP comercial: "Em Atendimento" = coluna "Em qualificação" (whatsapp/funis.py > EM_TRIAGEM).
+PARA = 'Em qualificação'
 ORIGEM = 'card_apos_ligacao'
 FOLGA_MIN = 30          # tempo que a equipe tem para mover a mao antes de mim
 

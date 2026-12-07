@@ -1,26 +1,28 @@
 # -*- coding: utf-8 -*-
-"""Aba ENTREVISTA da ficha do cliente (Advogada, 02/09/2026).
+"""Aba ENTREVISTA da ficha da EMPRESA devedora (triagem tributária, Santos & Soares).
 
-O modal "Ficha do cliente" do chat ao vivo tem 7 campos genericos e um campo de
-Anotacoes. A entrevista do reclamante nao cabe ali: sao ~60 perguntas. Esta
-aba poe cada pergunta em um campo de verdade, para o juridico depois EXTRAIR
-resposta por resposta em vez de garimpar texto solto.
+O modal "Ficha do cliente" do chat ao vivo tem campos genéricos e um campo de
+Anotações. A triagem tributária não cabe ali: são dezenas de perguntas sobre CNPJ,
+débitos, execuções, parcelamentos, transações e CAPAG. Esta aba põe cada pergunta em
+um campo de verdade, para a equipe EXTRAIR resposta por resposta depois.
 
 DESENHO
-- Tabela propria `ficha_entrevista`, chave/valor: (conversa_id, campo, valor).
-  Acrescentar pergunta depois nao exige migracao nem repatch do frontend.
-- O ESQUEMA das perguntas mora AQUI. O frontend so desenha o que este endpoint
-  devolve, entao mudar pergunta e editar este arquivo.
-- Router e tabela NOVOS. Nao encosta em `atendimento.py`, no modelo `Conversa`
+- Tabela própria `ficha_entrevista`, chave/valor: (conversa_id, campo, valor).
+  Acrescentar pergunta depois não exige migração nem repatch do frontend.
+- O ESQUEMA das perguntas mora AQUI. O frontend só desenha o que este endpoint
+  devolve, então mudar pergunta é editar este arquivo.
+- Router e tabela NOVOS. Não encosta em `atendimento.py`, no modelo `Conversa`
   nem em nenhum fluxo existente.
+- Dado não confirmado fica em branco: não se preenche CNPJ, CDA, valor ou data de memória.
+  Faixa de CAPAG, edital e prazo são conferidos no Regularize no dia ([CONFERIR]).
 
-TRANSCRICAO
-O time pode anexar aqui o arquivo da transcricao. Ele vai para a mesma pasta do
-lead no Drive que o `subir-drive` ja usa (`drive_leads`), com o nome do cliente
-no arquivo, que e por onde o `transcricao_drive.py` procura.
-Atencao de quem for mexer: ligacao feita PELO RAMAL ja e gravada e transcrita
+TRANSCRIÇÃO
+A equipe pode anexar aqui o arquivo da transcrição. Ele vai para a mesma pasta do
+lead no Drive que o `subir-drive` já usa (`drive_leads`), com o nome do cliente
+no arquivo, que é por onde o `transcricao_drive.py` procura.
+Atenção de quem for mexer: ligação feita PELO RAMAL já é gravada e transcrita
 sozinha pelo `transcrever_ligacoes.py` (cron 1/min) e anexada na conversa. Este
-anexo e o plano B, para ligacao feita fora do ramal.
+anexo é o plano B, para ligação feita fora do ramal.
 """
 import io
 import re
@@ -49,146 +51,114 @@ def _c(cid, label, tipo='texto', obrig=False, opcoes=None):
     return d
 
 
-# --- O esquema. Cada bloco vira um titulo; cada campo, um input. -------------
-# tipo: 'texto' (uma linha) | 'area' (varias linhas) | 'opcao' (select)
+# --- O esquema. Cada bloco vira um título; cada campo, um input. -------------
+# tipo: 'texto' (uma linha) | 'area' (várias linhas) | 'opcao' (select)
 BLOCOS = [
-    # Bloco do CLIENTE (Advogada, 04/09/2026): o endereco preenchido AQUI vale como
-    # comprovante para a contratacao avancar (o vigia le o campo
-    # 'endereco_cliente'; o arquivo do comprovante e cobrado depois, na
-    # organizacao de documentos). Fluxo dela: fechou na ligacao -> pede so a
-    # CNH -> preenche o endereco na entrevista -> contrato sai.
-    {'id': 'cliente', 'titulo': 'O cliente',
-     'ajuda': 'Endereco completo aqui libera o contrato sem esperar o arquivo do '
-              'comprovante. Anote como ele falar: rua, numero, bairro, cidade e CEP.',
+    {'id': 'cliente', 'titulo': 'A empresa devedora',
+     'ajuda': 'Endereço da sede aqui libera a contratação sem esperar o comprovante. '
+              'Confira razão social e CNPJ no Cartão CNPJ, não na memória do cliente.',
      'campos': [
-         _c('endereco_cliente', 'Endereco completo do cliente (rua, numero, bairro, cidade e CEP)',
+         _c('razao_social', 'Razão social completa', obrig=True),
+         _c('cnpj', 'CNPJ (00.000.000/0000-00)', obrig=True),
+         _c('nome_fantasia', 'Nome fantasia'),
+         _c('endereco_cliente', 'Endereço completo da sede (rua, número, bairro, cidade/UF e CEP)', 'area', True),
+         _c('regime_tributario', 'Regime tributário', 'opcao', True,
+            ['', 'Simples Nacional', 'Lucro Presumido', 'Lucro Real', 'MEI', 'Não sabe']),
+         _c('porte', 'Porte', 'opcao', False, ['', 'MEI', 'ME', 'EPP', 'Demais']),
+         _c('atividade_principal', 'Atividade principal (CNAE, do Cartão CNPJ)'),
+     ]},
+    {'id': 'representacao', 'titulo': 'Quem assina e quem decide',
+     'ajuda': 'A procuração é assinada pelo sócio administrador. Anote quem decide sobre acordo e recurso.',
+     'campos': [
+         _c('representante', 'Sócio administrador que assina (nome completo)', obrig=True),
+         _c('representante_cpf', 'CPF do sócio que assina (000.000.000-00)', obrig=True),
+         _c('socios', 'Sócios: nome, participação e cargo de cada um', 'area'),
+         _c('quem_decide', 'Quem decide adesão, acordo e recurso dentro da empresa', 'area', True),
+         _c('telefone', 'Telefone do contato (com DDD)'),
+         _c('email', 'E-mail do contato'),
+     ]},
+    {'id': 'debitos', 'titulo': 'Débitos e inscrições',
+     'ajuda': 'Um item por tributo ou inscrição. Peça o que a empresa recebeu da Receita ou da PGFN '
+              '(CDA, carta de cobrança, extrato).',
+     'campos': [
+         _c('debitos', 'Tributos devidos (IRPJ, CSLL, PIS, COFINS, ICMS, ISS e outros) e valor de cada um (R$)',
             'area', True),
+         _c('entes_credores', 'Ente credor: União (PGFN ou Receita), Estado ou Município', obrig=True),
+         _c('inscricoes_divida_ativa', 'Número da inscrição em dívida ativa e da CDA, como está no documento', 'area'),
+         _c('valor_total_divida', 'Valor total do extrato, em R$ (conferir no dia)'),
+         _c('fase_divida', 'Fase da dívida', 'opcao', True,
+            ['', 'Declarada, ainda não inscrita', 'Inscrita em dívida ativa, sem execução',
+             'Execução fiscal ajuizada', 'Parcelada', 'Em transação', 'Discutida administrativamente', 'Não sabe']),
+         _c('origem_divida', 'Origem: declaração, auto de infração, compensação não homologada, outra', 'area'),
+         _c('datas_chave_prescricao', 'Datas-chave: constituição definitiva, inscrição em dívida ativa, '
+                                      'despacho que ordenou a citação, ajuizamento (sem elas não se fala em prescrição)',
+            'area'),
      ]},
-    {'id': 'empresa', 'titulo': 'A empresa: a porteira da convencao coletiva',
-     'ajuda': 'A convencao sai da base territorial da SEDE. Jornada-base errada contamina '
-              'o calculo inteiro. Confirme pelo CNPJ na hora, nao pela memoria dele.',
+    {'id': 'execucao', 'titulo': 'Execução fiscal',
+     'ajuda': 'O prazo de embargos corre da intimação da garantia. Anote a data exata e confira no dia [CONFERIR].',
      'campos': [
-         _c('razao_social', 'Razao social completa', obrig=True),
-         _c('cnpj', 'CNPJ', obrig=True),
-         _c('como_chama', 'Como ele chama a firma'),
-         _c('endereco_sede', 'Endereco da SEDE, de onde o caminhao sai', 'area', True),
-         _c('grupo_economico', 'Outras empresas do mesmo dono ou do mesmo galpao'),
-         _c('porte_frota', 'Quantos caminhoes e quantos motoristas tem a firma'),
-         _c('agenciador', 'Trabalha para agenciador ou embarcador? Descontam por isso?'),
-         _c('tipo_carga_geral', 'Transporta o que, no geral'),
+         _c('execucao_ajuizada', 'Há execução fiscal ajuizada contra a empresa?', 'opcao', True,
+            ['', 'Sim', 'Não', 'Não sabe']),
+         _c('execucoes_fiscais', 'Número do processo (CNJ), juízo, data da citação e data da intimação da penhora',
+            'area'),
+         _c('garantia_execucao', 'Garantia da execução', 'opcao', False,
+            ['', 'Sem garantia', 'Penhora de bens', 'Depósito', 'Seguro garantia', 'Fiança bancária',
+             'Bloqueio on-line (SISBAJUD)']),
+         _c('bens_penhorados', 'Bens penhorados ou bloqueados (valor e data)', 'area'),
+         _c('redirecionamento', 'Sócio ou outra empresa do grupo foi incluído no polo?', 'opcao', False,
+            ['', 'Não', 'Sim, sócio', 'Sim, outra empresa do grupo', 'Não sabe']),
      ]},
-    {'id': 'contrato', 'titulo': 'O contrato', 'campos': [
-        _c('registrado_desde', 'E registrado? Desde quando', obrig=True),
-        _c('antes_registro', 'Trabalhou antes de assinarem a carteira'),
-        _c('contrato_ativo', 'O contrato ainda esta ativo', 'opcao', True,
-           ['', 'Sim, ainda esta la', 'Ja saiu']),
-        _c('como_saiu', 'Se saiu, como', 'opcao', True,
-           ['', 'Dispensa', 'Pediu a conta', 'Acordo', 'Justa causa']),
-        _c('data_saida', 'Data da saida'),
-        _c('motivo_saida_literal', 'Se pediu a conta, por que? Nao aguentava mais o que (ANOTAR LITERAL)', 'area'),
-        _c('pagamento_rescisao', 'Em que dia pagaram a rescisao? Quantos dias depois', obrig=True),
-        _c('funcao_carteira', 'Funcao anotada na carteira', obrig=True),
-        _c('funcao_real', 'O que ele fazia de verdade, no dia a dia', 'area', True),
-        _c('baixa_carteira', 'Deram baixa na carteira fisica'),
+    {'id': 'parcelamentos', 'titulo': 'Parcelamentos e transações', 'campos': [
+        _c('parcelamentos_transacoes', 'Parcelamentos ativos ou rescindidos: modalidade, número, data de adesão, '
+                                       'parcelas pagas e situação atual', 'area', True),
+        _c('transacao_anterior', 'Já aderiu a transação tributária antes?', 'opcao', False,
+           ['', 'Nunca', 'Aderiu e cumpre', 'Aderiu e foi rescindida', 'Não sabe']),
+        _c('transacao_rescindida', 'Se rescindida: data da rescisão (vedação de 2 anos, art. 18 da '
+                                   'Portaria PGFN 6.757/2022 [CONFERIR])'),
+        _c('creditos_a_recuperar', 'Créditos que a empresa tem a receber da Fazenda (pagamento indevido, '
+                                   'prejuízo fiscal, base de cálculo errada)', 'area'),
     ]},
-    {'id': 'remuneracao', 'titulo': 'Remuneracao (todo valor leva R$)', 'campos': [
-        _c('salario_carteira', 'Registrado na carteira (R$)', obrig=True),
-        _c('salario_real', 'Quanto tira por mes de verdade, na media (R$)', obrig=True),
-        _c('forma_ganho', 'Ganha fixo, comissao, por viagem ou por quilometragem'),
-        _c('por_fora_valor', 'Tem parte que cai por fora? Quanto (R$)', obrig=True),
-        _c('por_fora_forma', 'Como cai o por fora', 'opcao', True,
-           ['', 'PIX', 'Cheque', 'Envelope', 'Dinheiro', 'Outro']),
-        _c('recibo_produtividade', 'Tem RECIBO desse pagamento (por tonelada, viagem, entrega)'),
-        _c('diaria', 'Diaria (R$) e o que ela cobre'),
-        _c('pernoite_valor', 'Pernoite separado da diaria (R$)', obrig=True),
-        _c('vale_refeicao', 'Vale-refeicao (R$)'),
-        _c('premio_bonus', 'Premio, bonus, ajuda de custo (R$)'),
-        _c('base_13_ferias', '13o e ferias caem sobre a carteira ou sobre o real'),
-        _c('descontos', 'Descontam algo? Combustivel, pedagio, avaria, multa, pousada (R$)', 'area', True),
-    ]},
-    {'id': 'jornada', 'titulo': 'Jornada', 'campos': [
-        _c('horario_comum', 'Que horas comeca e termina num dia comum', obrig=True),
-        _c('semana_descrita', 'Descreva uma semana sua, do comeco ao fim (deixe ele falar)', 'area'),
-        _c('almoco', 'Consegue parar 1 hora pra almocar', 'opcao', False,
-           ['', 'Sim', 'As vezes', 'Nao']),
-        _c('interjornada', 'Entre parar a noite e sair de manha, da 11 horas? Quantas', obrig=True),
-        _c('pausa_30min', 'Faz a pausa de 30 min a cada 5h30 rodando'),
-        _c('domingo_feriado', 'Trabalha domingo e feriado? Recebe em dobro ou folga'),
-        _c('setimo_dia', 'Ja trabalhou mais de 6 dias seguidos sem folga'),
-        _c('noturno', 'Roda entre 22h e 5h? Quantas noites por semana'),
-        _c('hora_extra_paga', 'Recebe hora extra? O holerite bate com o que faz'),
-        _c('art_62_externo', 'A empresa alega que ele e EXTERNO, sem controle de horario'),
-    ]},
-    {'id': 'espera', 'titulo': 'Tempo de espera', 'campos': [
-        _c('tempo_espera', 'Quanto tempo espera pra carregar e pra descarregar', obrig=True),
-        _c('pode_sair', 'Nesse tempo pode ir embora ou tem que ficar no patio'),
-        _c('dias_parado', 'Ja ficou dias parado esperando carga? Quantos'),
-        _c('recebe_espera', 'Recebe alguma coisa por esse tempo (R$)'),
-        _c('episodio_datado', 'Episodio com data (ex.: cheguei meia-noite, descarregaram no dia seguinte)', 'area'),
-    ]},
-    {'id': 'pernoite', 'titulo': 'Onde ele dorme', 'campos': [
-        _c('onde_dorme', 'Onde dorme', 'opcao', True,
-           ['', 'Cabine leito', 'Cabine simples', 'BAU', 'Carro', 'Pousada', 'Outro']),
-        _c('estrutura_cabine', 'O que tem dentro (cama, colchao, coberta)'),
-        _c('posto_indicado', 'A empresa indica o posto? Qual a estrutura'),
-        _c('banheiro_comida', 'Tem banheiro pra banho, comida e seguranca no local'),
-        _c('paga_pernoite', 'A empresa paga o pernoite mesmo dormindo no caminhao (R$)'),
-        _c('alojamento_feminino', 'SE MULHER: como era o alojamento? Tinha banheiro feminino separado', 'area'),
-    ]},
-    {'id': 'controle', 'titulo': 'Controle de jornada: define o arquetipo', 'campos': [
-        _c('como_marca', 'Como marca a jornada', 'opcao', True,
-           ['', 'Diario de bordo', 'Papeleta', 'Aplicativo', 'Rastreador', 'Nada']),
-        _c('sistema_rastreio', 'Nome do sistema de rastreio', obrig=True),
-        _c('assina_ponto', 'Assina folha de ponto? Todo dia ou todo mes'),
-        _c('folha_bate', 'A folha bate com o que ele faz de verdade', obrig=True),
-        _c('mandaram_escrever', 'Ja mandaram escrever horario que nao era o real (ANOTAR LITERAL)', 'area'),
-        _c('arquetipo', 'ARQUETIPO', 'opcao', True,
-           ['', 'A: tem controle, mas nao bate. EXIGE TESTEMUNHA',
-            'B: nao tem controle idoneo, so rastreador']),
-    ]},
-    {'id': 'provas', 'titulo': 'Provas e testemunhas',
-     'ajuda': 'ANOTE AS NEGATIVAS. Se ele disser que NAO tem ou que NUNCA aconteceu, escreva. '
-              'E o que impede a cobranca automatica de pedir o que nao existe.',
+    {'id': 'capag', 'titulo': 'CAPAG e transação',
+     'ajuda': 'A faixa é conferida no Regularize no dia da adesão. Faixas A e B não têm desconto: '
+              'a estratégia muda.',
      'campos': [
-         _c('testemunha_1', 'Testemunha 1: nome, telefone, e se ja saiu da firma', 'area', True),
-         _c('testemunha_2', 'Testemunha 2: nome, telefone, e se ja saiu da firma', 'area'),
-         _c('whatsapp_empresa', 'Tem conversa de WhatsApp com logistica, RH ou gerente'),
-         _c('fotos', 'Tem foto ou video da cabine, do patio, de como dormia'),
-         _c('documentos', 'Tem holerite, TRCT, extrato de FGTS, contrato, ordem de servico'),
-         _c('extrato_bancario', 'Tem extrato bancario do periodo todo'),
-         _c('recibos_por_fora', 'Tem os recibos do pagamento por fora? Quantos'),
-         _c('negativas', 'NEGATIVAS expressas (nunca foi assaltado, nao tem holerite, etc.)', 'area', True),
+         _c('capag_faixa', 'Faixa da CAPAG hoje (conferir no Regularize)', 'opcao', False,
+            ['', 'A', 'B', 'C', 'D', 'Não consultou']),
+         _c('capag_data_consulta', 'Data da consulta da CAPAG (DD/MM/AAAA)'),
+         _c('edital_vigente', 'Edital de adesão vigente no dia (prazo, entrada e desconto: [CONFERIR] no Regularize)'),
+         _c('capacidade_pagamento', 'Quanto a empresa consegue pagar por mês (R$) e de onde sai o caixa', 'area'),
      ]},
-    {'id': 'risco', 'titulo': 'Situacao atual, risco e advogado anterior', 'campos': [
-        _c('pretende_sair', 'Pretende sair? Ja tem outra proposta'),
-        _c('medo_retaliacao', 'Tem medo de retaliacao? Do que exatamente'),
-        _c('ciencia_contrato_vigor', 'SE O CONTRATO ESTA EM VIGOR: ciencia registrada por escrito em', 'texto'),
-        _c('advogado_anterior', 'Ja teve advogado nesse caso', obrig=True),
-        _c('acao_anterior', 'Chegou a entrar com acao? Numero'),
-    ]},
-    {'id': 'valor_causa', 'titulo': 'O que aumenta o valor da causa',
-     'ajuda': 'Pode vir num segundo contato, em ate 48h, desde que o resto esteja fechado.',
+    {'id': 'contencioso', 'titulo': 'Processo administrativo e defesa',
+     'ajuda': 'O prazo corre da ciência do ato. Anote a data da ciência e confira o prazo no dia [CONFERIR].',
      'campos': [
-         _c('carga_descarga', 'Carrega e descarrega sozinho? Peso das pecas (kg)'),
-         _c('epi', 'Recebeu EPI? Roupa termica, luva, bota'),
-         _c('paga_ajudante', 'Paga ajudante do proprio bolso (R$)'),
-         _c('camera_cabine', 'Tem CAMERA dentro da cabine? Aponta pra onde'),
-         _c('km_pegar_caminhao', 'Quanto anda so pra pegar o caminhao (km / min)'),
-         _c('produto_perigoso', 'Que carga puxa? E produto perigoso'),
-         _c('frigorifico', 'Bau ou carreta frigorifica? Entra na camara fria'),
-         _c('assalto', 'Ja foi assaltado ou sequestrado? Como foi', 'area'),
-         _c('empresa_suporte', 'A empresa deu suporte? (ANOTAR A RESPOSTA LITERAL DELA)', 'area'),
-         _c('bloqueio_gr', 'Ficou bloqueado no gerenciamento de risco? Quanto tempo'),
-         _c('acidente_cat', 'Ja se acidentou? Teve CAT? Ficou afastado'),
-         _c('tempo_fora_casa', 'Quanto tempo fica sem ir em casa'),
-         _c('dano_existencial', 'Perdeu aniversario, formatura, casamento, velorio (ANOTAR LITERAL)', 'area'),
-         _c('relacao_casa', 'Como esta a relacao em casa por causa do tempo fora', 'area'),
+         _c('processo_administrativo', 'Auto de infração, impugnação, manifestação ou recurso: número do '
+                                       'processo administrativo e fase', 'area'),
+         _c('data_ciencia', 'Data da ciência do último ato (DD/MM/AAAA)'),
+         _c('ja_manifestou', 'Já apresentou defesa ou recurso?', 'opcao', False,
+            ['', 'Não', 'Sim, impugnação', 'Sim, recurso', 'Não sabe']),
+         _c('mandado_seguranca', 'Já há mandado de segurança sobre o mesmo ponto?', 'opcao', False,
+            ['', 'Não', 'Sim', 'Não sabe']),
+     ]},
+    {'id': 'provas', 'titulo': 'Documentos e provas',
+     'ajuda': 'Anote as negativas: "não tem DCTF" e "nunca recebeu auto de infração" também entram.',
+     'campos': [
+         _c('documentos', 'Tem: DCTF, DARF pagas, extratos de parcelamento, CND ou CPEN, contrato social, '
+                          'procuração antiga', 'area'),
+         _c('negativas', 'NEGATIVAS expressas (nunca recebeu notificação, não tem parcelamento, etc.)', 'area', True),
+         _c('contador', 'Contador responsável e contato'),
+     ]},
+    {'id': 'urgencia', 'titulo': 'Prazos e urgência',
+     'ajuda': 'Se algum prazo corre agora, ele vem primeiro. Não estime prazo de memória.',
+     'campos': [
+         _c('prazo_fatal', 'Prazo que corre agora: qual ato, data da ciência e prazo legal [CONFERIR]', 'area', True),
+         _c('penhora_iminente', 'Há penhora ou bloqueio marcado para os próximos dias?', 'opcao', False,
+            ['', 'Não', 'Sim', 'Não sabe']),
      ]},
 ]
 
-# Todo bloco ganha um campo de observacao proprio, no fim.
+# Todo bloco ganha um campo de observação próprio, no fim.
 for _b in BLOCOS:
-    _b['campos'].append(_c(f"obs_{_b['id']}", 'Observacao', 'area'))
+    _b['campos'].append(_c(f"obs_{_b['id']}", 'Observação', 'area'))
 
 CAMPOS_VALIDOS = {c['id'] for b in BLOCOS for c in b['campos']}
 OBRIGATORIOS = [c['id'] for b in BLOCOS for c in b['campos'] if c.get('obrigatorio')]

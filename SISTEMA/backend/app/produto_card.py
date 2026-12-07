@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
-"""O produto (AREA) de um card: FAMILIA_SUCESSOES, IMOBILIARIO (carro-chefe da Santos & Soares),
-CIVEL (contratos, consumidor, responsabilidade civil), TRABALHISTA, PREVIDENCIARIO ou EMPRESARIAL
-(defesa trabalhista de empresa). Cada area tem o seu quadro no CRM (whatsapp/funis.py):
-40, 41, 42, 43, 44 e 30.
+"""O produto (AREA TRIBUTARIA) de um card do Santos & Soares.
+
+Áreas: DIVIDA (negociação de dívida com a PGFN/Receita), RECUPERACAO (recuperação de créditos),
+PLANEJAMENTO (planejamento tributário), CONTENCIOSO (contencioso fiscal), SED (cartório e produtor rural)
+e EMPRESARIAL (empresa, tema ainda não identificado). Todas as áreas ficam no MESMO funil comercial
+(quadro 10, whatsapp/funis.py): o produto vem da frase, da campanha ou da conversa, não do quadro.
+
+Os símbolos FAMILIA, IMOBILIARIO, CIVEL, TRABALHISTA e PREVIDENCIARIO são APELIDOS LEGADOS das áreas
+acima (routers/atendimento.py ainda os importa). Não criar produto novo com eles.
 
 POR QUE ESTE MODULO EXISTE SEPARADO
 1. `produto_do_fechamento` e a fonte unica: painel, comercial e esteiras perguntam aqui,
@@ -19,75 +24,77 @@ import sqlite3
 import unicodedata
 from datetime import datetime, timezone
 
-FAMILIA = 'familia_sucessoes'
-IMOBILIARIO = 'imobiliario'
-CIVEL = 'civel'
-TRABALHISTA = 'trabalhista'
-PREVIDENCIARIO = 'previdenciario'
+DIVIDA = 'divida_fiscal'
+RECUPERACAO = 'recuperacao_creditos'
+PLANEJAMENTO = 'planejamento_tributario'
+CONTENCIOSO = 'contencioso_fiscal'
+SED = 'sed'
 EMPRESARIAL = 'empresarial'
 OUTROS = 'outros'                       # so para o lado do Meta; nunca entra na coluna
-PRODUTOS = (FAMILIA, IMOBILIARIO, CIVEL, TRABALHISTA, PREVIDENCIARIO, EMPRESARIAL)
+# apelidos legados (mesmo valor; nao sao produtos novos)
+FAMILIA = DIVIDA
+IMOBILIARIO = RECUPERACAO
+CIVEL = PLANEJAMENTO
+TRABALHISTA = CONTENCIOSO
+PREVIDENCIARIO = SED
+PRODUTOS = (DIVIDA, RECUPERACAO, PLANEJAMENTO, CONTENCIOSO, SED, EMPRESARIAL)
 _SQL_PRODUTOS = ', '.join("'%s'" % p for p in PRODUTOS)
 
-# Valor padrao do card por produto (0 = definido no contrato). Ajustavel por .env.
+# Valor padrao do card por produto (0 = definido no contrato). Ajustavel por .env. NAO ha valor fixo aqui:
+# o parecer e o contrato (fixo parcelado + êxito) são combinados pela equipe.
 VALORES = {p: float(os.getenv('PRODUTO_VALOR_%s' % p.upper(), '0') or 0) for p in PRODUTOS}
-VALOR_TRABALHISTA = VALORES[TRABALHISTA]
+VALOR_TRABALHISTA = VALORES[CONTENCIOSO]
 VALOR_EMPRESARIAL = VALORES[EMPRESARIAL]
 
 # Quem pode trocar o produto alem dos administradores (e-mails separados por virgula).
 VENDEDORAS_PRODUTO = tuple(
     x.strip().lower() for x in os.getenv('PRODUTO_CARD_VENDEDORAS', '').split(',') if x.strip())
 
-# IDs fixos dos quadros de AREA (ver whatsapp/funis.py). Triagem (10), Clientes (11),
-# Producao (18) e Contratacao (20) sao comuns as areas: nao decidem produto.
-QUADRO_DO_PRODUTO = {FAMILIA: 40, IMOBILIARIO: 41, CIVEL: 42, TRABALHISTA: 43, PREVIDENCIARIO: 44,
-                     EMPRESARIAL: 30}
-PRODUTO_DO_QUADRO = {q: p for p, q in QUADRO_DO_PRODUTO.items()}
-QUADROS_TRABALHISTA = (43,)
-QUADROS_EMPRESARIAL = (30,)
-QUADROS = tuple(PRODUTO_DO_QUADRO)
-QUADRO_ENTRADA = 10                     # caixa de entrada: nao decide produto sozinho
+# Nenhuma área tem quadro próprio: o funil é único (TRIAGEM, 10). O produto não se deduz do quadro.
+QUADRO_DO_PRODUTO = {}
+PRODUTO_DO_QUADRO = {}
+QUADROS_TRABALHISTA = ()
+QUADROS_EMPRESARIAL = ()
+QUADROS = ()
+QUADRO_ENTRADA = 10                     # funil comercial: nao decide produto sozinho
 
-ROTULO = {FAMILIA: 'FAMILIA E SUCESSOES', IMOBILIARIO: 'IMOBILIARIO E REGULARIZACAO',
-          CIVEL: 'CIVEL E CONSUMIDOR', TRABALHISTA: 'TRABALHISTA', PREVIDENCIARIO: 'PREVIDENCIARIO',
-          EMPRESARIAL: 'EMPRESARIAL (DEFESA DE EMPRESA)', OUTROS: 'OUTROS'}
-ROTULO_CURTO = {FAMILIA: 'Família e Sucessões', IMOBILIARIO: 'Imobiliário e Regularização',
-                CIVEL: 'Cível e Consumidor', TRABALHISTA: 'Trabalhista', PREVIDENCIARIO: 'Previdenciário',
-                EMPRESARIAL: 'Empresarial'}
+ROTULO = {DIVIDA: 'NEGOCIACAO DE DIVIDAS (PGFN E CAPAG)', RECUPERACAO: 'RECUPERACAO DE CREDITOS',
+          PLANEJAMENTO: 'PLANEJAMENTO TRIBUTARIO', CONTENCIOSO: 'CONTENCIOSO FISCAL', SED: 'SED (CARTORIO E PRODUTOR RURAL)',
+          EMPRESARIAL: 'EMPRESARIAL (TEMA A IDENTIFICAR)', OUTROS: 'OUTROS'}
+ROTULO_CURTO = {DIVIDA: 'Negociação de dívidas', RECUPERACAO: 'Recuperação de créditos',
+                PLANEJAMENTO: 'Planejamento tributário', CONTENCIOSO: 'Contencioso fiscal',
+                SED: 'SED (cartório e produtor rural)', EMPRESARIAL: 'Empresarial'}
 
 # A frase do anuncio identifica o produto do lado do CRM; o nome da campanha, do lado do Meta.
 FRASES = {
-    EMPRESARIAL: ('sou empresa', 'para minha empresa', 'defesa da empresa',
-                  'recebi uma reclamacao trabalhista', 'fui notificado'),
-    PREVIDENCIARIO: ('inss', 'bpc', 'loas', 'aposentadoria', 'aposentar', 'auxilio doenca',
-                     'auxilio por incapacidade', 'beneficio negado', 'pericia do inss',
-                     'pensao por morte', 'trabalhador rural', 'salario maternidade'),
-    TRABALHISTA: ('direitos trabalhistas', 'fui demitido', 'fui demitida', 'carteira assinada',
-                  'horas extras', 'hora extra', 'rescisao', 'acidente de trabalho', 'fgts',
-                  'verbas rescisorias'),
-    IMOBILIARIO: ('usucapiao', 'escritura', 'regularizar', 'regularizacao', 'matricula', 'contrato de gaveta',
-                  'distrato', 'compra e venda', 'despejo', 'aluguel', 'posse'),
-    FAMILIA: ('divorcio', 'pensao alimenticia', 'alimentos', 'guarda', 'uniao estavel', 'inventario',
-              'heranca', 'testamento', 'planejamento sucessorio', 'holding', 'medida protetiva'),
-    CIVEL: ('contrato', 'consumidor', 'cobranca indevida', 'nome sujo', 'indenizacao'),
+    DIVIDA: ('pgfn', 'divida ativa', 'negociar divida', 'renegociar divida', 'certidao travada', 'cnd',
+             'parcelamento', 'capag', 'transacao'),
+    CONTENCIOSO: ('execucao fiscal', 'auto de infracao', 'autuacao', 'fui autuado', 'bloqueio da receita',
+                  'penhora', 'mandado de seguranca', 'intimacao da receita'),
+    RECUPERACAO: ('recuperar impostos', 'recuperar creditos', 'pago imposto a mais', 'pis e cofins a mais',
+                  'exclusao do icms', 'restituicao'),
+    PLANEJAMENTO: ('economizar imposto', 'economizar impostos', 'planejamento tributario', 'reduzir imposto',
+                   'regime tributario', 'lucro presumido', 'simples nacional'),
+    SED: ('cartorio', 'serventia', 'produtor rural', 'agronegocio'),
+    EMPRESARIAL: ('sou empresa', 'para minha empresa', 'minha empresa', 'meu cnpj'),
 }
 NOMES = {
+    DIVIDA: ('divida', 'pgfn', 'capag', 'transacao', 'cnd'),
+    CONTENCIOSO: ('execucao', 'autuacao', 'contencioso', 'penhora', 'bloqueio'),
+    RECUPERACAO: ('recuperacao', 'credito', 'restituicao'),
+    PLANEJAMENTO: ('planejamento', 'economia', 'regime'),
+    SED: ('cartorio', 'sed', 'rural', 'produtor'),
     EMPRESARIAL: ('empresa', 'empresarial', 'b2b', 'corporativo'),
-    PREVIDENCIARIO: ('previd', 'inss', 'bpc', 'loas', 'aposent', 'rural', 'auxilio', 'pensao por morte'),
-    TRABALHISTA: ('trabalhista', 'trabalho', 'demitido', 'rescisao', 'reclamante'),
-    IMOBILIARIO: ('imobil', 'usucapiao', 'regulariz', 'imovel', 'distrato', 'escritura'),
-    FAMILIA: ('familia', 'divorcio', 'alimentos', 'inventario', 'heranca', 'sucess', 'planejamento'),
-    CIVEL: ('civel', 'consumidor', 'contrato'),
 }
-# ordem de teste: o mais especifico primeiro ("pensao por morte" e INSS, nao familia)
-_ORDEM = (EMPRESARIAL, PREVIDENCIARIO, TRABALHISTA, IMOBILIARIO, FAMILIA, CIVEL)
+# ordem de teste: o mais especifico primeiro
+_ORDEM = (EMPRESARIAL, SED, CONTENCIOSO, DIVIDA, RECUPERACAO, PLANEJAMENTO)
 
-SERVICO = {EMPRESARIAL: 'a defesa da sua empresa',
-           PREVIDENCIARIO: 'o seu caso no INSS',
-           TRABALHISTA: 'o seu caso trabalhista',
-           FAMILIA: 'o seu caso',
-           IMOBILIARIO: 'o caso do seu imóvel',
-           CIVEL: 'o seu caso'}
+SERVICO = {EMPRESARIAL: 'a análise tributária da sua empresa',
+           DIVIDA: 'a negociação da sua dívida',
+           RECUPERACAO: 'a recuperação dos seus créditos',
+           PLANEJAMENTO: 'o planejamento tributário da sua empresa',
+           CONTENCIOSO: 'a defesa fiscal da sua empresa',
+           SED: 'o seu caso de cartório ou de produtor rural'}
 
 MARCAS_KIT = ('boas-vindas', 'boas vindas', 'seja bem-vindo', 'seja bem vindo')
 MARCAS_CONTRATO = ('zapsign', 'contrato')

@@ -12,13 +12,13 @@ O `seed_pipelines` cria as linhas na primeira subida, a partir destas variáveis
 
 | Variável | Para quê |
 |---|---|
-| `WA_RECLAMANTES_TELEFONE` | Linha fixa do escritório, só para reclamantes (55DDDNUMERO) |
+| `WA_RECLAMANTES_TELEFONE` | Linha do WhatsApp do escritório (55DDDNUMERO). Nome legado da variável |
 | `WA_RECLAMANTES_INSTANCIA` | Instância Z-API, ou `dapi:<sessao>` para a D-API |
 | `WA_RECLAMANTES_TOKEN` / `WA_RECLAMANTES_CLIENT_TOKEN` | Credenciais da instância |
-| `WA_RECLAMANTES_NOME` | Nome da linha na tela (padrão "Reclamantes") |
+| `WA_RECLAMANTES_NOME` | Nome da linha na tela (padrão "Santos & Soares") |
 | `WA_EMPRESAS_TELEFONE` / `_INSTANCIA` / `_TOKEN` / `_CLIENT_TOKEN` / `_NOME` | Número do Dr. Titular (empresas) |
 | `WA_EMPRESAS_IA` | `1` liga a recepção de IA na linha de empresas. **Padrão: desligada** (é o WhatsApp pessoal dele) |
-| `DAPI_TOKEN`, `DAPI_SESSION`, `DAPI_NUMERO_ID` | Saída dos robôs (SYNC/wa_dapi.py) e do voz_ia; `DAPI_NUMERO_ID` = id da linha em `wa_numeros` (padrão 1 = Reclamantes) |
+| `DAPI_TOKEN`, `DAPI_SESSION`, `DAPI_NUMERO_ID` | Saída dos robôs (SYNC/wa_dapi.py) e do voz_ia; `DAPI_NUMERO_ID` = id da linha em `wa_numeros` (padrão 1 = linha do atendimento) |
 | `SAUDACAO_WHATSAPP_BUSINESS` | Início da saudação automática do WhatsApp Business do celular (para não desligar a IA) |
 | `ASSINATURA_AUTOMACAO` | Nome que assina as mensagens automáticas (padrão "Equipe Santos & Soares") |
 
@@ -27,8 +27,8 @@ O `seed_pipelines` cria as linhas na primeira subida, a partir destas variáveis
 | Variável | Padrão | Para quê |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | (obrigatória) | SDR, briefing, termômetro, mensagens |
-| `SDR_RECLAMANTE_NOME` | Helena | Nome da SDR da linha de reclamantes |
-| `SDR_ADVOGADA_RESPONSAVEL` | Dra. Advogada | Como a SDR e os fluxos citam a advogada |
+| `SDR_RECLAMANTE_NOME` | (vazio) | Nome da SDR da linha (nome legado da variável; vazio = o robô usa o nome padrão) |
+| `SDR_ADVOGADA_RESPONSAVEL` | (vazio) | Como a SDR e os fluxos citam quem responde (vazio = "a equipe do escritório") |
 | `RESPONSAVEL_EMPRESAS` | Dr. Titular | Para quem a recepção de empresas encaminha |
 | `RECEPCAO_EMPRESAS_NOME` | Recepção | |
 | `SDR_MODELO`, `SDR_MODELO_RESERVA`, `SDR_MODELO_BRIEFING`, `RECEPCAO_EMPRESAS_MODELO` | modelos Claude | Troca de modelo sem mexer no código |
@@ -54,7 +54,7 @@ O `seed_pipelines` cria as linhas na primeira subida, a partir destas variáveis
 | `COMERCIAL_BLOCO` | 30 | Leads por dia na fila do comercial |
 | `COMERCIAL_INICIO`, `MOEDAS_INICIO` | AAAA-MM-DD | Início da série do painel e do programa de moedas |
 | `COMERCIAL_TAREFA_PROTOCOLO`, `ADVBOX_TOKEN` | | Integração financeira opcional do painel (vazio = painel sem a parte financeira) |
-| `STT_NOMES_EQUIPE` | Titular, Advogada | Nomes que ajudam a transcrição de voz |
+| `STT_NOMES_EQUIPE` | nomes dos dois sócios | Nomes que ajudam a transcrição de voz |
 
 ## 4. Links e pastas (todos opcionais)
 
@@ -99,7 +99,7 @@ As frases de cada anúncio (fast-food, supermercado, acidente, geral, palestra) 
 
 | ID | Quadro |
 |---|---|
-| 10 | Reclamantes (entrada: Caixa de Entrada + colunas Campanha Fast-food / Supermercado / Acidente de Trabalho / Geral) |
+| 10 | Funil comercial tributário (entrada: Caixa de Entrada; 16 colunas, ver `docs/POP_COMERCIAL_SANTOS_SOARES.md`) |
 | 20 | Contratação |
 | 18 | Produção |
 | 11 | Clientes |

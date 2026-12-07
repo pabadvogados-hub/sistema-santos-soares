@@ -1,12 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap");
 
 
 html[data-visual="novo"][data-visual] {
-  --b-display: "Barlow Condensed", "Space Grotesk", system-ui, sans-serif;
-  --b-teal: #46BDB4; --b-amber: #EAB354; --b-green: #74C99F; --b-plum: #B690EA; --b-red: #F07D70; --b-blue: #74A2F0; --b-silver: #97A3B6;
+  --b-display: "Merriweather", "Space Grotesk", system-ui, sans-serif;
+  --b-teal: #46BDB4; --b-amber: #c89763; --b-green: #74C99F; --b-plum: #B690EA; --b-red: #F07D70; --b-blue: #74A2F0; --b-silver: #97A3B6;
 }
 html[data-visual="novo"] [data-bk="teal"][data-bk] { --bk: #46BDB4; }
-html[data-visual="novo"] [data-bk="amber"][data-bk] { --bk: #EAB354; }
+html[data-visual="novo"] [data-bk="amber"][data-bk] { --bk: #c89763; }
 html[data-visual="novo"] [data-bk="green"][data-bk] { --bk: #74C99F; }
 html[data-visual="novo"] [data-bk="plum"][data-bk] { --bk: #B690EA; }
 html[data-visual="novo"] [data-bk="red"][data-bk] { --bk: #F07D70; }
@@ -41,7 +41,7 @@ html[data-visual="novo"] .topbar::before {
 }
 html[data-visual="novo"] .topbar::after {
   left: 60px !important; right: 60px !important; bottom: 9px !important; height: 1px !important; opacity: 1 !important;
-  background: linear-gradient(90deg, transparent, #46BDB4 20%, #74A2F0 40%, #B690EA 60%, #EAB354 80%, transparent) !important;
+  background: linear-gradient(90deg, transparent, #46BDB4 20%, #74A2F0 40%, #B690EA 60%, #c89763 80%, transparent) !important;
   box-shadow: 0 0 12px rgba(116, 162, 240, .5) !important;
 }
 html[data-visual="novo"] .topbar h1 {
@@ -90,7 +90,7 @@ html[data-visual="novo"] .content > div:first-child:has(> h2)::before {
 }
 html[data-visual="novo"] .content > div:first-child:has(> h2)::after {
   content: ""; position: absolute; right: 4px; top: 50%; width: 210px; height: 8px; margin-top: -4px; border-radius: 8px; pointer-events: none;
-  background: linear-gradient(90deg, #46BDB4 0 20%, #74A2F0 20% 40%, #B690EA 40% 60%, #EAB354 60% 80%, #F07D70 80% 100%);
+  background: linear-gradient(90deg, #46BDB4 0 20%, #74A2F0 20% 40%, #B690EA 40% 60%, #c89763 60% 80%, #F07D70 80% 100%);
   box-shadow: 0 0 18px rgba(116, 162, 240, .35); opacity: .9;
 }
 html[data-visual="novo"] .content > div:first-child > h2 {

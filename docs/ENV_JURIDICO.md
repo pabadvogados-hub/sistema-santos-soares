@@ -1,3 +1,6 @@
+> Nota (Santos & Soares): o módulo de peças e controladoria é herdado da base e não é o foco do escritório tributário.
+> Os exemplos com "Advogada" são nomes de papel do sistema, não pessoas. Preencher só o que for usar.
+
 # Variáveis de ambiente: jurídico, controladoria, tarefas e peças (frente B)
 
 Todas ficam em `config/.env`. **Nenhuma tem valor padrão no código.** Quando uma variável fica

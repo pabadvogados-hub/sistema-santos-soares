@@ -13,7 +13,7 @@ que chega cedo demais e e queimada.
 Prova no banco em 24/09: 15 conversas carimbadas com zero campos de ficha, 9
 delas ainda vivas. E o portao do pipeline 10 cita 4 colunas, das quais 3 nao
 existem no quadro ("Pos-Reuniao de Fechamento", "Elaboracao de Contrato",
-"Ganho": 0 cards cada). Isso nao precisa ser consertado abrindo o portao: quem
+"Contrato assinado": 0 cards cada). Isso nao precisa ser consertado abrindo o portao: quem
 fecha SAI do quadro de leads e vai para os pipelines 20, 18 e 11, que ja estao
 inteiros no funil. O que falta e alguem voltar.
 

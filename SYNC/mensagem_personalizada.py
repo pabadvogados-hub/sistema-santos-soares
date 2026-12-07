@@ -193,8 +193,8 @@ def amostra(n):
         cid = con.execute(
             "select v.id from wa_conversas v join lead_termometro t on t.conversa_id=v.id "
             " where v.pipeline_id=10 and t.situacao<>'saiu' and t.temperatura<>'sem_caso' "
-            " and v.etapa not in ('Perdido','Perdido - Sem resposta','Perdido - Sem interesse',"
-            "'Lead Desqualificado','Novo Cliente','Contrato / Assinatura') "
+            " and v.etapa not in ('Perdidos','Perdidos','Perdidos',"
+            "'Desqualificado','Novo Cliente','Fechou! Contrato enviado') "
             " and (select count(*) from wa_mensagens m where m.conversa_id=v.id and m.origem='contato') >= 3 "
             " and %s order by random() limit 1" % cond).fetchone()
         if not cid:

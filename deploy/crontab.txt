@@ -121,7 +121,7 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 # Destino: RELATORIO_VACUO_DESTINO (ou TEL_ALERTA_EQUIPE). Janela padrao: ultimas 72h (VACUO_HORAS_PADRAO).
 #40 8,13 * * 1-5  cd $R && flock -n /tmp/esc-vacuo.lock $PY SYNC/varredura_sem_resposta.py --enviar >> /var/log/escritorio/vacuo.log 2>&1
 
-# Fila dos qualificados ("Aguardando a Dra." nos quadros das areas) vira tarefa do dia, do mais antigo
+# Fila dos qualificados ("Qualificado" nos quadros das areas) vira tarefa do dia, do mais antigo
 # para o mais novo, em porcoes por pessoa (FILA_QUENTES_POR_DIA). Uma tarefa por lead, nao duplica.
 # Quem recebe: FILA_QUENTES_USUARIOS (ids) > VENDEDORES_EMAILS > TAREFA_RESPONSAVEL_EMAIL > titular.
 #0 7 * * 1-5  cd $R && flock -n /tmp/esc-fila-qualif.lock $PY SYNC/fila_quentes_tarefas.py --aplicar >> /var/log/escritorio/fila-qualificados.log 2>&1
@@ -202,7 +202,7 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 
 # ---------- CONTRATACAO (ligar com o WhatsApp D-API conectado) ----------
 # Lembrete diario (1 por dia, ate 5) para quem esta na coluna "Documentos" dos quadros de AREA
-# (Familia, Imobiliario, Civel, Trabalhista, Previdenciario). O quadro Contratacao (20) fica com o
+# (areas tributarias: divida, recuperacao, planejamento, contencioso, SED). O quadro Contratacao (20) fica com o
 # contratacao_watcher. So envia em dia util, das 9h as 19h (COBRANCA_DOCS_JANELA). Card com IA
 # desligada (atendimento manual) nao recebe nada. Depois do 5o toque avisa TEL_ALERTA_EQUIPE.
 #0 10 * * 1-5  cd $R && flock -n /tmp/esc-docs-contrato.lock $PY SYNC/cobranca_docs_contrato.py --enviar >> /var/log/escritorio/cobranca-docs-contrato.log 2>&1

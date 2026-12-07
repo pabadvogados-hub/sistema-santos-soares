@@ -14,8 +14,8 @@ Qualificacao embutida (o que o time pediu):
     (coluna que existe na Triagem e em todos os quadros de area);
   - quem responde qualquer outra coisa: regua para na hora e o time recebe aviso
     (QUENTES_AVISO_TEL). DESTINO DO CARD (alinhado ao funis.py em 01/12/2026): a base
-    movia para "Lead Quente" no quadro 10, coluna que nao existe aqui. Agora, se o card
-    esta num quadro de AREA, vai para "Aguardando a Dra." do mesmo quadro (qualificado,
+    movia para "Qualificado" no quadro 10, coluna que nao existe aqui. Agora, se o card
+    esta num quadro de AREA, vai para "Qualificado" do mesmo quadro (qualificado,
     falta agendar); se esta na TRIAGEM (10), NAO e movido: la nao ha coluna equivalente
     e a area ainda nao foi definida, entao o time decide pelo aviso;
   - a leitura da resposta e feita pelo Claude Code instalado no servidor (ESC_CLAUDE_BIN),
@@ -64,8 +64,8 @@ QUADROS_AREA = (40, 41, 42, 43, 44)             # Familia, Imobiliario, Civel, T
 PIPELINES = (PIPELINE,) + QUADROS_AREA
 ETAPA_ORIGEM = 'Caixa de Entrada'
 ETAPAS_ENTRADA = (ETAPA_ORIGEM,)                # funis.ETAPAS_ENTRADA
-ETAPA_QUENTE = 'Aguardando a Dra.'              # funis.AGUARDANDO_DRA: so existe nos quadros de area
-ETAPA_DESQUALIFICADO = 'Lead Desqualificado'    # funis.DESQUALIFICADO: Triagem e quadros de area
+ETAPA_QUENTE = 'Qualificado'              # funis.AGUARDANDO_DRA: so existe nos quadros de area
+ETAPA_DESQUALIFICADO = 'Desqualificado'    # funis.DESQUALIFICADO: Triagem e quadros de area
 FLUXO_REAQUECE = 'reaquecimento_quente'   # regua de mensagens
 FLUXO_LIGACAO = 'ligacao_agendar'         # respondeu, fila da doutora
 CADENCIA = (0, 1, 3, 6)          # dias a partir da entrada na regua

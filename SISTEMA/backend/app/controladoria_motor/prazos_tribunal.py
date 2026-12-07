@@ -41,6 +41,8 @@ from . import motor_prazos as MP
 
 _JSON = Path(__file__).parent / 'feriados_locais.json'
 DIAS_ANTES_INTERNO = 2   # contrato: vencimento interno 2 dias antes do termo final
+# Cidade do escritorio quando ESC_CIDADE_ESCRITORIO / ESCRITORIO_CIDADE nao estao preenchidas (Santos & Soares, Porto Alegre/RS).
+CIDADE_PADRAO_ESCRITORIO = 'Porto Alegre'
 
 
 def env(nome: str, padrao: str = '') -> str:
@@ -340,7 +342,7 @@ def calcular(disponibilizacao, dias: int | None, tribunal: str, orgao: str = '',
 
 # ---------------------------------------------------------------- vencimento interno
 def _cidade_escritorio() -> str:
-    return _norm(env('ESC_CIDADE_ESCRITORIO') or env('ESCRITORIO_CIDADE'))
+    return _norm(env('ESC_CIDADE_ESCRITORIO') or env('ESCRITORIO_CIDADE') or CIDADE_PADRAO_ESCRITORIO)
 
 
 def dia_de_expediente(d, tribunal: str = '', comarca: str = '') -> bool:

@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """Analise de Documentos por caso (contrato, item c): documentos recebidos e faltantes conforme o
-checklist PROPRIO da area, resumo dos fatos, pontos de risco e sugestao da acao cabivel.
+checklist PROPRIO da area tributaria, resumo dos fatos, pontos de risco e sugestao da acao cabivel.
 
 Reaproveita a leitura de documentos do sistema: intake_escritorio.extrair_texto (pdf, docx, txt e
 imagem com OCR) para arquivos enviados e drive_reader.ler_pasta para a pasta do cliente no Drive.
 
 Fluxo de analisar():
   1. le os documentos e o relato do atendimento;
-  2. pre-confere o checklist por palavras-chave (nome do arquivo + texto) — funciona sem IA;
+  2. pre-confere o checklist por palavras-chave (nome do arquivo + texto) e identifica o tipo de
+     cada documento (CDA, DARF, extrato PGFN, situacao fiscal do e-CAC...) — funciona sem IA;
   3. pede a IA o relatorio (prompt juridico/agentes/analise_documentos.md + checklist + lista fechada
      de pecas da area + DNA) e junta com a pre-conferencia;
   4. devolve o relatorio em dict e, com gerar_docx(), no timbrado.
@@ -26,10 +27,28 @@ MAX_TOTAL = 90000
 STATUS_ROTULO = {'recebido': 'RECEBIDO', 'incompleto': 'INCOMPLETO', 'faltante': 'FALTANTE',
                  'nao_se_aplica': 'NÃO SE APLICA', 'provavel': 'PROVÁVEL (conferir)'}
 
+# Tipos de documento tributario, pela pre-classificacao (nome do arquivo + inicio do texto).
+# Os termos ficam sem acento e em minusculas (ver agentes._norm). A IA confirma ou corrige.
+TIPOS_DOCUMENTO = [
+    ('Certidão de dívida ativa (CDA)', ['cda', 'certidao de divida ativa']),
+    ('DARF / documento de arrecadação', ['darf', 'documento de arrecadacao']),
+    ('Extrato da dívida ativa (PGFN / Regularize)', ['regularize', 'pgfn', 'divida ativa', 'sispar']),
+    ('Situação fiscal no e-CAC', ['e-cac', 'ecac', 'situacao fiscal']),
+    ('DCTF / EFD-Contribuições / EFD-Reinf', ['dctf', 'efd', 'sped', 'reinf']),
+    ('Auto de infração / notificação de lançamento', ['auto de infracao', 'notificacao de lancamento', 'nld']),
+    ('Execução fiscal (petição, citação, penhora ou bloqueio)', ['execucao fiscal', 'vara federal', 'sisbajud', 'penhora']),
+    ('Decisão da DRJ ou do CARF', ['drj', 'carf', 'acordao', 'ementa']),
+    ('Balanço, DRE ou DFC', ['balanco', 'dre', 'dfc', 'demonstracao']),
+    ('Parcelamento ou transação (com datas de rescisão)', ['parcelamento', 'transacao', 'rescisao', 'rescindido']),
+    ('Procuração', ['procuracao', 'outorgante', 'ad judicia']),
+    ('Contrato social / cartão CNPJ', ['contrato social', 'cnpj', 'alteracao contratual']),
+    ('Documento de identidade', ['cpf', 'carteira de identidade', 'cnh', 'registro geral']),
+]
+
 
 # ------------------------------------------------------------------ tipos de analise
 def tipos_da_area(area):
-    """Tipos de checklist da area (beneficio/materia/peca) para a tela escolher."""
+    """Tipos de checklist da area (transacao, execucao, credito...) para a tela escolher."""
     a = (agentes.checklists().get('areas') or {}).get(area)
     if not a:
         raise ValueError('Area invalida: %s (use %s)' % (area, ', '.join(agentes.config()['areas'])))
@@ -47,14 +66,14 @@ def listar_checklists():
 
 
 def _tipos_normalizados(area, tipo):
-    """Aceita o id do checklist ('bpc_loas'), a chave de uma peca ('PREV_INICIAL:bpc_loas') ou vazio."""
+    """Aceita o id do checklist ('execucao'), a chave de uma peca ('EF_RECURSO:apelacao') ou vazio."""
     validos = {t['id'] for t in tipos_da_area(area)}
     if not tipo:
         return []
     if tipo in validos:
         return [tipo]
     cfg = agentes.config()['areas'][area]
-    for p in cfg['pecas']:  # id de variante/materia ('aux_incapacidade', 'consumidor') -> checklist dela
+    for p in cfg['pecas']:  # id de variante ('apelacao', 'via_vetor') -> checklist dela
         for v in agentes._variantes(cfg, p):
             if v['id'] == tipo:
                 info = agentes.resolver(peca=p['id'], variante=v['id'])
@@ -102,6 +121,15 @@ def _casa(palavra, texto):
     return re.search(r'(?<![a-z0-9])%s' % re.escape(w), texto) is not None
 
 
+def tipo_documento(doc):
+    """Tipo tributario provavel do documento (pelo nome e pelo inicio do texto), ou ''."""
+    t = agentes._norm(doc['arquivo'] + ' ' + doc['texto'][:4000])
+    for rotulo, termos in TIPOS_DOCUMENTO:
+        if any(_casa(w, t) for w in termos):
+            return rotulo
+    return ''
+
+
 def pre_conferir(itens, docs, relato=''):
     """Para cada item do checklist, os arquivos que parecem atende-lo (palavras no nome ou no inicio do texto)."""
     norm = [(d['arquivo'], agentes._norm(d['arquivo'] + ' ' + d['texto'][:4000])) for d in docs]
@@ -122,7 +150,7 @@ def montar_prompt(area, tipos, itens, docs, relato='', pre=None):
         if p['id'] != area:
             continue
         for pc in p['pecas']:
-            if pc['variantes']:
+            if pc.get('variantes'):
                 lista += ['- %s | variante: %s (%s)' % (pc['id'], v['id'], v['nome']) for v in pc['variantes']]
             else:
                 lista.append('- %s (%s)' % (pc['id'], pc['nome']))
@@ -167,7 +195,8 @@ def analisar(area, tipo='', arquivos=None, drive_link='', relato='', cliente_nom
     pre = pre_conferir(itens, docs, relato)
     rel = {'cliente': cliente_nome, 'area': area, 'area_nome': agentes.config()['areas'][area]['nome'],
            'tipos': tipos, 'data': date.today().strftime('%d/%m/%Y'), 'avisos': [x for x in [aviso] if x],
-           'documentos_recebidos': [{'arquivo': d['arquivo'], 'tipo': '', 'o_que_prova': '', 'datas_valores': '',
+           'documentos_recebidos': [{'arquivo': d['arquivo'], 'tipo': tipo_documento(d), 'o_que_prova': '',
+                                     'datas_valores': '',
                                      'observacao': '' if d['texto'] else 'sem texto extraível'} for d in docs],
            'checklist': pre, 'resumo_fatos': '', 'linha_do_tempo': [], 'pontos_de_risco': [],
            'acao_sugerida': {}, 'perguntas_ao_cliente': [], 'proximos_passos': [], 'ia': False}
@@ -274,7 +303,7 @@ def texto_relatorio(rel):
     if rel.get('proximos_passos'):
         L.append('VII. DOS PRÓXIMOS PASSOS')
         L += ['%d. %s' % (i, q) for i, q in enumerate(rel['proximos_passos'], 1)]
-    L.append('Relatório de uso interno, para a revisão da Dr. João Pedro Silveira Soares. Não enviar ao cliente sem revisão.')
+    L.append('Relatório de uso interno, para a revisão do sócio responsável. Não enviar ao cliente sem revisão.')
     return '\n'.join(L)
 
 
@@ -295,31 +324,34 @@ if __name__ == '__main__':  # teste offline: sem IA, sem Drive
     import sys
     import tempfile
     pasta = Path(tempfile.mkdtemp(prefix='analise_'))
-    exemplos = {'CNIS_extrato.txt': 'Cadastro Nacional de Informações Sociais - CNIS. Relações previdenciárias...',
-                'Comunicacao_de_decisao_INSS.txt': 'Comunicação de decisão. Indeferido o benefício NB 000.000.000-0, DER 01/08/2026.',
-                'Laudo_ortopedista.txt': 'Relatório médico. CID M54.5. Paciente sem condições de trabalho.',
-                'RG.txt': 'Registro Geral - Carteira de Identidade'}
+    exemplos = {'CDA_inscricao.txt': 'Certidão de Dívida Ativa. Inscrição 80 1 00 000000-00. Execução fiscal.',
+                'Extrato_Regularize.txt': 'Regularize PGFN. Extrato da dívida ativa. Parcelamento rescindido em 2025.',
+                'RG.txt': 'Registro Geral - Carteira de Identidade',
+                'Procuracao_ad_judicia.txt': 'Procuração ad judicia. Outorgante: representante legal.'}
     arqs = []
     for nome, txt in exemplos.items():
         (pasta / nome).write_text(txt, encoding='utf-8')
         arqs.append({'nome': nome, 'path': str(pasta / nome)})
-    rel = analisar('previdenciario', 'aux_incapacidade', arquivos=arqs, relato='Cliente com dor lombar, INSS negou.',
+    rel = analisar('execucao_fiscal_defesa', 'execucao', arquivos=arqs, relato='Execução fiscal com penhora de conta.',
                    cliente_nome='CLIENTE TESTE', usar_ia=False)
     st = {c['id']: c['status'] for c in rel['checklist']}
-    assert st['cnis'] == 'provavel' and st['indeferimento_inss'] == 'provavel' and st['laudo_atualizado'] == 'provavel'
-    assert st['identidade'] == 'provavel' and st['procuracao'] == 'faltante' and st['comprovante_endereco'] == 'faltante'
-    assert 'cadunico' not in st  # checklist do BPC nao entra em auxilio por incapacidade
-    assert _tipos_normalizados('previdenciario', 'PREV_INICIAL:bpc_loas') == ['bpc_loas']
-    assert _tipos_normalizados('civel', 'CIV_REPLICA:consumidor') == ['consumidor', 'fase_processual']
-    assert not _casa('cid', agentes._norm('residente na cidade de Sao Paulo'))
-    assert _tipos_normalizados('imobiliario', 'IMO_USUCAPIAO:extraordinaria') == ['usucapiao']
-    assert _tipos_normalizados('familia_sucessoes', 'extrajudicial') == ['divorcio']  # 1a variante com esse id
-    assert _tipos_normalizados('familia_sucessoes', 'FAM_PROCESSO:replica') == ['fase_processual']
-    falso_ia = {'checklist': [{'id': 'procuracao', 'status': 'faltante', 'observacao': 'pedir assinatura gov.br'}],
-                'resumo_fatos': 'Segurada com lombalgia; INSS indeferiu em 2026.',
-                'pontos_de_risco': [{'risco': 'qualidade de segurado', 'gravidade': 'media', 'como_mitigar': 'CNIS'}],
-                'acao_sugerida': {'peca_id': 'PREV_INICIAL', 'variante': 'aux_incapacidade', 'nome': 'Inicial'}}
+    assert st['cda_execucao'] == 'provavel' and st['documento_representante'] == 'provavel'
+    assert st['procuracao'] == 'provavel' and st['situacao_fiscal_ecac'] == 'faltante'
+    assert st['cnpj_contrato_social'] == 'faltante' and st['processo_execucao'] == 'provavel'
+    assert 'cadunico' not in st and 'bpc_loas' not in str(st)  # nada de checklist de outra area
+    tipos_doc = {d['arquivo']: d['tipo'] for d in rel['documentos_recebidos']}
+    assert tipos_doc['CDA_inscricao.txt'] == 'Certidão de dívida ativa (CDA)'
+    assert tipos_doc['Extrato_Regularize.txt'].startswith('Extrato da dívida ativa')
+    assert _tipos_normalizados('execucao_fiscal_defesa', 'execucao') == ['execucao']
+    assert _tipos_normalizados('execucao_fiscal_defesa', 'apelacao') == ['recurso_ef']
+    assert _tipos_normalizados('transacao_capag', 'via_efetiva') == ['capag']
+    assert _tipos_normalizados('recuperacao_creditos', 'memoria_calculo') == ['parecer_credito']
+    falso_ia = {'checklist': [{'id': 'procuracao', 'status': 'faltante', 'observacao': 'pedir assinatura digital'}],
+                'resumo_fatos': 'Executado com CDA inscrita e penhora de conta bancária.',
+                'pontos_de_risco': [{'risco': 'prazo de embargos corrente', 'gravidade': 'alta',
+                                     'como_mitigar': 'protocolar antes do vencimento do prazo [CONFERIR]'}],
+                'acao_sugerida': {'peca_id': 'EF_EMBARGOS', 'variante': '', 'nome': 'Embargos à execução'}}
     rel2 = juntar(rel, falso_ia)
-    assert rel2['acao_sugerida']['chave'] == 'PREV_INICIAL:aux_incapacidade'
+    assert rel2['acao_sugerida']['chave'] == 'EF_EMBARGOS'
     out = gerar_docx(rel2, Path(sys.argv[1]) if len(sys.argv) > 1 else pasta / 'relatorio.docx')
     print('ok', out)

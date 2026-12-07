@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap");
 
 /* ==========================================================================
    CLAUDE - layout da Santos & Soares com a cara do claude.ai.
@@ -14,33 +14,33 @@
 
 /* ------------------------------------------------------------------ TOKENS */
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] {
-  --cl-serif: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
-  --cl-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --cl-serif: "Merriweather", "Merriweather", Georgia, "Times New Roman", serif;
+  --cl-sans: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
   --at-serif: var(--cl-serif);
   --at-sans: var(--cl-sans);
 
   /* escuro (o claro abaixo e o padrao da variante) */
   --cl-bg: #262624;
-  --cl-side: #1F1E1D;
-  --cl-side-hover: #2C2B28;
-  --cl-side-ativo: #34332F;
+  --cl-side: #0a2729;
+  --cl-side-hover: #0f3335;
+  --cl-side-ativo: #0f3335;
   --cl-papel: #30302E;
-  --cl-papel-2: #2B2A27;
+  --cl-papel-2: #0f3335;
   --cl-borda: #3E3D38;
   --cl-borda-forte: #57564F;
-  --cl-ink: #FAF9F5;               /* 14:1 sobre #262624 */
+  --cl-ink: #f6ece0;               /* 14:1 sobre #262624 */
   --cl-ink-2: #C2C0B6;             /* 9:1 */
   --cl-ink-3: #A6A39A;             /* 6:1 */
   --cl-acento: #D97757;            /* botao cheio com tinta escura */
   --cl-acento-hover: #E08A6C;
-  --cl-acento-tinta: #1F1E1D;
+  --cl-acento-tinta: #0a2729;
   --cl-acento-texto: #E8977A;      /* 6,3:1 sobre #262624 */
   --cl-acento-suave: rgba(217, 119, 87, .16);
   --cl-sombra: none;
   --cl-sombra-pop: 0 18px 40px -16px rgba(0, 0, 0, .6);
 
-  --vv-fundo: var(--cl-bg); --vv-fundo-2: var(--cl-bg); --vv-fundo-3: #22221F; --vv-fundo-4: #1F1E1D;
-  --vv-sup-1: #2B2A27; --vv-sup-1b: #2E2D2A; --vv-sup-2: var(--cl-papel); --vv-sup-3: #3A3935; --vv-sup-5: #2B2A27;
+  --vv-fundo: var(--cl-bg); --vv-fundo-2: var(--cl-bg); --vv-fundo-3: #22221F; --vv-fundo-4: #0a2729;
+  --vv-sup-1: #0f3335; --vv-sup-1b: #0f3335; --vv-sup-2: var(--cl-papel); --vv-sup-3: #0f3335; --vv-sup-5: #0f3335;
   --vv-ativo: var(--cl-side-ativo);
   --vv-cart-a: var(--cl-papel); --vv-cart-b: var(--cl-papel); --vv-cart-c: var(--cl-papel); --vv-cart-d: var(--cl-papel);
   --vv-borda: var(--cl-borda);
@@ -74,13 +74,13 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] {
   --surface: var(--cl-papel);
   --surface-solid: var(--cl-papel);
   --border: var(--cl-borda);
-  --border-soft: rgba(250, 249, 245, .06);
+  --border-soft: rgba(246, 236, 224, .06);
   color-scheme: dark;
 }
 
 /* claro: creme quente do claude.ai */
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] {
-  --cl-bg: #FAF9F5;
+  --cl-bg: #f6ece0;
   --cl-side: #F3F1EA;
   --cl-side-hover: #EAE7DD;
   --cl-side-ativo: #E6E2D6;
@@ -88,7 +88,7 @@ html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade]
   --cl-papel-2: #F5F4ED;
   --cl-borda: #E8E6DC;
   --cl-borda-forte: #D1CEC2;
-  --cl-ink: #141413;               /* 18:1 sobre #FAF9F5 */
+  --cl-ink: #141413;               /* 18:1 sobre #f6ece0 */
   --cl-ink-2: #5E5D59;             /* 6,4:1 */
   --cl-ink-3: #6F6E69;             /* 5:1 */
   --cl-acento: #C96442;            /* terracota do Claude */
@@ -100,8 +100,8 @@ html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade]
   --cl-sombra-pop: 0 18px 40px -18px rgba(20, 20, 19, .22);
 
   --vv-fundo-3: #F5F4ED; --vv-fundo-4: #EFEDE4;
-  --vv-sup-1: #FFFFFF; --vv-sup-1b: #FDFCF9; --vv-sup-3: #F0EEE6; --vv-sup-5: #F5F4ED;
-  --vv-txt-forte: #0B0B0A; --vv-txt-2: #1F1E1C; --vv-txt-3: #3D3C38;
+  --vv-sup-1: #FFFFFF; --vv-sup-1b: #f6ece0; --vv-sup-3: #F0EEE6; --vv-sup-5: #F5F4ED;
+  --vv-txt-forte: #0B0B0A; --vv-txt-2: #0a2729; --vv-txt-3: #3D3C38;
   --border-soft: rgba(20, 20, 19, .05);
   color-scheme: light;
 }
@@ -163,7 +163,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] th { co
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] tr:hover td { background: color-mix(in srgb, var(--at-ouro) 7%, transparent); }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pill.admin { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
 
-/* CRM: colunas do funil em papel, cabecalho com fio dourado */
+/* CRM: colunas do funil em papel, cabecalho com fio cobre */
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] {
   background: var(--vv-sup-5) !important; background-image: none !important;
   border: 1px solid var(--border) !important; border-radius: 14px !important; box-shadow: none !important;
@@ -193,7 +193,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .conten
   font-family: var(--at-serif) !important; font-weight: 600 !important; font-size: 64px !important; color: var(--at-num) !important;
   font-variant-numeric: lining-nums tabular-nums !important;
 }
-/* azul cravado no bundle (icones de cabecalho, links) vira dourado */
+/* azul cravado no bundle (icones de cabecalho, links) vira cobre */
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="color: rgb(59, 130, 246)"] { color: var(--at-sobre) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background: rgba(59, 130, 246"],
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background: linear-gradient(145deg, rgba(59, 130, 246"] {
@@ -210,7 +210,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .conten
   background: color-mix(in srgb, var(--at-ouro) 18%, transparent) !important;
   border-color: color-mix(in srgb, var(--at-ouro) 55%, transparent) !important;
 }
-/* escuro: --gold vira dourado claro, e o bundle poe tinta branca por cima (ex.: o dia de hoje na Agenda, 1,6:1) */
+/* escuro: --gold vira cobre claro, e o bundle poe tinta branca por cima (ex.: o dia de hoje na Agenda, 1,6:1) */
 html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] .content [style*="background: var(--gold)"][style*="color: rgb(255, 255, 255)"] { color: #1C1718 !important; }
 /* abas segmentadas (Financeiro e outros): tinta do botao sobre o realce */
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .slfa-seg button.on { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
@@ -228,7 +228,7 @@ html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade]
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] .panel[style*="flex: 0 0 320px"] > button div[style*="font-size: 12.5px"] { color: var(--vv-txt-4) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] div[style*="var(--bubble-us)"],
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: #F3E7D6 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(196, 154, 108, .35) !important;
+  background: #efe6d8 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(200, 151, 99, .35) !important;
 }
 
 /* ajustes Claude por cima dos trechos herdados */

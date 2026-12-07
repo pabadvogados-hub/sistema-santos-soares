@@ -2,7 +2,7 @@
 """O número do processo entra quando o protocolo da inicial é concluído.
 
 POR QUE ESTE MÓDULO EXISTE
-A esteira pode parar entre "Distribuicao" e "Distribuida" porque a saída dessa coluna
+A esteira pode parar entre "Protocolo" e "Protocolado" porque a saída dessa coluna
 depende do número do processo, e o número precisa estar no campo que o robô lê (e não só
 escrito na descrição ou no título de uma tarefa).
 

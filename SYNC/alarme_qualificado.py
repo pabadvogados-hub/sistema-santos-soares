@@ -44,7 +44,7 @@ ESTADO = os.path.join(HERE, 'alarme_qualificado_state.json')
 CLAUDE_BIN = os.getenv('ESC_CLAUDE_BIN', os.path.expanduser('~/.local/bin/claude'))
 JANELA_DIAS = int(os.getenv('ALARME_JANELA_DIAS') or '7')     # so lead recente
 MAX_POR_RODADA = int(os.getenv('ALARME_MAX') or '8')
-ETAPA_ALVO = 'Lead Quente'
+ETAPA_ALVO = 'Qualificado'
 
 # quem recebe o alarme: os telefones de ALARME_DESTINO (ou QUENTES_AVISO_TEL), mais o vendedor da vez
 # (roteamento_vendedoras.py, equipe em VENDEDORES). Tudo vazio = so a tarefa na tela.

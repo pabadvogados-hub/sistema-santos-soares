@@ -1,5 +1,5 @@
 {
- "_doc": "Quem e quem no motor das tarefas. 'id' e o id da tabela usuarios do sistema (Usuarios > lista). Santos & Soares: a Dr. João Pedro Soares e titular, revisora e dona das tarefas; Dra. Magda (id 3) e Dra. Carla (id 4) sao as advogadas da equipe (seed_equipe.py cria nessa ordem com o banco vazio). Para mudar quem faz o que, aponte o papel para outra pessoa aqui, sem mexer em codigo. Variaveis ESC_USUARIO_<CHAVE>_ID no .env sobrescrevem o id.",
+ "_doc": "Quem é quem no motor das tarefas. 'id' é o id da tabela usuarios do sistema (Usuários > lista). Santos & Soares: o Dr. João Pedro Silveira Soares (id 1) é o titular, admin, revisor e dono das tarefas; o id 2 é o usuário de automação; o Dr. João Pedro Ferreira Santos (id 3) é o outro sócio, assina e revisa. Para mudar quem faz o que, aponte o papel para outra pessoa aqui, sem mexer em código. Variáveis ESC_USUARIO_<CHAVE>_ID no .env sobrescrevem o id.",
  "pessoas": {
   "titular": {
    "id": 1,
@@ -8,17 +8,12 @@
   },
   "automacao": {
    "id": 2,
-   "nome": "Assistente IA (automacao)"
+   "nome": "Assistente IA (automação)"
   },
-  "magda": {
+  "socio": {
    "id": 3,
-   "nome": "Dra. Magda",
-   "oab": ""
-  },
-  "carla": {
-   "id": 4,
-   "nome": "Dra. Carla",
-   "oab": ""
+   "nome": "Dr. João Pedro Ferreira Santos",
+   "oab": "OAB/RS 133.264"
   }
  },
  "papeis": {
@@ -29,15 +24,14 @@
   "controladoria_humana": "titular",
   "protocolo": "titular",
   "dona_das_tarefas": "titular",
-  "automacao": "automacao"
+  "automacao": "automacao",
+  "socio": "socio"
  },
  "apelidos": {
-  "advogada": "titular",
-  "dra": "titular",
-  "cristiane": "titular",
-  "cris": "titular",
-  "magda": "magda",
-  "carla": "carla",
+  "dr": "titular",
+  "joao_pedro": "titular",
+  "soares": "titular",
+  "santos": "socio",
   "assistente": "automacao",
   "ia": "automacao",
   "controladoria": "automacao"

@@ -373,7 +373,7 @@ def _inicial_pronta(tel):
         r = con.execute("select etapa from wa_conversas where numero_id=1 and pipeline_id=18 and "
                         "contato_telefone like ? order by atualizado_em desc limit 1", ("%" + d,)).fetchone()
         con.close()
-        return bool(r and r[0] in ("Revisao", "Distribuicao", "Distribuida"))
+        return bool(r and r[0] in ("Revisão", "Protocolo", "Protocolado"))
     except Exception:
         return False
 

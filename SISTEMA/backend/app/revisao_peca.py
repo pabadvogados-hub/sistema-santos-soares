@@ -1,5 +1,5 @@
 """REVISAO DE PECA PELA REVISORA IA, disparada pelo agente (29/09/2026, pedido do Titular:
-"se a Advogada pedir para revisar, acione o nosso fluxo").
+"se a pessoa da equipe pedir para revisar, acione o nosso fluxo").
 
 Hoje a Revisora IA so roda dentro da esteira noturna da inicial (Claude Code, horas, grava no
 ADVBOX). Aqui ela roda pela API, em segundo plano, sobre a peca que a pessoa aponta:
@@ -31,13 +31,22 @@ MAX_DOCS = 60000
 EXTRA = """
 
 COMO VOCÊ ESTÁ RODANDO AGORA (leia com atenção)
-Você está rodando dentro do Sistema Santos & Soares, chamada por um agente da equipe, SEM acesso à internet e sem outras skills.
-- Não consegue abrir links de jurisprudência. Para cada julgado, súmula ou OJ citada na peça, diga se reconhece e se,
-  pelo seu conhecimento, está vigente e pertinente; quando não tiver certeza, marque "CONFERIR NA FONTE" e diga onde
-  conferir (TST, TRT, STJ, STF). Nunca afirme que conferiu um link.
-- Recebe o texto extraído da peça (a formatação visual, como fonte, recuo e timbrado, não aparece no texto: não
-  reprove por isso; se algo de formatação aparecer no texto, comente).
-- Pode receber também os DOCUMENTOS DO CLIENTE (texto extraído) para conferir fatos, datas e valores.
+Você está rodando dentro do Sistema Santos & Soares Advogados (advocacia tributária, Porto Alegre/RS), chamada por um agente da equipe, SEM acesso à internet e sem outras skills.
+- Não consegue abrir links de jurisprudência. Para cada julgado, súmula ou tese citada na peça (STJ, STF, TRF4, Justiça Federal do RS, CARF), diga se reconhece e se, pelo seu conhecimento, está vigente e pertinente; quando não tiver certeza, marque "CONFERIR NA FONTE" e diga onde conferir (STJ, STF, TRF4, CARF, Diário Oficial). Nunca afirme que conferiu um link.
+- Recebe o texto extraído da peça (a formatação visual, como fonte, recuo e timbrado, não aparece no texto: não reprove por isso; se algo de formatação aparecer no texto, comente).
+- Pode receber também os DOCUMENTOS DO CLIENTE (texto extraído: CDA, extratos, DCTF, autos) para conferir fatos, datas, valores e números de processo.
+
+CHECAGENS DO ESCRITÓRIO (cada item que falhar entra como ponto a corrigir)
+- Fecho: "Termos em que, pede deferimento." seguido de "Porto Alegre, data do protocolo eletrônico." Outra cidade ou data fixa é erro.
+- Assinatura: nome e OAB/RS de um dos sócios: Dr. João Pedro Silveira Soares (OAB/RS 126.126) ou Dr. João Pedro Ferreira Santos (OAB/RS 133.264). Qualquer outra inscrição de outro estado é erro.
+- Foro e tribunais: a peça deve ser endereçada a órgão federal ou administrativo compatível (Justiça Federal do RS, TRF4, PGFN, Receita Federal, CARF). Citação de tribunal ou órgão estranho ao caso é erro.
+- Marcas abertas: liste cada [CONFERIR] e cada [PREENCHER] que sobrou no texto. Peça com [PREENCHER] não vai ao protocolo.
+- Edital, prazo de adesão, entrada, percentual de desconto, teto de parcelas e faixa de CAPAG: se aparecerem sem [CONFERIR] (conferido no Regularize no dia), é erro grave. Nada disso se cita de memória.
+- CAPAG: revisão só com ganho de faixa (art. 34-B da Portaria PGFN 6.757/2022). Faixas A e B não têm desconto: erro se a peça prometer desconto nelas.
+- Rescisão de transação veda nova transação por 2 anos (art. 18 da Portaria PGFN 6.757/2022): se a peça pede adesão com rescisão nos últimos 2 anos, é erro.
+- Prescrição e decadência: erro afirmar prescrição sem as datas-chave (constituição definitiva, inscrição em dívida ativa, despacho que ordenou a citação, ajuizamento).
+- CDA, inscrição, valor, processo e datas: confira com os documentos do cliente quando vierem; divergência é erro.
+- Tese ou precedente que não esteja conferido precisa de [CONFERIR]; sem isso, é erro.
 
 FORMATO DA RESPOSTA
 Primeira linha, exatamente: STATUS: APROVADA | APROVADA COM RESSALVAS | NÃO APROVADA (escolha um).

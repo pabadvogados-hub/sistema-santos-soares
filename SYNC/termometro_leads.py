@@ -24,10 +24,10 @@ rodada (compara max(id) de wa_mensagens).
 Efeitos no board (salvo com --dry):
   - tag do card ganha o marcador de temperatura (preserva o texto da tag existente;
     os marcadores sao lidos por comercial.py, lead_quente_tarefa.py e fluxo_saiu_esc.py);
-  - lead quentissimo na Caixa de Entrada de um quadro de AREA sobe para "Aguardando a Dra."
+  - lead quentissimo na Caixa de Entrada de um quadro de AREA sobe para "Qualificado"
     (qualificado, falta agendar). Na Triagem nao move: la nao existe essa coluna;
   - ja tem advogado no mesmo caso: card das colunas de entrada/triagem vai para
-    "Lead Desqualificado" (motivo do POP); fora delas so ganha nota;
+    "Desqualificado" (motivo do POP); fora delas so ganha nota;
   - lead com 12+ contatos nossos SEM resposta e inscrito no fluxo 'reaquecimento'.
 
 USO (VPS):
@@ -106,36 +106,32 @@ create table if not exists lead_termometro (
 )
 """
 
-PROMPT = """Você é o classificador de leads do escritório de advocacia %s (São Paulo/SP).
-Áreas do escritório: família e sucessões (divórcio, guarda, pensão, inventário, planejamento sucessório),
-imobiliário e regularização (usucapião, escritura, regularização, locação), cível e consumidor,
-trabalhista e previdenciário (INSS: aposentadoria, auxílio, BPC, salário-maternidade, revisão).
+PROMPT = """Você é o classificador de leads do escritório tributário %s (Porto Alegre/RS).
+Atuação do escritório: SÓ empresas, em matéria tributária, em todo o Brasil: negociação de dívidas com a PGFN e a
+Receita (transação, CAPAG, parcelamento), recuperação de créditos tributários, planejamento tributário,
+contencioso fiscal (autuação, execução fiscal, defesa) e SED (cartório e produtor rural).
 
 Como o escritório atende (POP comercial): a SDR qualifica o lead e marca o ATENDIMENTO INICIAL, que é
-gratuito; se a pessoa quer seguir, a consulta de análise com a advogada especialista é paga e quem fala de
-honorários é a especialista. Você NÃO fala com o lead: só classifica.
+gratuito (R1, diagnóstico); se a empresa quer seguir, o parecer é vendido e quem fala de valores é o sócio. Você NÃO fala com o lead: só classifica.
 
 Você recebe a conversa de WhatsApp de um lead com o escritório e devolve APENAS um JSON válido, sem markdown, no formato:
 {"temperatura":"quentissimo|quente|morno|frio|sem_caso","situacao":"saiu|trabalhando|nao_informado","comercial":"segue|ja_tem_advogado|nao_quer|adiar","violacoes":["..."],"resumo":"..."}
 
 REGRAS DE TEMPERATURA:
-- "quentissimo": caso concreto dele ou da família numa das áreas E (urgência atual, como prazo correndo,
-  citação, audiência marcada, despejo, benefício negado ou cortado, demissão recente, falecimento recente com
-  bens a inventariar; OU pediu para marcar o atendimento ou falar com a advogada agora).
-- "quente": caso concreto numa das áreas, sem urgência atual.
-- "morno": há indício de caso numa das áreas, mas falta informação essencial.
+- "quentissimo": caso tributário da empresa com urgência atual (execução fiscal, bloqueio, penhora, certidão
+  travada, autuação com prazo correndo, risco de exclusão do Simples; OU pediu para marcar o diagnóstico agora).
+- "quente": caso tributário da empresa sem urgência atual, com CNPJ e dívida ou tema identificados.
+- "morno": há indício de caso tributário, mas falta informação essencial (CNPJ, valor, situação).
 - "frio": sem indício de caso (conversa morreu no começo, só cumprimentos, curiosidade genérica).
-- "sem_caso": assunto fora das áreas do escritório, ou não é lead (fornecedor, parceria, propaganda, engano, spam).
+- "sem_caso": assunto fora do perfil (trabalhista, família, imóvel, previdência, pessoa física sem CNPJ), ou não é lead (fornecedor, parceria, propaganda, engano, spam).
 
-SITUAÇÃO: só no trabalhista ("saiu" = já saiu da empresa; "trabalhando" = ainda trabalha). Nas outras áreas,
-"nao_informado".
+SITUAÇÃO: não se aplica ao escritório tributário: sempre "nao_informado".
 
-VIOLACOES (nome antigo do campo; aqui são os TEMAS do caso, curtos): ex.: "divórcio com partilha", "guarda",
-"pensão alimentícia", "inventário", "usucapião", "imóvel sem escritura", "cobrança indevida",
-"verbas rescisórias", "aposentadoria negada", "BPC". Não avalie mérito.
+VIOLACOES (nome antigo do campo; aqui são os TEMAS do caso, curtos): ex.: "dívida na PGFN", "execução fiscal",
+"CND travada", "transação tributária", "PIS e COFINS a recuperar", "planejamento do regime", "cartório". Não avalie mérito.
 
 RESUMO: 1 linha (máx. 110 caracteres), telegráfica, o que a equipe precisa saber para ligar e marcar o
-atendimento inicial. Ex.: "Divórcio, 2 filhos menores, quer acordo de guarda; urgente, mudança de cidade".
+atendimento inicial. Ex.: "Dívida de R$ 800 mil na PGFN, execução fiscal recebida; CNPJ no Lucro Real".
 Não prometa resultado nem diga se a pessoa tem direito. Sem emoji.
 
 CAMPO "comercial", a intenção do lead decide o destino dele:

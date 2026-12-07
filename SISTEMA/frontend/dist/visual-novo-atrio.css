@@ -1,11 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap");
 
 /* ==========================================================================
    ATRIO - layout da Santos & Soares (João Pedro Silveira Soares)
-   Escritorio de alto padrao: barra lateral larga em bordo profundo (nos dois
+   Escritorio de alto padrao: barra lateral larga em petróleo profundo (nos dois
    temas), logo SANTOS_SOARES no topo, modulos agrupados por area, item ativo em
-   dourado; tela inicial em mosaico (bento) com numeros grandes em serifa.
-   Claro = marfim; escuro = grafite quente com acentos dourados.
+   cobre; tela inicial em mosaico (bento) com numeros grandes em serifa.
+   Claro = marfim; escuro = grafite quente com acentos cobres.
    Todo seletor comeca em html[data-visual-tema="atrio"] (nao vaza para as
    outras variantes). O prefixo repete atributos para ganhar das camadas
    visual-novo.css, identidade-advp.css e do bloco esc-id do index.html.
@@ -15,20 +15,20 @@
 /* ------------------------------------------------------------------ TOKENS */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] {
   --at-bordo: #0B3335;
-  --at-bordo-2: #4A0916;
-  --at-bordo-3: #34060F;
+  --at-bordo-2: #0a2729;
+  --at-bordo-3: #061c1d;
   --at-ouro: #C89763;
   --at-ouro-claro: #E3CBA8;
-  --at-grafite: #211C1D;
-  --at-marfim: #FAF6F0;
-  --at-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
-  --at-sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --at-grafite: #0a2729;
+  --at-marfim: #faf6f1;
+  --at-serif: "Merriweather", "Cormorant", Georgia, "Times New Roman", serif;
+  --at-sans: "Montserrat", "Segoe UI", system-ui, sans-serif;
 
   /* barra lateral: igual nos dois temas */
-  --at-side-ink: #F4E8E2;          /* 14:1 sobre o bordo */
+  --at-side-ink: #F4E8E2;          /* 14:1 sobre o petróleo */
   --at-side-txt: #E6D5CE;          /* 12:1 */
-  --at-side-rot: #CFA877;          /* rotulos das secoes, 7:1 */
-  --at-side-ico: #D9BE98;
+  --at-side-rot: #c89763;          /* rotulos das secoes, 7:1 */
+  --at-side-ico: #e3cba8;
   --at-side-regua: rgba(227, 203, 168, .16);
 
   /* escuro (padrao): grafite quente */
@@ -41,27 +41,27 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] {
   --vv-sup-2: #272122;
   --vv-sup-3: #30292A;
   --vv-sup-5: #2B2425;
-  --vv-ativo: #3A2F2B;
+  --vv-ativo: #0f3335;
   --vv-cart-a: #2A2324;
   --vv-cart-b: #241E1F;
   --vv-cart-c: #2A2324;
   --vv-cart-d: #2A2324;
   --vv-borda: #46392F;
-  --vv-txt: #F3EBE1;               /* 13:1 sobre #272122 */
-  --vv-txt-forte: #FFFAF3;
-  --vv-txt-2: #EADFD2;
-  --vv-txt-3: #DCCBB8;
+  --vv-txt: #f6ece0;               /* 13:1 sobre #272122 */
+  --vv-txt-forte: #f6ece0;
+  --vv-txt-2: #f6ece0;
+  --vv-txt-3: #e3cba8;
   --vv-txt-4: #BFA994;             /* 7:1 sobre #272122 */
   --vv-txt-5: #BFA994;
   --vv-txt-6: #A8937F;             /* 5,3:1 */
   --vv-side-mud: #E6D5CE;
-  --vv-azul: #E3CBA8;              /* acento = dourado claro, 10:1 */
-  --vv-azul-2: #F0E1CB;
+  --vv-azul: #E3CBA8;              /* acento = cobre claro, 10:1 */
+  --vv-azul-2: #ece0cf;
   --vv-azul-3: #C89763;
   --vv-azul-4: #9C7C5A;
   --hair: rgba(227, 203, 168, .14);
-  --hair-on: rgba(196, 154, 108, .55);
-  --at-titulo: #F7EEE3;
+  --hair-on: rgba(200, 151, 99, .55);
+  --at-titulo: #f6ece0;
   --at-sobre: #C89763;             /* sobrelinha dos blocos, 6:1 */
   --at-num: #E3CBA8;
   --at-papel: #272122;
@@ -69,9 +69,9 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] {
   --at-sombra: 0 1px 0 rgba(0, 0, 0, .35), 0 14px 30px -18px rgba(0, 0, 0, .7);
   --at-sombra-on: 0 1px 0 rgba(0, 0, 0, .35), 0 22px 40px -20px rgba(0, 0, 0, .85);
   --id-btn: #E3CBA8;
-  --id-btn-ink: #211C1D;
+  --id-btn-ink: #0a2729;
   --gold: #E3CBA8;
-  --gold-2: #F0E1CB;
+  --gold-2: #ece0cf;
   --text: var(--vv-txt);
   --muted: var(--vv-txt-4);
   --bg: var(--vv-fundo);
@@ -85,22 +85,22 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] {
 
 /* claro: marfim */
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] {
-  --vv-fundo: #FAF6F0;
-  --vv-fundo-2: #F6F0E7;
-  --vv-fundo-3: #F0E8DC;
-  --vv-fundo-4: #E8DDCD;
-  --vv-sup-1: #FFFDF9;
-  --vv-sup-1b: #FCF8F2;
+  --vv-fundo: #faf6f1;
+  --vv-fundo-2: #f6ece0;
+  --vv-fundo-3: #f6ece0;
+  --vv-fundo-4: #f6ece0;
+  --vv-sup-1: #fbf9f5;
+  --vv-sup-1b: #f6ece0;
   --vv-sup-2: #FFFFFF;
-  --vv-sup-3: #F4EDE2;
-  --vv-sup-5: #FBF8F3;
-  --vv-ativo: #F2E7D7;
+  --vv-sup-3: #f6ece0;
+  --vv-sup-5: #f6ece0;
+  --vv-ativo: #f6ece0;
   --vv-cart-a: #FFFFFF;
-  --vv-cart-b: #FDFAF5;
+  --vv-cart-b: #faf6f1;
   --vv-cart-c: #FFFFFF;
-  --vv-cart-d: #FDFAF5;
-  --vv-borda: #E4D6C2;
-  --vv-txt: #211C1D;               /* 15:1 sobre o marfim */
+  --vv-cart-d: #faf6f1;
+  --vv-borda: #e3cba8;
+  --vv-txt: #0a2729;               /* 15:1 sobre o marfim */
   --vv-txt-forte: #170F10;
   --vv-txt-2: #2E2627;
   --vv-txt-3: #3F3536;
@@ -108,29 +108,29 @@ html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] 
   --vv-txt-5: #6B5D58;
   --vv-txt-6: #76675F;             /* 5:1 */
   --vv-side-mud: #E6D5CE;
-  --vv-azul: #0B3335;              /* acento = bordo, 12:1 */
-  --vv-azul-2: #74182B;
+  --vv-azul: #0B3335;              /* acento = petróleo, 12:1 */
+  --vv-azul-2: #0f3335;
   --vv-azul-3: #C89763;
   --vv-azul-4: #A88660;
-  --hair: rgba(92, 12, 28, .12);
-  --hair-on: rgba(196, 154, 108, .75);
+  --hair: rgba(11, 51, 53, .12);
+  --hair-on: rgba(200, 151, 99, .75);
   --at-titulo: #0B3335;
-  --at-sobre: #87673F;             /* 5:1 sobre o branco, 4,7:1 sobre o marfim */
+  --at-sobre: #7a4a1f;             /* 5:1 sobre o branco, 4,7:1 sobre o marfim */
   --at-num: #0B3335;
   --at-papel: #FFFFFF;
-  --at-papel-2: #FFFDF8;
-  --at-sombra: 0 1px 2px rgba(92, 12, 28, .05), 0 10px 26px -14px rgba(92, 12, 28, .18);
-  --at-sombra-on: 0 1px 2px rgba(92, 12, 28, .06), 0 20px 38px -16px rgba(92, 12, 28, .26);
+  --at-papel-2: #f6ece0;
+  --at-sombra: 0 1px 2px rgba(11, 51, 53, .05), 0 10px 26px -14px rgba(11, 51, 53, .18);
+  --at-sombra-on: 0 1px 2px rgba(11, 51, 53, .06), 0 20px 38px -16px rgba(11, 51, 53, .26);
   --id-btn: #0B3335;
-  --id-btn-ink: #FAF6F0;
+  --id-btn-ink: #faf6f1;
   --gold: #0B3335;
-  --gold-2: #74182B;
+  --gold-2: #0f3335;
   --bg: var(--vv-fundo);
   --bg-soft: var(--vv-sup-1);
   --surface: #FFFFFF;
   --surface-solid: #FFFFFF;
-  --border: rgba(92, 12, 28, .14);
-  --border-soft: rgba(92, 12, 28, .08);
+  --border: rgba(11, 51, 53, .14);
+  --border-soft: rgba(11, 51, 53, .08);
   color-scheme: light;
 }
 
@@ -147,7 +147,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] [draggable="true"] span[style*="border-radius"], html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] [draggable="true"] div.muted[style*="font-size: 11px"] {
   font-family: var(--at-sans) !important;
 }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] ::selection { background: rgba(196, 154, 108, .35); }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] ::selection { background: rgba(200, 151, 99, .35); }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] :focus-visible { outline: 2px solid var(--at-ouro) !important; outline-offset: 2px !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] *::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--at-ouro) 35%, transparent); border-radius: 6px; }
 
@@ -169,14 +169,14 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar::before {
   content: ""; position: absolute; top: 0; right: 0; width: 150px; height: 150px; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom left,
-    transparent 0 18%, rgba(196, 154, 108, .85) 18% 20.5%, transparent 20.5% 25%,
-    rgba(255, 245, 235, .07) 25% 41%, transparent 41%);
+    transparent 0 18%, rgba(200, 151, 99, .85) 18% 20.5%, transparent 20.5% 25%,
+    rgba(246, 236, 224, .07) 25% 41%, transparent 41%);
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar.collapsed::before { width: 70px; height: 70px; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar > * { order: 45; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar > .sidebar-toggle {
   order: -3; position: absolute; top: 12px; right: 12px; margin: 0 !important; z-index: 2;
-  border: 1px solid rgba(227, 203, 168, .28) !important; background: rgba(33, 28, 29, .28) !important;
+  border: 1px solid rgba(227, 203, 168, .28) !important; background: rgba(10, 39, 41, .28) !important;
   color: var(--at-side-ink) !important; border-radius: 8px !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar.collapsed > .sidebar-toggle { position: static; align-self: center; margin: 0 0 8px !important; }
@@ -247,8 +247,8 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item:hover { color: var(--at-side-ink) !important; background: rgba(255, 240, 230, .07) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item:hover .ico { opacity: 1; box-shadow: none !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active:hover {
-  color: #F6E6CC !important; font-weight: 600 !important;
-  background: linear-gradient(90deg, rgba(196, 154, 108, .26), rgba(196, 154, 108, .08)) !important;
+  color: #f6ece0 !important; font-weight: 600 !important;
+  background: linear-gradient(90deg, rgba(200, 151, 99, .26), rgba(200, 151, 99, .08)) !important;
   border-color: rgba(227, 203, 168, .42);
   box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .6) !important;
 }
@@ -284,7 +284,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-out:hover { color: var(--at-ouro-claro) !important; border-color: rgba(227, 203, 168, .5) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar > .selo { display: none !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-btn, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-tema-btn {
-  border-color: rgba(227, 203, 168, .24) !important; color: var(--at-side-ink) !important; background: rgba(33, 28, 29, .18) !important;
+  border-color: rgba(227, 203, 168, .24) !important; color: var(--at-side-ink) !important; background: rgba(10, 39, 41, .18) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-btn:hover, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-tema-btn:hover { background: rgba(227, 203, 168, .12) !important; color: var(--at-side-ink) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-txt small { opacity: 1; color: var(--at-side-rot); }
@@ -314,7 +314,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-ask 
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-alertas { border-right-color: var(--border) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al { color: var(--vv-txt-3) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al:hover { background: color-mix(in srgb, var(--at-ouro) 16%, transparent) !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al b { background: var(--at-bordo) !important; color: #FAF6F0 !important; box-shadow: 0 0 0 2px var(--vv-fundo); }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al b { background: var(--at-bordo) !important; color: #faf6f1 !important; box-shadow: 0 0 0 2px var(--vv-fundo); }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al b.zero { background: var(--vv-sup-3) !important; color: var(--vv-txt-4) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] .pt-al b { background: var(--at-ouro-claro) !important; color: var(--at-grafite) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-tema { background: var(--at-papel) !important; border-color: var(--border) !important; }
@@ -363,7 +363,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] th { col
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] tr:hover td { background: color-mix(in srgb, var(--at-ouro) 7%, transparent); }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pill.admin { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
 
-/* CRM: colunas do funil em papel, cabecalho com fio dourado */
+/* CRM: colunas do funil em papel, cabecalho com fio cobre */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] {
   background: var(--vv-sup-5) !important; background-image: none !important;
   border: 1px solid var(--border) !important; border-radius: 14px !important; box-shadow: none !important;
@@ -393,7 +393,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content
   font-family: var(--at-serif) !important; font-weight: 600 !important; font-size: 64px !important; color: var(--at-num) !important;
   font-variant-numeric: lining-nums tabular-nums !important;
 }
-/* azul cravado no bundle (icones de cabecalho, links) vira dourado */
+/* azul cravado no bundle (icones de cabecalho, links) vira cobre */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content [style*="color: rgb(59, 130, 246)"] { color: var(--at-sobre) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content [style*="background: rgba(59, 130, 246"],
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content [style*="background: linear-gradient(145deg, rgba(59, 130, 246"] {
@@ -410,7 +410,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content
   background: color-mix(in srgb, var(--at-ouro) 18%, transparent) !important;
   border-color: color-mix(in srgb, var(--at-ouro) 55%, transparent) !important;
 }
-/* escuro: --gold vira dourado claro, e o bundle poe tinta branca por cima (ex.: o dia de hoje na Agenda, 1,6:1) */
+/* escuro: --gold vira cobre claro, e o bundle poe tinta branca por cima (ex.: o dia de hoje na Agenda, 1,6:1) */
 html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] .content [style*="background: var(--gold)"][style*="color: rgb(255, 255, 255)"] { color: #1C1718 !important; }
 /* abas segmentadas (Financeiro e outros): tinta do botao sobre o realce */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .slfa-seg button.on { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
@@ -428,7 +428,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] 
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] .panel[style*="flex: 0 0 320px"] > button div[style*="font-size: 12.5px"] { color: var(--vv-txt-4) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] div[style*="var(--bubble-us)"],
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: #F3E7D6 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(196, 154, 108, .35) !important;
+  background: #efe6d8 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(200, 151, 99, .35) !important;
 }
 
 /* ---------------------------------------------------- TELA INICIAL: MOSAICO */
@@ -472,7 +472,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mo
   font: 700 9.5px/1.2 var(--at-sans) !important; letter-spacing: .2em !important; text-transform: uppercase;
   color: var(--at-sobre) !important; padding-right: 30px; min-height: 11px;
 }
-/* icone de linha do modulo (o mesmo do menu), em dourado */
+/* icone de linha do modulo (o mesmo do menu), em cobre */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card::after { display: none !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[style*="--at-ico"]::after {
   content: "" !important; display: block !important; position: absolute !important;
@@ -536,24 +536,24 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mo
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="casos"] h3,
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="financeiro"] h3 { font-size: 26px !important; }
 
-/* destaque 1: Atendimento (Chat ao Vivo) em bordo */
+/* destaque 1: Atendimento (Chat ao Vivo) em petróleo */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] {
   padding: 26px 28px 24px !important; border: 0 !important;
-  background: linear-gradient(150deg, #6B1224 0%, var(--at-bordo) 45%, #3F0812 100%) !important;
-  box-shadow: 0 24px 44px -26px rgba(92, 12, 28, .9) !important;
+  background: linear-gradient(150deg, #0b3335 0%, var(--at-bordo) 45%, #0a2729 100%) !important;
+  box-shadow: 0 24px 44px -26px rgba(11, 51, 53, .9) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"]::before { color: var(--at-ouro-claro) !important; font-size: 10.5px !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"]::after {
   top: 0 !important; right: 0 !important; width: 150px !important; height: 150px !important;
   -webkit-mask: none !important; mask: none !important;
-  background: linear-gradient(to bottom left, transparent 0 16%, rgba(196, 154, 108, .9) 16% 18.5%, transparent 18.5% 23%,
-    rgba(255, 245, 235, .08) 23% 40%, transparent 40%) !important;
+  background: linear-gradient(to bottom left, transparent 0 16%, rgba(200, 151, 99, .9) 16% 18.5%, transparent 18.5% 23%,
+    rgba(246, 236, 224, .08) 23% 40%, transparent 40%) !important;
 }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] h3 { font-size: 40px !important; color: #FBF2E7 !important; max-width: 80%; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] h3 { font-size: 40px !important; color: #f6ece0 !important; max-width: 80%; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] p { color: #EBD9D1 !important; font-size: 14px !important; max-width: 420px; -webkit-line-clamp: 3; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] .atrio-num b { color: var(--at-ouro-claro); font-size: 84px; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] .atrio-num small { color: #E8D3C3; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"]:hover { box-shadow: 0 30px 50px -24px rgba(92, 12, 28, .95) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"]:hover { box-shadow: 0 30px 50px -24px rgba(11, 51, 53, .95) !important; }
 
 /* destaque 2: Prazos (Agenda) */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="agenda"] { padding: 24px 24px 22px !important; background: var(--at-papel-2) !important; }
@@ -594,23 +594,23 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mo
 
 /* ------------------------------------------------------------------ LOGIN */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero {
-  background: linear-gradient(155deg, #6B1224 0%, var(--at-bordo) 40%, var(--at-bordo-3) 100%) !important;
+  background: linear-gradient(155deg, #0b3335 0%, var(--at-bordo) 40%, var(--at-bordo-3) 100%) !important;
   position: relative; overflow: hidden;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero::after, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero:after {
   content: "" !important; position: absolute !important; top: 0 !important; right: 0 !important; left: auto !important; bottom: auto !important;
   width: 340px !important; height: 340px !important; border-radius: 0 !important; transform: none !important; opacity: 1 !important; filter: none !important;
   pointer-events: none; z-index: 1;
-  background: linear-gradient(to bottom left, transparent 0 16%, rgba(196, 154, 108, .9) 16% 17.6%, transparent 17.6% 21%,
-    rgba(255, 245, 235, .07) 21% 36%, transparent 36%) !important;
+  background: linear-gradient(to bottom left, transparent 0 16%, rgba(200, 151, 99, .9) 16% 17.6%, transparent 17.6% 21%,
+    rgba(246, 236, 224, .07) 21% 36%, transparent 36%) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .hero-overlay { background: radial-gradient(90% 70% at 30% 100%, rgba(0, 0, 0, .28), transparent 70%) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-caption h1, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-caption h1.silver {
   font-family: var(--at-serif) !important; font-weight: 600 !important; font-size: 46px !important; line-height: 1.05 !important;
-  background: none !important; -webkit-text-fill-color: #F6E7CF !important; color: #F6E7CF !important; letter-spacing: 0 !important;
+  background: none !important; -webkit-text-fill-color: #efe2d2 !important; color: #efe2d2 !important; letter-spacing: 0 !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-caption p { color: #EEDDD5 !important; font-size: 16px; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-dots button { background: rgba(246, 231, 207, .38) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-dots button { background: rgba(239, 226, 210, .38) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-dots button.on { background: var(--at-ouro-claro) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-form-side { background: var(--vv-fundo) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-card .form-logo { border-radius: 50% !important; background: var(--at-bordo); padding: 8px; box-shadow: none !important; }
@@ -651,7 +651,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] #esc-vis
   }
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] #atrio-menu svg { width: 20px; height: 20px; }
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade][data-atrio-menu="1"] #atrio-veu {
-    display: block; position: fixed; inset: 0; z-index: 49; background: rgba(20, 8, 10, .55);
+    display: block; position: fixed; inset: 0; z-index: 49; background: rgba(6, 28, 29, .55);
   }
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar { width: min(300px, 86vw) !important; z-index: 60 !important; box-shadow: none !important; }
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade][data-atrio-menu="1"] .sidebar { transform: none !important; box-shadow: 20px 0 50px rgba(0, 0, 0, .4) !important; }

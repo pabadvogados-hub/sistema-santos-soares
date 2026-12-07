@@ -29,7 +29,6 @@ import requests
 from fastapi import APIRouter, Depends, Query
 
 from ..deps import requer_admin, usuario_atual
-from ..whatsapp import coluna_lead
 
 router = APIRouter(prefix='/api/comercial', tags=['comercial'])
 
@@ -47,7 +46,7 @@ ENV = str(_RAIZ / 'config/.env')
 INTEGRACOES = str(_RAIZ / 'INTEGRACOES')
 VALIDADE = 600                      # sistema juridico e Meta: no maximo 10 min
 INICIO = date.fromisoformat(os.getenv('COMERCIAL_INICIO') or '2026-11-01')   # comeco da serie do comercial
-PIPES_ESC = (10, 40, 41, 42, 43, 44, 30, 20, 18, 11)  # Triagem, Familia, Imobiliario, Civel, Trabalhista, Previdenciario, Empresas, Contratacao, Producao, Clientes (ver whatsapp/funis.py)
+PIPES_ESC = (10, 20, 18, 11)  # Funil comercial (10), Contratacao (20), Producao (18), Clientes (11) (ver whatsapp/funis.py)
 # Duas vagas de vendedor, configuraveis no .env (a equipe pode comecar sem vendedor; as vagas ficam prontas)
 # Fonte unica: VENDEDORES="Nome:email:telefone:meta:9-18,..." (a mesma do SYNC/roteamento_vendedoras.py).
 # Reserva: COMERCIAL_VENDEDOR_1/2 e COMERCIAL_VENDEDOR_1/2_EMAIL.
@@ -68,8 +67,9 @@ MOEDAS_EQUIPE_EXEMPLOS = {'Pausa': 'café especial, cinema, livraria, sobremesa'
                     'Encontro': 'jantar a dois, teatro, show, passeio', 'Grande experiência': 'dia de spa, um curso, um eletrônico'}
 TAREFA_PROTOCOLO = int(os.getenv('COMERCIAL_TAREFA_PROTOCOLO', '0') or 0)   # tipo de tarefa PROTOCOLO no sistema juridico (0 = nao usa)
 CONV = 'onsite_conversion.messaging_conversation_started_7d'
-TIPOS_RECLAMANTE = {'RECLAMANTE', 'RECLAMANTE - RECLAMATÓRIA TRABALHISTA', 'RECLAMANTE - TRABALHISTA',
-                    'RECLAMATÓRIA TRABALHISTA', 'TRABALHISTA'}
+# Tipos de processo que contam como contrato "fora da esteira". Santos & Soares: nenhum (o produto é tributário;
+# o motor de contratos ainda é o trabalhista, ver docs/AJUSTES_CRM_PENDENTES.md).
+TIPOS_RECLAMANTE = set()
 HON = {'HONORÁRIOS FINAIS', 'HONORÁRIOS INICIAIS', 'HONORÁRIOS CONSULTORIAS', 'HONORÁRIOS POR MENSALIDADE', 'TMP',
        'HONORÁRIOS DE SUCUMBÊNCIA', 'AUDIENCIA FISICA'}
 EXITO = {'HONORÁRIOS FINAIS', 'HONORÁRIOS DE SUCUMBÊNCIA'}
@@ -78,15 +78,14 @@ FERIADOS = {date(2026, 10, 12), date(2026, 11, 2), date(2026, 11, 15), date(2026
             date(2027, 1, 1), date(2027, 2, 8), date(2027, 2, 9), date(2027, 3, 26), date(2027, 4, 21),
             date(2027, 5, 1), date(2027, 5, 27), date(2027, 9, 7), date(2027, 10, 12), date(2027, 11, 2),
             date(2027, 11, 15), date(2027, 11, 20), date(2027, 12, 25)}
-PERDAS = {'Perdido - Sem resposta': 'Não respondeu à régua', 'Perdido - Sem interesse': 'Disse que não quer',
-          'Lead Desqualificado': 'Desqualificado (sem caso ou já tem advogado)', 'Perdido': 'Perdido',
-          # POP comercial da Santos & Soares (whatsapp/funis.py > MOTIVO_PERDA)
-          'Perdido - Não agendou': 'Recebeu a agenda e não marcou o atendimento inicial',
-          'Perdido - Não pagou a consulta': 'Fez o atendimento inicial e não pagou a consulta'}
+# Colunas de perda do funil comercial (whatsapp/funis.py > MOTIVO_PERDA). Uma coluna só: o motivo fica na nota.
+PERDAS = {'Perdidos': 'Perdido (motivo na nota do card)',
+          'Desqualificado': 'Desqualificado (fora do perfil, sem CNPJ ou dívida baixa)'}
 # Rotulo legivel de cada origem de campanha (ver whatsapp/funis.py)
-ANUNCIO = {'Campanha Fast-food': 'Fast-food', 'Campanha Supermercado': 'Supermercado',
-           'Campanha Acidente de Trabalho': 'Acidente de trabalho', 'Campanha Geral': 'Trabalhista geral',
-           'Campanha Rescisão Indireta': 'Palestra rescisão indireta', 'Campanha Formulario': 'Formulário'}
+ANUNCIO = {'Campanha Dívida PGFN': 'Dívida PGFN', 'Campanha Execução Fiscal': 'Execução fiscal',
+           'Campanha CND e Certidão Travada': 'CND travada', 'Campanha Recuperação de Créditos': 'Recuperação de créditos',
+           'Campanha Planejamento Tributário': 'Planejamento tributário', 'Campanha Geral': 'Geral',
+           'Campanha Formulario': 'Formulário'}
 EMPRESA = re.compile(r'\b(LTDA|EIRELI|EPP|S/?A)\b|TRANSPORT|LOGIST|ENGENHARIA|EQUIPAMENTO|GEST[AÃ]O|COM[EÉ]RCIO|IND[UÚ]STRIA',
                      re.I)
 PLACEHOLDER = re.compile(r'nao informado|sobrenome|a confirmar', re.I)
@@ -461,7 +460,7 @@ def _fase(card):
     if pipe == 11 or 'distribuid' in e:
         return 'dist', etapa
     if 'distribuicao' in e:
-        return 'dist', 'Em distribuição'                 # etapa "Distribuicao" da Producao: libera a comissao
+        return 'dist', 'Em distribuição'                 # etapa "Protocolo" da Producao: libera a comissao
     if 'revis' in e:
         return 'revisao', 'Inicial em revisão'
     if 'zapsign' in e or 'contrato para assinatura' in e:      # nome do quadro em whatsapp/funis.py
@@ -723,7 +722,7 @@ def _contratos(con, base, processos, hoje):
 
 def _liberacao(con, contratos, manuais=None):
     """Comissao da vendedora: ela pontua e recebe quando o card e colocado em Distribuicao (etapa
-    "Distribuicao" da Producao, ou "Distribuida"), para que atraso do juridico no protocolo nao atrase o comercial.
+    "Protocolo" da Producao, ou "Protocolado"), para que atraso do juridico no protocolo nao atrase o comercial.
     Data = primeira entrada do card nessas etapas DEPOIS do fechamento (historico do quadro, hora de Brasilia). O board
     Clientes nao conta: o card passa por la por outros motivos (testemunha, clique em "Novo Cliente"). Sem historico: a
     data de distribuicao do processo no sistema jurídico (contrato fora da esteira)."""
@@ -910,11 +909,6 @@ def _situacoes(con, ids):
     for cid in ids:
         t = term.get(cid, '')
         saiu = t == 'saiu'
-        if not saiu:
-            try:
-                saiu = coluna_lead.saiu_no_papo(falas.get(cid, []))
-            except Exception:
-                saiu = False
         out[cid] = 'Já saiu' if saiu else ('Trabalha' if t == 'trabalhando' else 'Não disse')
     return out
 
@@ -939,7 +933,7 @@ def _leads(con, ini, fim, pipes=PIPES_ESC, sitfn=None):
 def _perdas(con, ini, fim):
     q = ("select h.conversa_id cid, h.para_etapa etapa, h.quem quem, h.criado_em t, v.contato_nome nome "
          "from wa_board_hist h left join wa_conversas v on v.id=h.conversa_id where h.bloqueado=0 "
-         "and (h.para_etapa like 'Perdido%' or h.para_etapa in ('Lead Desqualificado', 'Desqualificado')) "
+         "and (h.para_etapa like 'Perdido%' or h.para_etapa in ('Desqualificado', 'Desqualificado')) "
          "and replace(h.criado_em,'T',' ') >= ? and replace(h.criado_em,'T',' ') < ? order by h.id")
     ult = {}
     for r in con.execute(q, (_utc(ini), _utc(fim + timedelta(days=1)))):

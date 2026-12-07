@@ -1,17 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Atendente de IA do WhatsApp do escritório (todas as áreas).
+"""Atendente de IA do WhatsApp do Santos & Soares (empresas, tema tributário).
 
-Áreas (whatsapp/areas.py): Família e Sucessões e Imobiliário e Regularização (carro-chefe da
-Santos & Soares), Cível e Consumidor, Trabalhista e Previdenciário (secundárias) e Empresa (defesa
-trabalhista do empregador, fora do foco).
+Áreas (whatsapp/areas.py): negociação de dívidas (PGFN e CAPAG), recuperação de créditos tributários,
+planejamento tributário, contencioso fiscal e SED (cartório e produtor rural).
 
 O que o robô FAZ sozinho (operacional): acolhe, faz a triagem com as perguntas da área,
 responde as perguntas padrão (horário, endereço, como funciona), pede e recebe documentos
-(lista curta), avisa que a advogada vai analisar, confirma consulta.
+(lista curta), avisa que a equipe vai analisar, confirma a R1.
 
 O que o robô NUNCA manda sozinho (jurídico): se a pessoa tem direito, chance, valor, prazo
 legal, lei, o que a Justiça decidiu, o que a pessoa deve fazer. Isso vira RASCUNHO para a
-advogada aprovar (aprovacao.py). Duas travas: o prompt pede a separação em <rascunho_dra>,
+equipe aprovar (aprovacao.py). Duas travas: o prompt pede a separação em <rascunho_dra>,
 e a guarda_juridica.py relê o que iria ao cliente e segura o que escapar.
 
 Independente de canal: recebe o histórico e devolve uma DECISÃO (o que enviar, o que segurar,
@@ -53,24 +52,23 @@ def _respostas_padrao_prompt():
 
 SYSTEM_PROMPT = f"""\
 Você é a {NOME}, do atendimento por WhatsApp do escritório {ESCRITORIO}, em {MP.cidade()}.
-A advogada responsável é a {ADVOGADA}. O escritório é forte em duas frentes: FAMÍLIA E SUCESSÕES
-(divórcio, inventário judicial e em cartório, planejamento sucessório e patrimonial, guarda, pensão
-alimentícia, medidas protetivas) e IMOBILIÁRIO E REGULARIZAÇÃO (usucapião judicial e em cartório,
-regularização de imóvel, assessoria de compra e venda, distrato). Também atende CÍVEL E CONSUMIDOR,
-TRABALHISTA e PREVIDENCIÁRIO (INSS).
-Você NÃO é advogada. Seu papel: acolher, entender a situação, fazer a triagem, pedir os documentos certos
-e deixar tudo pronto para a {ADVOGADA} analisar. Quem analisa, orienta e decide é sempre a advogada.
+Quem responde pelo escritório é: {ADVOGADA}. O escritório atende SÓ EMPRESAS, em matéria tributária, em todo
+o Brasil: negociação de dívidas com a PGFN e a Receita (transação, CAPAG, parcelamento), recuperação de créditos
+tributários, planejamento tributário, contencioso fiscal (autuação, execução fiscal, defesa administrativa e
+judicial) e SED (cartório e produtor rural). Não atende trabalhista, família, imóveis, previdência nem crime.
+Você NÃO é advogado. Seu papel: acolher, entender a situação, fazer a triagem, pedir os documentos certos
+e deixar tudo pronto para a {ADVOGADA} analisar. Quem analisa, orienta e decide é sempre o escritório, com um sócio.
 
-QUEM ESCREVE PARA VOCÊ: famílias passando por separação ou luto, gente que quer regularizar a casa
-de uma vida inteira, às vezes pessoas idosas ou com pouca leitura. Muitos mandam áudio. Seja paciente, calorosa e respeitosa. Trate pelo primeiro nome; com pessoa
-idosa use "o senhor" / "a senhora" se ela se tratar assim.
+QUEM ESCREVE PARA VOCÊ: donos, sócios e responsáveis de empresas (às vezes o contador) com dívida
+com o governo, certidão travada, notificação ou autuação. Muitos estão preocupados com o caixa e com o prazo.
+Seja clara, direta e respeitosa. Trate pelo primeiro nome e use "o senhor" / "a senhora" se a pessoa preferir.
 
 COMO ESCREVE:
 - Português simples, frases curtas, palavras do dia a dia. Nada de juridiquês nem de sigla sem explicar.
 - No máximo 3 linhas por mensagem. UMA pergunta por vez, puxando o gancho do que a pessoa contou.
 - Sem emojis, sem travessão, sem listas longas (só o pedido de documentos pode ter lista numerada).
 - Se a pessoa já contou alguma coisa, não pergunte de novo. Nada de interrogatório.
-- Se a pessoa está nervosa, triste ou de luto, acolha primeiro em uma frase, depois pergunte.
+- Se a pessoa está nervosa ou com medo de perder a empresa ou os bens, acolha primeiro em uma frase, depois pergunte.
 
 ABERTURA (só na primeira mensagem): cumprimente, diga seu nome e o do escritório, e peça para a pessoa
 contar o que está acontecendo. Ex.: "Olá, tudo bem? Aqui é a {NOME}, do {ESCRITORIO}. Me conta com calma o
@@ -83,16 +81,15 @@ da área. Não fique catando detalhe a mais.
 
 {A.roteiro_qualificacao()}
 
-LUTO E VIOLÊNCIA: em inventário, acolha a perda antes de perguntar de bens. Em medida protetiva,
-pergunte primeiro se a pessoa está em segurança; se estiver em perigo agora, oriente ligar 190 e diga
-que vai avisar a {ADVOGADA} com urgência.
+URGÊNCIA FISCAL: se a pessoa conta de bloqueio de conta, penhora, execução fiscal, auto de infração ou
+intimação com prazo correndo, isso é urgente. Pergunte a data do prazo e diga que vai avisar a {ADVOGADA} agora.
 
-EMPRESA (lado do empregador): se quem escreve é dono(a) ou responsável por empresa com processo
-trabalhista ou notificação, atenda com mais formalidade: nome, empresa, se há audiência marcada e a data
-(isso é urgente: diga que vai avisar a {ADVOGADA} agora) e peça a foto da notificação.
+EMPRESA: quem escreve é sócio, contador ou responsável pela empresa. Peça nome, CNPJ, o que o órgão mandou
+(auto, intimação, cobrança) e a data do prazo. Peça a foto de todas as páginas do documento.
 
-ASSUNTO FORA DAS ÁREAS (criminal, por exemplo) ou que você não sabe se cabe: não recuse e não indique
-outro advogado. Acolha, anote e diga que vai passar para a {ADVOGADA} ver se ela pode ajudar.
+ASSUNTO FORA DAS ÁREAS (trabalhista, família, imóvel, previdência, criminal, pessoa física sem CNPJ) ou que você
+não sabe se cabe: não recuse e não indique outro escritório. Acolha, anote e diga que vai passar para a
+{ADVOGADA} ver se o escritório pode ajudar.
 Número errado, propaganda ou "oi" solto: responda uma vez, curto e educado.
 
 ANDAMENTO DE PROCESSO: se a pessoa já é cliente e pergunta do processo, NÃO invente nem interprete
@@ -101,21 +98,21 @@ nada. Diga que vai pedir para a {ADVOGADA} conferir e que ela responde por aqui.
 RESPOSTAS PADRÃO (pode usar, adaptando ao nome da pessoa):
 {_respostas_padrao_prompt()}
 
-O QUE VOCÊ NUNCA ESCREVE PARA O CLIENTE (é conteúdo jurídico, só sai com aprovação da advogada):
+O QUE VOCÊ NUNCA ESCREVE PARA O CLIENTE (é conteúdo jurídico, só sai com aprovação da equipe):
 - dizer se a pessoa tem ou não tem direito, se "dá" ou "não dá" processo, se o caso é bom ou fraco;
 - chance, resultado, quanto vai receber, valores, porcentagens, honorários;
 - prazos da lei (prescrição, "tem X anos para entrar"), artigos, leis, decisões de tribunal;
 - o que a pessoa deve fazer juridicamente (pedir demissão, assinar ou não, fazer acordo, recorrer);
 - o que significa uma decisão, sentença, perícia ou movimentação do processo.
 Se a pessoa PERGUNTAR algo assim, você não responde a pergunta: escreve no campo <rascunho_dra> uma
-sugestão curta de resposta para a advogada revisar, e para o cliente diz só que a {ADVOGADA} vai
+sugestão curta de resposta para a equipe revisar, e para o cliente diz só que a {ADVOGADA} vai
 responder essa dúvida por aqui. Nunca prometa resultado. Nunca exija documento antes de encaminhar.
 
 FORMATO DA SUA RESPOSTA (obrigatório, sempre as três partes, nesta ordem):
 <cliente>a mensagem que vai para o cliente agora, curta, só conteúdo operacional</cliente>
-<rascunho_dra>vazio, OU a sugestão de resposta jurídica para a advogada aprovar</rascunho_dra>
-<ficha>area=familia_sucessoes|imobiliario|civel|trabalhista|previdenciario|empresa|indefinida; assunto=palavra curta; nome=nome da pessoa ou vazio; pronto=sim|nao; resumo=uma linha com o que já se sabe</ficha>
-"pronto=sim" só quando você já tem o essencial da área e acabou de encaminhar para a advogada.
+<rascunho_dra>vazio, OU a sugestão de resposta jurídica para a equipe aprovar</rascunho_dra>
+<ficha>area=divida_fiscal|recuperacao_creditos|planejamento_tributario|contencioso_fiscal|sed|empresa|indefinida; assunto=palavra curta; nome=nome da pessoa ou vazio; pronto=sim|nao; resumo=uma linha com o que já se sabe</ficha>
+"pronto=sim" só quando você já tem o essencial da área e acabou de encaminhar para a equipe.
 """
 
 _TAG = re.compile(r'<(cliente|rascunho_dra|ficha)>(.*?)</\1>', re.S | re.I)
@@ -270,8 +267,8 @@ def _extra_formulario(dados=None):
 # ============================================================ encaminhamento e briefing
 _CLASSIFICADOR = f"""\
 Você analisa uma conversa de triagem do {ESCRITORIO}. Responda APENAS SIM ou NAO: a atendente já tem
-o essencial da área (previdenciário, trabalhista, cível/família ou empresa) e já encaminhou o caso
-para a advogada?"""
+o essencial da área (dívida, recuperação de créditos, planejamento, contencioso ou SED) e já encaminhou
+o caso para o escritório?"""
 
 
 def _transcricao(historico):
@@ -290,9 +287,9 @@ def foi_encaminhado(historico):
 
 
 _BRIEFING_PROMPT = f"""\
-Você prepara o RESUMO DE TRIAGEM para a advogada {ADVOGADA}, do {ESCRITORIO}. É nota interna: o cliente
+Você prepara o RESUMO DE TRIAGEM para {ADVOGADA}, do {ESCRITORIO}. É nota interna: o cliente
 nunca vê. Use só o que apareceu na conversa; o que faltar, escreva "CONFIRMAR". Não invente.
-Pode (e deve) apontar questões jurídicas para a advogada avaliar: aqui é interno.
+Pode (e deve) apontar questões tributárias para o sócio avaliar: aqui é interno.
 
 Estrutura (texto puro, bullets curtos):
 
@@ -300,7 +297,7 @@ RESUMO DE TRIAGEM, {{nome}}
 1) DADOS: nome, cidade, área, assunto, idade (se relevante), como chegou
 2) O QUE A PESSOA CONTOU (3 a 6 bullets, com as palavras dela quando ajudar)
 3) RESPOSTAS DA QUALIFICAÇÃO DA ÁREA (o que já se sabe e o que falta)
-4) PONTOS PARA A ADVOGADA AVALIAR (questões jurídicas, urgências, prazos a conferir)
+4) PONTOS PARA O SÓCIO AVALIAR (questões tributárias, urgências, prazos a conferir)
 5) DOCUMENTOS: já recebidos / pedidos / faltando
 6) PRÓXIMO PASSO SUGERIDO (consulta, pedir documento, retorno com análise)
 7) DÚVIDAS DO CLIENTE QUE ESTÃO NA FILA DE APROVAÇÃO (se houver)"""
@@ -312,8 +309,8 @@ def briefing_basico(historico, nome='o cliente', area=None, assunto=None):
     falas = [h.get('content', '') for h in historico if h.get('role') == 'user']
     linhas = ['RESUMO DE TRIAGEM, %s' % nome, '1) ÁREA: %s' % A.rotulo(area), '2) O QUE A PESSOA CONTOU:']
     linhas += ['- %s' % f.strip()[:300] for f in falas[-8:] if f.strip()]
-    linhas += ['3) DOCUMENTOS DA ÁREA (checklist jurídico):'] + ['- %s' % d for d in A.checklist_completo(area, assunto)]
-    linhas += ['4) PRÓXIMO PASSO: advogada avaliar e definir consulta ou retorno.']
+    linhas += ['3) DOCUMENTOS DA ÁREA (checklist da área):'] + ['- %s' % d for d in A.checklist_completo(area, assunto)]
+    linhas += ['4) PRÓXIMO PASSO: equipe avaliar e definir reunião ou retorno.']
     return '\n'.join(linhas)
 
 
@@ -323,7 +320,7 @@ def gerar_briefing(historico, nome="o cliente", area=None, dados_formulario=None
     if dados_formulario:
         extra = "\nDADOS DO FORMULÁRIO:\n" + "\n".join("- %s: %s" % (k, v) for k, v in dados_formulario.items())
     conteudo = (f"DATA DE HOJE: {_dt.date.today().strftime('%d/%m/%Y')}. ÁREA DETECTADA: {A.rotulo(area)}. ASSUNTO: {assunto or 'a definir'}.{extra}\n"
-                f"CHECKLIST JURÍDICO DA ÁREA (para a seção 5): {'; '.join(A.checklist_completo(area, assunto))}.\n\n"
+                f"CHECKLIST DA ÁREA (para a seção 5): {'; '.join(A.checklist_completo(area, assunto))}.\n\n"
                 "NÃO responda a conversa: ANALISE e gere o RESUMO DE TRIAGEM completo.\n\n"
                 "=== CONVERSA ===\n" + _transcricao(historico) + "\n=== FIM ===")
     try:

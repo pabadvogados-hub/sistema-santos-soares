@@ -12,7 +12,7 @@ sucessoes, imobiliario/usucapiao, civel/consumidor, trabalhista, previdenciario)
      atualiza a cada rodada com o que chegou.
   3. PODA o checklist da cobranca (cobranca_documentos_fila.json): cobra-se APENAS o que falta.
   4. Checklist do caso completo: encerra a cobranca, move o card para Producao >
-     "Producao da Inicial" e avisa a equipe (TEL_ALERTA_EQUIPE).
+     "Produção do Requerimento" e avisa a equipe (TEL_ALERTA_EQUIPE).
   5. Quem mandou arquivo ouve de volta o que chegou e o que ainda falta (aceite).
 
 Nunca cobrar documento que o cliente ja mandou.
@@ -100,11 +100,11 @@ try:
                    _funis.TRABALHISTA, _funis.PREVIDENCIARIO, _funis.CONTRATACAO, _funis.PRODUCAO]
 except Exception:
     PIPELINE_PRODUCAO = 18
-    _COL_PROD = ["Aguardando Documentos", "Producao da Inicial", "Revisao", "Distribuicao", "Distribuida"]
+    _COL_PROD = ["Aguardando Documentos", "Produção do Requerimento", "Revisão", "Protocolo", "Protocolado"]
     ESTEIRA_IDS = [10, 40, 41, 42, 43, 44, 20, 18]
 ETAPA_AGUARDANDO = _COL_PROD[0] if _COL_PROD else "Aguardando Documentos"
-ETAPA_PRODUCAO = "Producao da Inicial"
-ETAPAS_ADIANTE = tuple(_COL_PROD[2:]) or ("Revisao", "Distribuicao", "Distribuida")
+ETAPA_PRODUCAO = "Produção do Requerimento"
+ETAPAS_ADIANTE = tuple(_COL_PROD[2:]) or ("Revisão", "Protocolo", "Protocolado")
 
 # ---- tipos de documento -----------------------------------------------------
 # Mesmo vocabulario do organizador_drive.DESTINO (cada tipo tem subpasta e nome falado la);

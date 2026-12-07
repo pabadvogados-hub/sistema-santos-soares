@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Agentes juridicos por area (Familia e Sucessoes, Imobiliario, Civel, Trabalhista, Previdenciario) com lista FECHADA de pecas.
+"""Agentes tributarios por area (transacao e CAPAG, execucao fiscal, recuperacao de creditos, contencioso administrativo, mandado de seguranca e planejamento) com lista FECHADA de pecas.
 
 Fonte da verdade (editavel sem mexer em codigo):
   juridico/agentes_pecas.json        areas -> pecas -> variantes/materias -> modelos de referencia
   juridico/checklists_documentos.json checklist de documentos por area/tipo (Analise de Documentos)
   juridico/agentes/*.md              prompts: base_redatora + um por area + analise_documentos
   juridico/DNA_ESCRITORIO.md         padrao de escrita do escritorio
-  juridico/modelos/pecas/*.docx      modelos da Dra. (fora do git; copiados na instalacao)
+  juridico/modelos/pecas/*.docx      modelos do escritorio (copiados na instalacao)
 
 Uso pelo motor (peca_engine.gerar_texto_peca) e pelo router (routers/peca.py):
   resolver(tipo_peca=..., area=..., peca=..., variante=...) -> dict da peca (ou ValueError)
@@ -112,8 +112,8 @@ def _achar_peca(peca_id):
 
 
 def resolver(tipo_peca=None, area=None, peca=None, variante=None):
-    """Resolve o pedido na lista fechada. Aceita: peca='PREV_INICIAL' + variante='bpc_loas', ou
-    tipo_peca='PREV_INICIAL:bpc_loas', ou o rotulo exibido ('Previdenciário — Petição inicial — BPC/LOAS ...').
+    """Resolve o pedido na lista fechada. Aceita: peca='EF_EXCECAO' + variante='nulidade_cda', ou
+    tipo_peca='TRANS_CAPAG:via_efetiva', ou o rotulo exibido ('Transação Tributária e CAPAG — Pedido de revisão da CAPAG — ...').
     Levanta ValueError com a explicacao quando a peca nao esta na lista do agente."""
     chave = (peca or '').strip()
     if not chave and tipo_peca:
@@ -174,7 +174,7 @@ def _primeira_peca(area_cfg):
 
 
 def rotulo(chave):
-    """'PREV_INICIAL:bpc_loas' -> 'Previdenciário — Petição inicial — BPC/LOAS (...)'. Chave fora da lista volta igual."""
+    """'TRANS_CAPAG:via_efetiva' -> 'Transação Tributária e CAPAG — Pedido de revisão da CAPAG — ...'. Chave fora da lista volta igual."""
     pid, _, vid = (chave or '').partition(':')
     aid, a, p = _achar_peca(pid)
     if not p:
@@ -201,7 +201,7 @@ def _arquivo_modelo(nome):
 
 
 def texto_modelo(nome):
-    """(apontamentos_internos, corpo) do .docx da Dra. A caixa vermelha (borda C00000) vira apontamentos."""
+    """(apontamentos_internos, corpo) do .docx de modelo. A caixa vermelha (borda C00000) vira apontamentos."""
     p = _arquivo_modelo(nome)
     if not p:
         return '', ''
@@ -310,11 +310,11 @@ def montar_sistema(info, dados_caso='', modelo_ref=None, incluir_dna=True):
     ck = bloco_checklist(info)
     if ck:
         partes.append('Documentos que o caso deveria ter (checklist da área; se faltar algo essencial, '
-                      'marque [PREENCHER] ou [ATENÇÃO DRA. CRISTIANE]):\n' + ck)
+                      'marque [PREENCHER] ou [ATENÇÃO SÓCIO]):\n' + ck)
     if incluir_dna:
         partes.append('===== DNA DO ESCRITÓRIO =====\n' + ler_dna())
     if modelo_txt:
-        partes.append('===== MODELO DA DRA. CRISTIANE =====\n' + modelo_txt)
+        partes.append('===== MODELO DO ESCRITÓRIO =====\n' + modelo_txt)
     return '\n\n'.join(p for p in partes if p), modelo_usado
 
 
@@ -370,9 +370,9 @@ def documentar(destino=None):
              'gere este documento de novo.' % Path(a['prompt']).name, '',
              '## 1. O que o agente faz', '',
              'Produz, no papel timbrado da Santos & Soares, as peças da lista '
-             'fechada abaixo. Cada peça sai em .docx para a revisão final da Dr. João Pedro Soares.', '',
+             'fechada abaixo. Cada peça sai em .docx para a revisão final do sócio responsável.', '',
              '## 2. Lista fechada de peças (%d)' % len(a['pecas']), '',
-             '| # | Peça | Tipo/matéria (chave para a API) | Modelo da Dra. usado como referência |', '|---|---|---|---|']
+             '| # | Peça | Tipo/matéria (chave para a API) | Modelo do escritório usado como referência |', '|---|---|---|---|']
         for i, p in enumerate(a['pecas'], 1):
             vs = _variantes(a, p)
             if not vs:
@@ -391,7 +391,7 @@ def documentar(destino=None):
               'jurisprudência verificada.',
               '4. O sistema monta o prompt abaixo, gera o texto, formata no timbrado e devolve o .docx (e salva '
               'na pasta do cliente no Drive, se houver link).',
-              '5. A Dr. João Pedro Soares revisa: procure `[PREENCHER: ...]`, `[CONFERIR ...]` e `[ATENÇÃO DRA. CRISTIANE ...]` '
+              '5. O sócio responsável revisa: procure `[PREENCHER: ...]`, `[CONFERIR ...]` e `[ATENÇÃO SÓCIO ...]` '
               '(destacados em amarelo). Peça com marcação aberta não vai para protocolo.', '',
               'Pela API (para integrações): `POST /api/peca/gerar` com `{"area": "%s", "peca": "<id>", '
               '"variante": "<tipo ou matéria>", "cliente_nome": "...", "drive_link": "...", "dados_caso": "..."}` '
@@ -399,7 +399,7 @@ def documentar(destino=None):
               '## 4. Prompt completo', '',
               'O prompt de sistema enviado à IA é a soma, nesta ordem, de: (a) instruções da redatora; (b) prompt '
               'do agente; (c) a peça pedida e as orientações dela; (d) o checklist de documentos; (e) o DNA do '
-              'escritório; (f) o texto do modelo da Dra. escolhido para o caso. A mensagem do usuário leva os dados '
+              'escritório; (f) o texto do modelo do escritório escolhido para o caso. A mensagem do usuário leva os dados '
               'do caso, os documentos lidos do Drive, o esqueleto e a jurisprudência verificada.', '',
               '### 4.1 Instruções da redatora (comuns aos três agentes)', '', '```text', ler_prompt('base_redatora.md'),
               '```', '', '### 4.2 Prompt do %s' % a['agente'], '', '```text', ler_prompt(Path(a['prompt']).name), '```',
@@ -414,8 +414,8 @@ def documentar(destino=None):
         L += ['### 4.4 DNA do escritório', '', 'Íntegra em `SISTEMA/backend/app/juridico/DNA_ESCRITORIO.md` '
               '(entra inteiro no prompt).', '',
               '### 4.5 Modelos de referência', '',
-              'Os modelos .docx da Dra. ficam em `SISTEMA/backend/app/juridico/modelos/pecas/` (fora do git). O '
-              'sistema lê o texto do modelo indicado na tabela do item 2; quando há mais de um (ex.: família, '
+              'Os modelos .docx do escritório ficam em `SISTEMA/backend/app/juridico/modelos/pecas/` (fora do git). O '
+              'sistema lê o texto do modelo indicado na tabela do item 2; quando há mais de um (ex.: tipo de transação, '
               'consumidor), escolhe pelo assunto do caso. A caixa vermelha "REQUISITOS E APONTAMENTOS" orienta a IA '
               'e nunca vai para a peça.', '',
               '### 4.6 Exemplo do prompt montado', '',
@@ -443,7 +443,7 @@ def _exemplo(a):
     vs = _variantes(a, p)
     info = resolver(peca=p['id'], variante=vs[0]['id'] if vs else None)
     txt, _ = montar_sistema(info, '', incluir_dna=False)
-    corte = txt.find('===== MODELO DA DRA. CRISTIANE =====')
+    corte = txt.find('===== MODELO DO ESCRITÓRIO =====')
     if corte > 0:
         txt = txt[:corte] + '===== DNA DO ESCRITÓRIO =====\n[íntegra do DNA_ESCRITORIO.md]\n\n' + \
             txt[corte:corte + 1500] + '\n[... restante do modelo ...]'
@@ -467,7 +467,7 @@ def _documentar_analise(destino):
          'do checklist por palavras-chave e pede à IA o relatório completo.',
          '3. Baixe o relatório (.docx). A sugestão de ação já traz a chave da peça: com um clique a tela pode '
          'abrir o Gerar Peça com área, peça e tipo preenchidos e o relatório anexado ao pedido.', '',
-         'Pela API: `POST /api/peca/analise` com `{"area": "previdenciario", "tipo": "bpc_loas", "cliente_nome": '
+         'Pela API: `POST /api/peca/analise` com `{"area": "execucao_fiscal_defesa", "tipo": "EF_EMBARGOS", "cliente_nome": '
          '"...", "drive_link": "...", "relato": "...", "anexos": [{"nome": "...", "path": "..."}]}`; acompanhe em '
          '`GET /api/peca/jobs/{id}`; resultado em `GET /api/peca/analise/{id}` e o .docx em '
          '`GET /api/peca/jobs/{id}/download`. Checklists em `GET /api/peca/checklists`.', '',

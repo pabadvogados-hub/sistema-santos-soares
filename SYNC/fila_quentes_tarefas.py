@@ -2,7 +2,7 @@
 """FILA DOS QUALIFICADOS VIRA TAREFA: quem terminou a triagem e ainda nao marcou o atendimento inicial.
 
 No funil da Santos & Soares (docs/POP_COMERCIAL_SANTOS_SOARES.md, secao 4), o card que o robo qualificou fica no
-quadro da area, coluna "Aguardando a Dra.", e o proximo passo e da equipe comercial: enviar a agenda e
+quadro da area, coluna "Qualificado", e o proximo passo e da equipe comercial: enviar a agenda e
 marcar o atendimento inicial gratuito. Quando essa fila cresce, despejar tudo de uma vez desanima e os
 leads mais antigos esfriam. Esta rotina transforma a fila em TAREFAS do sistema, em porcoes por dia util,
 do lead que espera ha MAIS tempo para o mais novo, divididas em rodizio entre as pessoas configuradas.

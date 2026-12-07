@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Motor de peca da Santos & Soares: texto pela IA (agente da area + DNA + modelo da Dra.) e
+"""Motor de peca da Santos & Soares: texto pela IA (agente da area + DNA + modelo do escritorio) e
 formatacao no TIMBRADO.docx.
 
 Usado por routers/peca.py (Gerar Peca e Analise de Documentos), por juridico/intake_escritorio.py
@@ -9,12 +9,12 @@ Usado por routers/peca.py (Gerar Peca e Analise de Documentos), por juridico/int
   area, com a lista fechada de juridico/agentes_pecas.json; sem isso, cai no modo generico (base +
   DNA), que atende a tela antiga.
 - formatar_no_timbrado(): abre juridico/modelos/TIMBRADO.docx (papel timbrado SANTOS_SOARES: logo no cabecalho,
-  rodape com sedes/telefone/site) e escreve o corpo no padrao das pecas reais da Dr. João Pedro Soares (ver
-  DNA_ESCRITORIO.md, secao 2): Proxima Nova 12, entrelinha 1,5, justificado, recuo de 1,27 cm na primeira
+  rodape com sedes/telefone/site) e escreve o corpo no padrao das pecas reais da Santos & Soares (ver
+  DNA_ESCRITORIO.md, secao 2): Arial 11, entrelinha 1,5, justificado, recuo de 1,27 cm na primeira
   linha, margens do timbrado (sup 4 / inf 2,75 / esq e dir 1,27 cm, cabecalho a 1 cm), titulos "I. DA ..."
   em negrito e caixa alta, subtitulos "IV.I - ...", citacao entre aspas recuada (10 pt, italico, simples),
   DOC01 em negrito e azul, [PREENCHER] em amarelo, "Termos em que," / "Pede deferimento." com recuo,
-  "Sao Paulo, data do protocolo eletronico." centralizado e assinatura centralizada em negrito.
+  "Porto Alegre, data do protocolo eletronico." centralizado e assinatura centralizada em negrito.
 """
 import os
 import re
@@ -24,18 +24,16 @@ AQUI = Path(__file__).resolve().parent
 DNA = AQUI / 'DNA_ESCRITORIO.md'
 TIMBRADO = Path(os.getenv('ESC_TIMBRADO_DOCX') or (AQUI / 'modelos' / 'TIMBRADO.docx'))
 MODELO = os.getenv('ESC_MODELO_PECA', 'claude-opus-5-5')
-# Padrao das pecas reais da Dr. João Pedro Soares (contestacao e agravo .docx, peticao .pdf, 2024): Proxima Nova 12.
-# Fallback: o .docx sai com 'Proxima Nova' (fonte comercial) e o motor registra no fontTable a alternativa
-# FONTE_ALTERNATIVA (w:altName, padrao Arial), que o Word usa quando a maquina nao tem a Proxima Nova.
-# Para trocar a fonte de vez (ex.: maquina/servidor sem a fonte e PDF gerado no LibreOffice): ESC_FONTE_PECA.
-FONTE = os.getenv('ESC_FONTE_PECA') or 'Proxima Nova'
+# Padrao das pecas reais da Santos & Soares (peticao federal de 2025, timbrado em Arial): Arial 11.
+# Para trocar a fonte: ESC_FONTE_PECA / ESC_TAMANHO_PECA.
+FONTE = os.getenv('ESC_FONTE_PECA') or 'Arial'
 FONTE_ALTERNATIVA = os.getenv('ESC_FONTE_PECA_ALTERNATIVA') or 'Arial'
-TAMANHO = float(os.getenv('ESC_TAMANHO_PECA') or '12')
+TAMANHO = float(os.getenv('ESC_TAMANHO_PECA') or '11')
 ENTRELINHA = float(os.getenv('ESC_ENTRELINHA_PECA') or '1.5')
 # recuo da 1a linha: 1,27 cm na contestacao e na peticao (o agravo usou 1,5 cm)
 RECUO_CM = float(os.getenv('ESC_RECUO_PECA_CM') or '1.27')
 # citacao longa (lei, decisao, ementa): padrao do agravo = recuo esquerdo 1,5 cm, 10 pt, italico, entrelinha
-# simples; a contestacao usou recuo de 5 cm em 12 pt. [CONFERIR com a Dra. qual dos dois ela prefere]
+# simples. [CONFERIR com os socios o padrao de citacao preferido]
 CITACAO_RECUO_CM = float(os.getenv('ESC_CITACAO_RECUO_CM') or '1.5')
 CITACAO_TAMANHO = float(os.getenv('ESC_CITACAO_TAMANHO') or '10')
 # margens do papel timbrado SANTOS_SOARES (folha de rosto em Word): sup 4,0 / inf 2,75 / esq e dir 1,27 cm,
@@ -43,8 +41,8 @@ CITACAO_TAMANHO = float(os.getenv('ESC_CITACAO_TAMANHO') or '10')
 MARGENS_CM = {k: float(os.getenv('ESC_MARGEM_%s_CM' % k.upper()) or v)
               for k, v in (('sup', '4.0'), ('inf', '2.75'), ('esq', '1.27'), ('dir', '1.27'))}
 CABECALHO_CM = float(os.getenv('ESC_CABECALHO_CM') or '1.0')
-ADVOGADA = os.getenv('ESC_ADVOGADA_NOME', 'CRISTIANE DE OLIVEIRA SILVA')
-OAB = os.getenv('ESC_ADVOGADA_OAB', 'OAB/SP Nº 126.126')
+ADVOGADA = os.getenv('ESC_ADVOGADA_NOME', 'JOÃO PEDRO SILVEIRA SOARES')
+OAB = os.getenv('ESC_ADVOGADA_OAB', 'OAB/RS Nº 126.126')
 AZUL_DOC = '0070C0'
 AVISO_SEM_TIMBRADO = ('[ATENÇÃO: papel timbrado não encontrado (%s; configure ESC_TIMBRADO_DOCX ou copie o '
                       'TIMBRADO.docx na instalação). Este arquivo saiu SEM o timbrado e não deve ser protocolado assim.]')
@@ -72,7 +70,7 @@ def _chave_anthropic():
 def montar_prompt(dados_caso, tipo_peca, esqueleto='', jurisprudencia=''):
     partes = ['PEÇA PEDIDA: %s' % (tipo_peca or ''), '', 'DADOS DO CASO E DOS AUTOS:', dados_caso or '']
     if esqueleto:
-        partes += ['', 'ESQUELETO / ORIENTAÇÃO DA ADVOGADA (siga a ordem dos tópicos):', esqueleto]
+        partes += ['', 'ESQUELETO / ORIENTAÇÃO DO ESCRITÓRIO (siga a ordem dos tópicos):', esqueleto]
     if jurisprudencia:
         partes += ['', 'JURISPRUDÊNCIA VERIFICADA (use só esta):', jurisprudencia]
     from datetime import date
@@ -224,7 +222,7 @@ def _ajustar_marca_dagua(doc):
 
 def _registrar_fonte_alternativa(doc):
     """Registra FONTE no fontTable com w:altName=FONTE_ALTERNATIVA: o Word usa a alternativa quando a maquina
-    nao tem a Proxima Nova (fonte comercial), em vez de cair numa fonte qualquer."""
+    nao tem a fonte do timbrado, em vez de cair numa fonte qualquer."""
     if not FONTE_ALTERNATIVA or FONTE_ALTERNATIVA == FONTE:
         return
     from lxml import etree
@@ -243,7 +241,7 @@ def _registrar_fonte_alternativa(doc):
             alt = etree.Element(qn('w:altName'))
             fonte.insert(0, alt)
         alt.set(qn('w:val'), FONTE_ALTERNATIVA)
-        # familia sem serifa e largura variavel (como a Proxima Nova): sem isso o LibreOffice cai numa serifada
+        # familia sem serifa (Arial): sem isso o LibreOffice cai numa serifada
         for tag, val in (('w:family', 'swiss'), ('w:pitch', 'variable')):
             if fonte.find(qn(tag)) is None:
                 el_ = etree.SubElement(fonte, qn(tag))
@@ -285,7 +283,7 @@ def _padrao_do_documento(doc):
 
 
 def formatar_no_timbrado(texto, out_path, modelo=None):
-    """Grava `texto` no timbrado do escritorio, no padrao do DNA/modelos da Dra. Devolve o caminho."""
+    """Grava `texto` no timbrado do escritorio, no padrao do DNA/modelos do escritorio. Devolve o caminho."""
     from docx import Document
     from docx.enum.table import WD_TABLE_ALIGNMENT
     from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
@@ -417,10 +415,10 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
             par(s, negrito=True, recuo=False, alin=WD_ALIGN_PARAGRAPH.CENTER, depois=0, manter=True)
             assinou = True
         elif _OAB_LINHA.match(s):
-            # pecas reais: "OAB/SP Nº 126.126" centralizado e em negrito, logo abaixo do nome
+            # peças: "OAB/RS Nº 126.126" centralizado e em negrito, logo abaixo do nome
             par(s, negrito=True, recuo=False, alin=WD_ALIGN_PARAGRAPH.CENTER, depois=12)
         elif _DATA_PROTOCOLO.match(s) or _DATA_LOCAL.match(s):
-            # "São Paulo, data do protocolo eletrônico." centralizado (contestação e petição)
+            # "Porto Alegre, data do protocolo eletrônico." centralizado (petição)
             par(s, recuo=False, alin=WD_ALIGN_PARAGRAPH.CENTER, antes=12, depois=12, manter=True)
         elif estado == 'inicio' and _so_caixa_alta(s):
             # enderecamento: negrito, sem recuo, espaco grande antes do processo/qualificacao
@@ -495,33 +493,34 @@ def _bordas(tabela):
         e.set(qn('w:color'), '7F7F7F')
 
 
-EXEMPLO = """AO JUÍZO DE DIREITO DA [___]ª VARA DA FAMÍLIA E SUCESSÕES DO FORO REGIONAL [___] DA COMARCA DE SÃO PAULO - SP
-Processo nº 0000000-00.0000.8.26.0000
-FULANA DE TAL, brasileira, casada, do lar, portadora do RG nº 00.000.000-0 SSP/SP e inscrita no CPF sob nº 000.000.000-00, residente e domiciliada na Rua [PREENCHER: endereço], São Paulo - SP, vem, por intermédio de sua advogada, devidamente constituída nos autos, com escritório profissional localizado à Av. Deputado Emílio Carlos, nº 188, Limão, São Paulo - SP, onde recebe notificações e intimações, perante Vossa Excelência, apresentar:
-CONTESTAÇÃO
-I. SÍNTESE FÁTICA
-A Requerida não se opõe ao divórcio, mas a partilha dos bens comuns precisa ser feita agora (DOC03).
-II. DOS PONTOS CONTROVERSOS
-II.I - Dos bens a partilhar
-O imóvel da matrícula nº [PREENCHER: matrícula] foi adquirido na constância do casamento (DOC04).
-Quanto aos bens móveis
-1. Veículo [PREENCHER: modelo e placa].
-Dispõe o Código Civil:
-“Art. 1.658. No regime de comunhão parcial, comunicam-se os bens que sobrevierem ao casal, na constância do casamento, com as exceções dos artigos seguintes.”
+EXEMPLO = """EXCELENTÍSSIMO SENHOR DOUTOR JUIZ FEDERAL DA [___]ª VARA FEDERAL DE [CIDADE]/RS
+
+Processo nº [PREENCHER: número CNJ da execução]
+
+EMPRESA EXEMPLO LTDA, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº [PREENCHER: CNPJ], com sede na [PREENCHER: endereço], neste ato representada por seu sócio administrador, vem, por intermédio de seus advogados, devidamente constituídos, com escritório profissional na Trend Nova Carlos Gomes, Av. Sen. Tarso Dutra, nº 565, sala 1405, Petrópolis, Porto Alegre/RS, onde recebe notificações e intimações, perante Vossa Excelência, apresentar:
+
+EMBARGOS À EXECUÇÃO FISCAL
+
+I. DOS FATOS RELEVANTES
+1. A embargante foi executada pela Fazenda Nacional com base na CDA nº [PREENCHER: número da CDA] (DOC01).
+2. [PREENCHER: fatos com datas, valores e documentos].
+
+II. DA PRESCRIÇÃO DO CRÉDITO
+3. [CONFERIR: tese e datas-chave da constituição definitiva do crédito e de cada causa interruptiva].
+
 III. DOS PEDIDOS
-Diante do exposto, requer-se a Vossa Excelência:
-a) a partilha dos bens comuns na proporção de 50% para cada parte;
-b) a condenação do Requerente ao pagamento das custas processuais e dos honorários advocatícios.
-Item | Base | Valor
-Imóvel | Valor venal 2026 | R$ 180.000,00
-TOTAL | – | R$ 180.000,00
-IV. DAS PUBLICAÇÕES
-Por fim, requer que as publicações, via imprensa oficial, sejam realizadas exclusivamente em nome de Cristiane de Oliveira Silva – OAB/SP nº 238431, sob pena de nulidade.
+Ante o exposto, requer:
+a) o recebimento e processamento dos embargos, com a suspensão da execução fiscal;
+b) a procedência dos embargos, para extinguir a execução fiscal;
+c) a condenação da embargada ao pagamento de custas e honorários advocatícios.
+
 Termos em que,
 Pede deferimento.
-São Paulo, data do protocolo eletrônico.
-CRISTIANE DE OLIVEIRA SILVA
-OAB/SP Nº 126.126"""
+
+Porto Alegre, data do protocolo eletrônico.
+
+JOÃO PEDRO SILVEIRA SOARES
+OAB/RS Nº 126.126"""
 
 
 if __name__ == '__main__':  # teste offline: so formatacao, sem IA
@@ -555,7 +554,7 @@ if __name__ == '__main__':  # teste offline: so formatacao, sem IA
     assert next(p for p in ps if p.text.startswith('II.I - ')).runs[0].bold
     fecho = next(p for p in ps if p.text == 'Termos em que,')
     assert abs(fecho.paragraph_format.first_line_indent.cm - RECUO_CM) < 0.01
-    assert next(p for p in ps if p.text.startswith('São Paulo, data do protocolo')).alignment == 1
+    assert next(p for p in ps if p.text.startswith('Porto Alegre, data do protocolo')).alignment == 1
     nome = [p for p in ps if p.text == ADVOGADA][-1]
     assert nome.alignment == 1 and nome.runs[0].bold  # centralizado
     oab = [p for p in ps if p.text == OAB][0]

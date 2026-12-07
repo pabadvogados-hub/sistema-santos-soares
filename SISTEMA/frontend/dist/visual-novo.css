@@ -31,7 +31,7 @@ html[data-visual="novo"][data-visual] {
   --vv-azul-3: #3F6FC0;
   --vv-azul-4: #5D7BA8;
   --vv-petroleo: #46BDB4;
-  --vv-ambar: #EAB354;
+  --vv-ambar: #c89763;
   --vv-verde: #74C99F;
   --vv-ameixa: #B690EA;
   --vv-vermelho: #F07D70;
@@ -96,7 +96,7 @@ html[data-visual="novo"][data-visual] {
   
   --id-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --id-display-peso: 600;
-  --id-body: "DM Sans", "Segoe UI", system-ui, sans-serif;   
+  --id-body: "Montserrat", "Segoe UI", system-ui, sans-serif;   
   --id-page: var(--vv-fundo);
   --id-sidebar: var(--vv-fundo-3);
   --id-sidebar-img: none;
@@ -132,7 +132,7 @@ html[data-visual="novo"][data-tema="claro"] {
   --vv-cart-a: #FFFFFF;
   --vv-cart-b: #F6F4F0;
   --vv-cart-c: #FFFFFF;
-  --vv-cart-d: #FAF9F5;
+  --vv-cart-d: #f6ece0;
   --vv-borda: #CDC8BE;
   --vv-txt: #16243D;
   --vv-txt-forte: #0E1A2E;
@@ -147,7 +147,7 @@ html[data-visual="novo"][data-tema="claro"] {
   --vv-azul-3: #3A5F9E;
   --vv-azul-4: #6D7F9D;
   --vv-petroleo: #0E7490;
-  --vv-ambar: #92600A;
+  --vv-ambar: #8a5a2b;
   --vv-verde: #15803D;
   --vv-ameixa: #6D28D9;
   --vv-vermelho: #B3261E;
@@ -164,9 +164,9 @@ html[data-visual="novo"][data-tema="claro"] {
   --hair: rgba(46, 52, 64, .16);
   --hair-on: rgba(30, 58, 110, .5);
   
-  --nota-bg: #FBF3DD;
-  --nota-border: #E3D3A3;
-  --nota-text: #6B5310;
+  --nota-bg: #f6ece0;
+  --nota-border: #e3cba8;
+  --nota-text: #6b4520;
   --esc-campo: #FFFFFF;
   --id-btn-ink: #FFFFFF;
   --id-sidebar-img: none;

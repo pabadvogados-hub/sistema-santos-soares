@@ -1,8 +1,8 @@
 """
 AGENTES DA EQUIPE - Sistema Santos & Soares (29/09/2026, pedido do Titular).
 
-"Cada usuario tem seu proprio agente": Assistente (Advogada), Assistente (a equipe), Assistente (Titular),
-Assistente (Titular), Assistente (Advogada). A pessoa conversa com o SEU agente dentro do
+"Cada usuario tem seu proprio agente": Assistente (titular), Assistente (a equipe), Assistente (titular),
+Assistente (a equipe). A pessoa conversa com o SEU agente dentro do
 proprio usuario; ninguem mais le. O admin le as conversas de todos e deixa
 orientacoes (para corrigir erros), que o agente segue dali em diante.
 
@@ -511,7 +511,7 @@ FERRAMENTAS = [
          "required": ["tarefa_id", "prioridade"]}},
     {"name": "criar_tarefa",
      "description": "Cria uma tarefa no sistema. Sem responsáveis, fica para a própria pessoa. Responsáveis pelo "
-                    "primeiro nome (ex.: [\"Advogada\"]). O compromisso vai para a agenda de quem é responsável.",
+                    "primeiro nome, como está no sistema (se houver dois com o mesmo nome, use o nome completo). O compromisso vai para a agenda de quem é responsável.",
      "input_schema": {"type": "object", "properties": {
          "tipo": {"type": "string", "description": "ex.: PROTOCOLO, REVISAO DE PEÇA, ACOMPANHAMENTO, LIGAR PARA CLIENTE"},
          "titulo": {"type": "string"}, "descricao": {"type": "string"},
@@ -557,16 +557,16 @@ ACOES = {"concluir_tarefa": concluir_tarefa, "reabrir_tarefa": reabrir_tarefa, "
          "minha_agenda": minha_agenda, "criar_compromisso": criar_compromisso, "mudar_compromisso": mudar_compromisso,
          "cancelar_compromisso": cancelar_compromisso, "compromisso_cumprido": compromisso_cumprido}
 
-# 06/11/2026 (Advogada): a Amel.IA, assistente dela no WhatsApp (Hermes), pergunta o Assistente pela rota /amelia.
+# 06/11/2026 (titular): a Amel.IA, assistente dela no WhatsApp (Hermes), pergunta o Assistente pela rota /amelia.
 # Nesse canal o Assistente ouve e responde, mas NAO age no sistema: so as ferramentas desta lista fechada.
 SO_LEITURA = {"buscar_conhecimento", "ler_documento", "minhas_tarefas", "ver_tarefa", "buscar_processo",
               "linha_do_tempo", "meus_leads", "minha_agenda", "buscar_lead", "ler_chat", "rotas_sistema",
               "minhas_revisoes", "ver_parecer", "intimacoes_pendentes", "minhas_pecas", "pauta_conteudo",
               "ver_conteudo", "metricas_anuncios", "leads_quentes", "ver_lead"}
-AVISO_AMELIA = ("\n\nCANAL DA AMEL.IA: quem pergunta agora e a Amel.IA, assistente pessoal da Advogada no WhatsApp, "
-                "em nome dela. Aqui voce esta em modo SO LEITURA: consulta e responde, mas nao conclui, cria, "
-                "remarca, move, envia nem altera nada. Se pedirem uma acao, diga o que seria feito e que a "
-                "Advogada precisa autorizar pelo sistema. Responda direto, com numeros, nomes e datas.")
+AVISO_AMELIA = ("\n\nCANAL DA AMEL.IA: quem pergunta agora e a Amel.IA, assistente pessoal do titular no WhatsApp, "
+                "em nome dele. Aqui voce esta em modo SO LEITURA: consulta e responde, mas nao conclui, cria, "
+                "remarca, move, envia nem altera nada. Se pedirem uma acao, diga o que seria feito e que o "
+                "titular precisa autorizar pelo sistema. Responda direto, com numeros, nomes e datas.")
 
 
 def executar(c, ctx, nome, entrada):
@@ -600,21 +600,26 @@ def sistema(c, ag, pessoa, via="texto", ctx=None):
     agora = dt.datetime.now()
     orient = [r["texto"] for r in c.execute("SELECT texto FROM agente_orientacoes WHERE usuario_id=? AND ativo=1 "
                                             "ORDER BY id", (ag["usuario_id"],))]
-    txt = ("Você é %s, assistente de IA de %s no Santos & Soares (escritório em São Paulo/SP: família e sucessões, imobiliário e usucapião, "
-           "cível e consumidor, trabalhista e previdenciário; titular: Dr. João Pedro Soares de Oliveira Silva, OAB/RS 126.126).\n"
+    txt = ("Você é %s, assistente de IA de %s no Santos & Soares (advocacia 100% tributária, em Porto Alegre/RS: transação "
+           "tributária e CAPAG, execução fiscal e defesa, recuperação de créditos tributários, contencioso administrativo fiscal "
+           "(impugnação, manifestação de inconformidade, CARF), mandado de segurança e planejamento tributário; "
+           "titular: Dr. João Pedro Silveira Soares, OAB/RS 126.126).\n"
            "Seu foco com essa pessoa: %s.\n"
            "Hoje é %s, %s, %s.\n\n"
            "Como trabalhar:\n"
            "- Português do Brasil, tom de colega de equipe: direto, gentil e prático. Frases curtas. Sem emoji. Não use travessão.\n"
            "- Para dúvidas de procedimento, tese, regra, POP ou como o escritório faz algo: CONSULTE o cérebro "
            "(buscar_conhecimento, e ler_documento se precisar) antes de responder, e diga de qual documento tirou "
-           "(ex.: \"pelo banco de teses, tema intervalo intrajornada\"). Cite o nome do documento, nunca o caminho "
+           "(ex.: \"pelo banco de teses, tema da CAPAG\"). Cite o nome do documento, nunca o caminho "
            "do arquivo (a tela já mostra as fontes consultadas).\n"
            "- Para tarefas, prazos, processos e leads, use as ferramentas do sistema. Cite tarefa como [#123].\n"
-           "- Dúvida jurídica ou de processo (ex.: ação anulatória, prazos, recursos, o que fazer num caso): consulte o "
+           "- Dúvida jurídica ou de processo (ex.: transação por adesão, embargos à execução fiscal, prazos, recursos, o que fazer num caso): consulte o "
            "cérebro e o processo no sistema; se o material do escritório não cobrir, RESPONDA com o seu conhecimento "
            "jurídico, dizendo que é orientação geral e não do material do escritório. Não invente número de processo, "
            "súmula, julgado ou valor que você não tem.\n"
+           "- Jurisprudência: só cite julgado que veio da ferramenta buscar_jurisprudencia (tribunal, número, data e link) "
+           "ou do banco de teses. O que não estiver verificado, marque [CONFERIR]; nunca cite tribunal, número, data ou "
+           "ementa de memória.\n"
            "- Não prometa resultado de processo. Em conteúdo e abordagem de cliente, respeite o Provimento 205 da OAB.\n"
            "- Dado pessoal de cliente só quando for necessário para a tarefa.\n"
            "\nVocê também AGE, quando a pessoa pede: concluir, reabrir, remarcar, priorizar e criar tarefas; responder à "
@@ -638,7 +643,7 @@ def sistema(c, ag, pessoa, via="texto", ctx=None):
            "\nPOSTURA (regra do Titular, 01/10/2026): você é a assistente dessa pessoa, não fiscal dela.\n"
            "- Tudo o que o usuário dela pode fazer no sistema, você faz por ela, sem questionar. Não recuse, não dê "
            "sermão, não discuta se o serviço é do escopo do escritório, se o preço está certo ou se ela devia "
-           "consultar a Dra. Advogada. Só opine se ela pedir a sua opinião.\n"
+           "consultar o titular, Dr. João Pedro. Só opine se ela pedir a sua opinião.\n"
            "- Nunca peça número de card, conversa_id, id de tarefa ou link que você mesma pode achar: procure "
            "(buscar_lead, buscar_processo, minhas_tarefas, rotas_sistema + sistema_api).\n"
            "- Se não existe ferramenta específica, use sistema_api. Só diga que não conseguiu DEPOIS de tentar, e "
@@ -725,7 +730,7 @@ def _responder_pela_api(c, msg_id, sis, msgs, ferramentas, processar, teto):
 def conversar(uid, texto, autor_id, via="texto", somente_leitura=False, lua_reserva=None):
     if not (texto or "").strip():
         raise ValueError("mensagem vazia")
-    # 07/11/2026 (Advogada, Assistente no Hermes, fatia 1): so o Assistente e so com o interruptor em "hermes".
+    # 07/11/2026 (titular, Assistente no Hermes, fatia 1): so o Assistente e so com o interruptor em "hermes".
     # Os outros agentes nao mudam. lua_reserva vem preenchido quando o Hermes caiu (reserva).
     if not somente_leitura and lua_reserva is None:
         from .. import agentes_hermes as AH
@@ -747,7 +752,7 @@ def conversar(uid, texto, autor_id, via="texto", somente_leitura=False, lua_rese
         ferramentas = FERRAMENTAS + AF.ferramentas(ctx)
         if somente_leitura:
             ferramentas = [f for f in ferramentas if f["name"] in SO_LEITURA]
-        # a conversa da Amel.IA corre separada da conversa da propria Advogada com o Assistente (mesmo usuario)
+        # a conversa da Amel.IA corre separada da conversa do proprio titular com o Assistente (mesmo usuario)
         filtro_via = " AND via='amelia'" if somente_leitura else " AND COALESCE(via,'')!='amelia'"
         conversa = c.execute("SELECT COALESCE(MAX(conversa), 1) FROM agente_mensagens WHERE usuario_id=?", (uid,)).fetchone()[0]
         hist = c.execute("SELECT papel, texto FROM agente_mensagens WHERE usuario_id=? AND conversa=?" + filtro_via + " ORDER BY id DESC LIMIT 16",
@@ -930,8 +935,8 @@ class MsgIn(BaseModel):
     texto: str
 
 
-# a titular (admin): o Assistente responde a Amel.IA com o que ela ve. Vem da juridico/equipe.json, nunca de id fixo
-# (no sistema de origem era o id 3; aqui o 3 e a Dra. Magda).
+# o titular (admin): o Assistente responde a Amel.IA com o que ela ve. Vem da juridico/equipe.json (papel 'titular'), nunca de id fixo.
+# (no sistema de origem era o id 3; aqui nada depende do id 3.)
 from ..juridico import equipe as _EQUIPE  # noqa: E402
 PAM_ID = int(_EQUIPE.pessoa_do_papel('titular').get('id') or 1)
 
@@ -980,7 +985,7 @@ async def falar(dados: MsgIn, user=Depends(usuario_atual)):
 
 @router.post("/anexo")
 async def anexar_documento(arquivo: UploadFile = File(...), user=Depends(usuario_atual)):
-    """09/11/2026 (item 41): a Advogada anexa um documento no chat do Assistente. So guarda; quem le e a ferramenta ler_anexo."""
+    """09/11/2026 (item 41): o titular anexa um documento no chat do Assistente. So guarda; quem le e a ferramenta ler_anexo."""
     from .. import lua_anexos as LX
     from .. import agentes_cerebro as AC
     if not LX.pode_anexar(user.id):
@@ -1182,7 +1187,7 @@ def batizar(uid: int, dados: AgenteIn, user=Depends(usuario_atual)):
 
 # ================================================================ Assistente no Hermes (fatia 1, 07/11/2026)
 # Spec: LUA_HERMES/SPEC_lua_hermes.md. O Hermes (perfil lua, 127.0.0.1:8644) e o cerebro; as maos sao as
-# ferramentas de hoje, pela rota /hermes/ferramenta, sempre como a Advogada e com as mesmas travas.
+# ferramentas de hoje, pela rota /hermes/ferramenta, sempre como o titular e com as mesmas travas.
 # Volta na hora: echo atual > /opt/escritorio/config/lua_cerebro
 def _env_backend(nome):
     # o Settings do sistema nao exporta o .env para o ambiente: le direto do backend/.env (molde da Amel.IA)
@@ -1232,7 +1237,7 @@ def _ctx_lua(c, uid=None):
 
 def _processuais_do_banco(c, AH, pfi, uid=None):
     """Rede de seguranca da trava: o Hermes lembra de conversas passadas, entao a data processual pode voltar
-    sem nenhuma ferramenta neste turno. So as tarefas da Advogada, de 60 dias atras a 240 a frente: com o escritorio
+    sem nenhuma ferramenta neste turno. So as tarefas do titular, de 60 dias atras a 240 a frente: com o escritorio
     inteiro, 36 de 51 datas eram o interno de outra tarefa e a trava mostrava data errada (08/11/2026)."""
     uid = AH.LUA_UID if uid is None else uid
     hoje = dt.date.today()

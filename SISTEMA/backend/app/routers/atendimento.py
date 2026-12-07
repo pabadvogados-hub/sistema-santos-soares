@@ -61,10 +61,10 @@ PIPELINES_PADRAO = [(funis.NOME[pid], funis.COLUNAS[pid]) for pid in funis.ORDEM
 
 # Etapa de destino quando o cliente termina de mandar os documentos
 PIPE_PRODUCAO = funis.PIPE_PRODUCAO
-ETAPA_PRODUCAO_INICIAL = 'Producao da Inicial'
-# Quando a IA encaminha, o card vai para o quadro da AREA, coluna 'Aguardando a Dra.' (ver coluna_lead.py)
+ETAPA_PRODUCAO_INICIAL = 'Produção do Requerimento'
+# Quando a IA encaminha, o card vai para o quadro da AREA, coluna 'Qualificado' (ver coluna_lead.py)
 PIPE_LEADS = funis.PIPE_LEADS
-# Quando o card cai em "Contrato / Assinatura" (contrato fechado), dispara sozinho
+# Quando o card cai em "Fechou! Contrato enviado" (contrato fechado), dispara sozinho
 # o fluxo que pede os documentos do cliente.
 ETAPA_CONTRATO = funis.CONTRATO
 FLUXO_CONTRATACAO = 'contratacao'
@@ -198,20 +198,20 @@ async def _mover_automatico(db, conv, para_pid, para_etapa, quem, origem, nota=N
 
 
 async def _mover_para_producao(db, conv):
-    """Move a conversa pra fila 'Producao da Inicial' (pipeline Produção).
+    """Move a conversa pra fila 'Produção do Requerimento' (pipeline Produção).
     Idempotente: se ja esta la, nao faz nada nem duplica a nota."""
     pipe = (await db.execute(select(Pipeline).where(Pipeline.nome == PIPE_PRODUCAO))).scalar_one_or_none()
     if not pipe:
         return
     await _mover_automatico(
         db, conv, pipe.id, ETAPA_PRODUCAO_INICIAL, 'auto:documentos', 'esteira:producao',
-        nota='[PRODUCAO] Cliente enviou documentos — movido para "Producao da Inicial". '
+        nota='[PRODUCAO] Cliente enviou documentos — movido para "Produção do Requerimento". '
              'Confira os documentos recebidos na conversa e siga para a producao da peca.')
 
 
 async def _mover_para_area(db, conv, area, pronto=False):
-    """O robo identificou a area -> card vai para o quadro da area ("Em Triagem"); terminou a
-    triagem -> "Aguardando a Dra.". Idempotente. So mexe em card que esta na Triagem ou no
+    """O robo identificou a area -> card vai para o quadro da area ("Em qualificação"); terminou a
+    triagem -> "Qualificado". Idempotente. So mexe em card que esta na Triagem ou no
     proprio quadro da area (nunca puxa card que ja avancou para Contratacao/Producao/Clientes)."""
     dest = coluna_lead.destino(area, pronto)
     if not dest:
@@ -229,7 +229,7 @@ async def _mover_para_area(db, conv, area, pronto=False):
 
 
 async def _mover_lead_qualificado(db, conv, historico=None):
-    """Compatibilidade: encaminhado -> "Aguardando a Dra." no quadro da area detectada."""
+    """Compatibilidade: encaminhado -> "Qualificado" no quadro da area detectada."""
     area = AREAS.area_da_tag(conv.tag) or AREAS.detectar_area_historico(historico or [])
     await _mover_para_area(db, conv, area, pronto=True)
 
@@ -545,7 +545,7 @@ async def _processar_webhook(numero_id: int, request: Request, bg: BackgroundTas
         fl.concluido_em = datetime.utcnow()
 
     # PRODUCAO: cliente estava no fluxo de DOCUMENTOS e mandou um documento/foto
-    # -> move o card pra "Producao da Inicial" pra entrar na esteira de producao.
+    # -> move o card pra "Produção do Requerimento" pra entrar na esteira de producao.
     if tinha_fluxo_docs and dados['tipo'] in ('imagem', 'doc'):
         await _mover_para_producao(db, conv)
 
@@ -882,7 +882,7 @@ async def _aplicar_decisao(db, conv, numero, agente, hist, decisao, dados_calc=N
     conv.atualizado_em = datetime.utcnow()
     await db.commit()
 
-    # 3) ENCAMINHOU -> "Aguardando a Dra." + resumo de triagem (nota interna, uma vez so)
+    # 3) ENCAMINHOU -> "Qualificado" + resumo de triagem (nota interna, uma vez so)
     try:
         if decisao.get('pronto'):
             msgs = (await db.execute(select(Mensagem).where(Mensagem.conversa_id == conversa_id,
@@ -1387,7 +1387,7 @@ FLUXOS = {
     },
     'contratacao': {
         'nome': 'Contratacao — dados para o contrato',
-        'descricao': 'Dispara sozinho quando o card cai em "Contrato / Assinatura": pede documento '
+        'descricao': 'Dispara sozinho quando o card cai em "Fechou! Contrato enviado": pede documento '
                      'pessoal e comprovante de residencia (ou o endereco escrito) para preparar o contrato.',
         'passos': [
             {'ordem': 1, 'apos_horas': 0, 'texto': (
@@ -2721,7 +2721,7 @@ class ConsultaReq(BaseModel):
     observacao: str = ''
     enviar: bool = True              # manda a confirmacao ao cliente agora
     # POP comercial: 'inicial' (atendimento gratuito) | 'especialista' (reuniao paga com a especialista).
-    # Vazio = pela coluna do card: em "Aguardando Pagamento" ou "Reuniao com Especialista" e a reuniao paga.
+    # Vazio = pela coluna do card: em "Parecer vendido" ou "Parecer em elaboração" e a reuniao paga.
     tipo: str = ''
     especialista: str = ''           # vazio = Responsavel do card (reuniao paga) ou a equipe (atendimento inicial)
 
@@ -2729,8 +2729,8 @@ class ConsultaReq(BaseModel):
 @router.post('/conversas/{conversa_id}/consulta')
 async def marcar_consulta(conversa_id: int, req: ConsultaReq, user: Usuario = Depends(usuario_atual),
                           db: AsyncSession = Depends(get_db)):
-    """Registra a consulta, manda a CONFIRMACAO e move o card para 'Consulta Agendada' (atendimento inicial)
-    ou 'Reuniao com Especialista' (reuniao paga), so se for AVANCO no funil: nunca devolve card que ja pagou.
+    """Registra a consulta, manda a CONFIRMACAO e move o card para 'R1 agendada' (atendimento inicial)
+    ou 'Parecer em elaboração' (reuniao paga), so se for AVANCO no funil: nunca devolve card que ja pagou.
     A confirmacao e os lembretes citam a especialista da consulta/do card, nao sempre a titular.
     Nao cobra nada: a cobranca da consulta e manual, pela equipe.
     Os lembretes da vespera e do dia saem pelo lembretes_compromisso.py (cron)."""

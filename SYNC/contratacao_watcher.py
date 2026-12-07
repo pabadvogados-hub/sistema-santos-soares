@@ -109,7 +109,7 @@ import escritorio_config as CFG  # noqa: E402
 VENDEDORAS = {e: v[1] for e, v in CFG.vendedores().items()}   # VENDEDORES_EMAILS no .env
 # Coluna de perda, no fim do mesmo quadro: e ali que a Advogada le quantos leads o
 # fluxo perde do "fechou" ate o contrato assinado.
-ETAPA_PERDIDO = "Perdido"
+ETAPA_PERDIDO = "Perdidos"
 FALTA_CURTO = {"cnh": "CNH", "comprovante_residencia": "comprovante de residência"}
 LEMBRETE_HORAS = 3          # (historico) lembrete de 3 em 3h - substituido em 27/08
 LEMBRETE_POR_DIA = 1        # 1 UNICA mensagem por dia pedindo os documentos (Advogada, 27/08)

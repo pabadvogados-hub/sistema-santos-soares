@@ -83,7 +83,7 @@ def sugerir_resposta(c, usar_ia):
         return sugestao_padrao(c)
     esc = C.escritorio() or 'o escritório'
     prompt = (
-        'Você escreve mensagens de WhatsApp para %s, escritório de advocacia em São Paulo que atende %s. '
+        'Você escreve mensagens de WhatsApp para %s, escritório de advocacia tributária em Porto Alegre/RS que atende empresas. '
         'Escreva a próxima mensagem que o escritório deve mandar para este lead, que acabou de responder.\n\n'
         'REGRAS OBRIGATÓRIAS:\n'
         '- objetivo único: combinar dia e horário do atendimento inicial gratuito com a equipe\n'

@@ -1,53 +1,53 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap");
 
 /* =====================================================================================
    Visual GABINETE (Santos & Soares) — editorial classico, escritorio tradicional.
    - Navegacao no TOPO: a barra lateral do sistema vira uma faixa horizontal (logo a esquerda,
      modulos em texto, o que nao cabe vai para "Mais"; no celular tudo vai para "Menu").
      Os itens continuam sendo os links originais (o JS so marca quais ficam escondidos).
-   - Inicio como pagina editorial: titulo em serifa, filetes dourados, modulos em sumario de colunas.
-   - Claro (marfim + bordo + dourado) e escuro (grafite avermelhado + bordo profundo + dourado).
+   - Inicio como pagina editorial: titulo em serifa, filetes cobres, modulos em sumario de colunas.
+   - Claro (marfim + petróleo + cobre) e escuro (verde-petróleo profundo + cobre).
    Tudo escopado em html[data-visual-tema="gabinete"]: nao afeta as outras variantes.
    Contraste de texto conferido (>= 4,5:1) nos comentarios dos tokens.
    ===================================================================================== */
 
 /* ------------------------------------------------------------------ tokens: CLARO */
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"][data-tema] {
-  --gb-papel: #FAF6F0;                 /* marfim */
-  --gb-papel-2: #F3ECE1;
-  --gb-papel-3: #ECE2D4;
-  --gb-sup: #FFFDF9;                   /* paineis */
-  --gb-sup-2: #F7F1E8;
+  --gb-papel: #faf6f1;                 /* marfim */
+  --gb-papel-2: #f6ece0;
+  --gb-papel-3: #f6ece0;
+  --gb-sup: #fbf9f5;                   /* paineis */
+  --gb-sup-2: #f7f3ec;
   --gb-campo: #FFFFFF;
-  --gb-tinta: #211C1D;                 /* grafite: 15,6:1 no marfim */
+  --gb-tinta: #0a2729;                 /* grafite: 15,6:1 no marfim */
   --gb-tinta-2: #6E5F5A;               /* 5,7:1 no marfim, 5,1:1 no papel-2 */
-  --gb-titulo: #0B3335;                /* bordo: 12,8:1 */
+  --gb-titulo: #0B3335;                /* petróleo: 12,8:1 */
   --gb-bordo: #0B3335;
   --gb-ouro: #C89763;                  /* so filetes e ornamentos (nao e texto) */
-  --gb-ouro-txt: #7A5730;              /* dourado escurecido p/ texto: 6:1 */
-  --gb-fio: color-mix(in srgb, #C89763 34%, #FAF6F0);
-  --gb-fio-forte: color-mix(in srgb, #C89763 62%, #FAF6F0);
+  --gb-ouro-txt: #7a4a1f;              /* cobre escurecido p/ texto: 6:1 */
+  --gb-fio: color-mix(in srgb, #C89763 34%, #faf6f1);
+  --gb-fio-forte: color-mix(in srgb, #C89763 62%, #faf6f1);
   --gb-banda: #0B3335;                 /* faixa de navegacao */
   --gb-banda-tinta: #FFFFFF;           /* 13,8:1 */
   --gb-banda-mud: #E3CBA8;             /* 8,8:1 */
   --gb-banda-fio: color-mix(in srgb, #E3CBA8 26%, transparent);
   --gb-acao: #0B3335;
-  --gb-acao-tinta: #FAF6F0;            /* 12,8:1 */
-  --gb-acao-hover: #45081A;
-  --gb-realce: color-mix(in srgb, #C89763 16%, #FFFDF9);
+  --gb-acao-tinta: #faf6f1;            /* 12,8:1 */
+  --gb-acao-hover: #0a2729;
+  --gb-realce: color-mix(in srgb, #C89763 16%, #fbf9f5);
   --gb-sombra: 0 1px 0 color-mix(in srgb, #0B3335 4%, transparent), 0 14px 34px -22px color-mix(in srgb, #0B3335 30%, transparent);
   --gb-logo: url("/logo-esc-escuro.svg");
   --gb-logo-banda: url("/logo-esc-branco.svg");
 
   --vv-fundo: var(--gb-papel);  --vv-fundo-2: var(--gb-papel);  --vv-fundo-3: var(--gb-papel-2);  --vv-fundo-4: var(--gb-papel-3);
-  --vv-sup-1: var(--gb-sup-2);  --vv-sup-1b: var(--gb-sup-2);  --vv-sup-2: var(--gb-sup);  --vv-sup-3: #F0E7DA;  --vv-sup-5: var(--gb-sup-2);
-  --vv-ativo: #F0E4D3;
+  --vv-sup-1: var(--gb-sup-2);  --vv-sup-1b: var(--gb-sup-2);  --vv-sup-2: var(--gb-sup);  --vv-sup-3: #f6ece0;  --vv-sup-5: var(--gb-sup-2);
+  --vv-ativo: #f6ece0;
   --vv-cart-a: var(--gb-sup);  --vv-cart-b: var(--gb-sup);  --vv-cart-c: var(--gb-sup);  --vv-cart-d: var(--gb-sup);
   --vv-borda: var(--gb-fio-forte);
   --vv-txt: var(--gb-tinta);  --vv-txt-forte: #120E0F;  --vv-txt-2: #2E2627;  --vv-txt-3: #45393A;
   --vv-txt-4: var(--gb-tinta-2);  --vv-txt-5: var(--gb-tinta-2);  --vv-txt-6: #8F7F77;
   --vv-side-mud: var(--gb-tinta-2);
-  --vv-azul: var(--gb-bordo);  --vv-azul-2: #74172A;  --vv-azul-3: var(--gb-ouro);  --vv-azul-4: #A88A69;
+  --vv-azul: var(--gb-bordo);  --vv-azul-2: #0f3335;  --vv-azul-3: var(--gb-ouro);  --vv-azul-4: #A88A69;
   --vv-sombra: #0B3335;
   color-scheme: light;
 }
@@ -60,21 +60,21 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
   --gb-sup: #201719;
   --gb-sup-2: #281D20;
   --gb-campo: #1B1315;
-  --gb-tinta: #F3EADF;                 /* 15,6:1 */
+  --gb-tinta: #f6ece0;                 /* 15,6:1 */
   --gb-tinta-2: #BFAA97;               /* 7,4:1 no papel, 6,9:1 no sup */
-  --gb-titulo: #F1E3D1;
-  --gb-bordo: #7E2236;
+  --gb-titulo: #f6ece0;
+  --gb-bordo: #0f3335;
   --gb-ouro: #C89763;
   --gb-ouro-txt: #E3CBA8;              /* 11,8:1 */
   --gb-fio: color-mix(in srgb, #C89763 20%, #181113);
   --gb-fio-forte: color-mix(in srgb, #C89763 40%, #181113);
-  --gb-banda: #2B0D15;                 /* bordo muito escuro */
+  --gb-banda: #061c1d;                 /* petróleo muito escuro */
   --gb-banda-tinta: #FFFFFF;
   --gb-banda-mud: #D8C3AE;             /* 10,5:1 */
   --gb-banda-fio: color-mix(in srgb, #C89763 24%, transparent);
   --gb-acao: #C89763;
-  --gb-acao-tinta: #211C1D;            /* 6,6:1 */
-  --gb-acao-hover: #D3AD82;
+  --gb-acao-tinta: #0a2729;            /* 6,6:1 */
+  --gb-acao-hover: #c89763;
   --gb-realce: color-mix(in srgb, #C89763 12%, #201719);
   --gb-sombra: 0 18px 40px -24px #000000;
   --gb-logo: url("/logo-esc-branco.svg");
@@ -85,10 +85,10 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
   --vv-ativo: #33242A;
   --vv-cart-a: var(--gb-sup-2);  --vv-cart-b: var(--gb-sup-2);  --vv-cart-c: var(--gb-sup-2);  --vv-cart-d: var(--gb-sup-2);
   --vv-borda: var(--gb-fio-forte);
-  --vv-txt: var(--gb-tinta);  --vv-txt-forte: #FFFFFF;  --vv-txt-2: #EADCCB;  --vv-txt-3: #DCCAB6;
+  --vv-txt: var(--gb-tinta);  --vv-txt-forte: #FFFFFF;  --vv-txt-2: #f6ece0;  --vv-txt-3: #e3cba8;
   --vv-txt-4: var(--gb-tinta-2);  --vv-txt-5: var(--gb-tinta-2);  --vv-txt-6: #8E7B6C;
   --vv-side-mud: var(--gb-tinta-2);
-  --vv-azul: var(--gb-ouro-txt);  --vv-azul-2: #EEDCC2;  --vv-azul-3: var(--gb-ouro);  --vv-azul-4: #9C7E5E;
+  --vv-azul: var(--gb-ouro-txt);  --vv-azul-2: #e3cba8;  --vv-azul-3: var(--gb-ouro);  --vv-azul-4: #9C7E5E;
   --vv-sombra: #000000;
   color-scheme: dark;
 }
@@ -96,8 +96,8 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
 /* ------------------------------------------------------------------ tokens comuns (os dois temas) */
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema] {
   --gb-larg: 1320px;
-  --gb-serif: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
-  --gb-sans: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
+  --gb-serif: "Merriweather", "Cormorant", Garamond, "Times New Roman", serif;
+  --gb-sans: "Montserrat", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
   --gb-lado: max(24px, calc((100% - var(--gb-larg)) / 2 + 32px));
   --gb-nav-h: 64px;
 
@@ -201,7 +201,7 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
 }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .ws > * { display: none !important; }
 
-/* itens de modulo: texto puro, sublinhado dourado no ativo */
+/* itens de modulo: texto puro, sublinhado cobre no ativo */
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .nav-item {
   order: 2; flex: 0 0 auto !important;
   display: flex !important; align-items: center !important; gap: 6px !important;
@@ -226,12 +226,12 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .nav-item:hover::after { transform: scaleX(.35); }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .nav-item.active { color: var(--gb-banda-tinta) !important; background: none !important; font-weight: 600 !important; }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .nav-item.active::after { transform: scaleX(1); }
-html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .nav-item .cnt { background: var(--gb-ouro) !important; color: #211C1D !important; }
+html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .nav-item .cnt { background: var(--gb-ouro) !important; color: #0a2729 !important; }
 /* "Aguardando aprovacao" fica curto na faixa (o texto inteiro continua no title) */
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .ry-nav-aprov .ry-nav-txt { font-size: 0 !important; }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .ry-nav-aprov .ry-nav-txt::after { content: "Aprovações"; font-size: 14px; }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .sidebar .ry-nav-aprov .ry-selo:not([hidden]) {
-  background: var(--gb-ouro) !important; color: #211C1D !important; border-radius: 2px !important;
+  background: var(--gb-ouro) !important; color: #0a2729 !important; border-radius: 2px !important;
   font-size: 11px !important; font-weight: 700 !important; padding: 1px 5px !important; min-width: 0 !important; margin-left: 2px;
 }
 
@@ -335,7 +335,7 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
   background: none; border: 1px solid var(--gb-fio-forte); color: var(--gb-tinta); font: 600 13.5px/1 var(--gb-sans);
 }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] #gab-menu .gab-pe button:hover { border-color: var(--gb-ouro); color: var(--gb-titulo); }
-html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] #gab-cortina { position: fixed; inset: var(--gb-nav-h) 0 0 0; z-index: 69; background: color-mix(in srgb, #211C1D 22%, transparent); }
+html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] #gab-cortina { position: fixed; inset: var(--gb-nav-h) 0 0 0; z-index: 69; background: color-mix(in srgb, #0a2729 22%, transparent); }
 
 /* ===================================================================================
    CABECALHO DA PAGINA (topbar): titulo editorial + ferramentas
@@ -406,7 +406,7 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
   border-radius: 2px !important; font-family: var(--gb-sans) !important; font-weight: 700 !important; font-size: 10px !important;
   background: var(--gb-bordo) !important; color: #FFFFFF !important; box-shadow: 0 0 0 2px var(--gb-papel) !important;
 }
-html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="escuro"] .esc-topo .pt-al b { background: var(--gb-ouro) !important; color: #211C1D !important; }
+html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="escuro"] .esc-topo .pt-al b { background: var(--gb-ouro) !important; color: #0a2729 !important; }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .esc-topo .pt-al b.zero { opacity: 0 !important; }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .esc-topo .pt-tema {
   background: none !important; border: 1px solid var(--gb-fio-forte) !important; border-radius: 2px !important;
@@ -658,7 +658,7 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .login-hero .c-caption h1 {
   font-family: var(--gb-serif) !important; font-size: 46px !important; line-height: 1.06 !important; font-weight: 500 !important;
   font-size-adjust: none !important;
-  color: #FAF6F0 !important; -webkit-text-fill-color: #FAF6F0 !important; background: none !important; text-shadow: none !important;
+  color: #faf6f1 !important; -webkit-text-fill-color: #faf6f1 !important; background: none !important; text-shadow: none !important;
 }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .login-hero .c-caption p { font-family: var(--gb-sans) !important; color: #E3CBA8 !important; font-size: 16px !important; line-height: 1.6 !important; }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .login-hero .c-caption::before {
@@ -701,7 +701,7 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] span[style*="background: rgba(59, 130, 246, 0.13)"][style*="width: 34px"] {
   border-radius: 2px !important; box-shadow: inset 0 0 0 1px var(--gb-fio-forte) !important; color: var(--gb-ouro-txt) !important;
 }
-/* botoes do sistema com fundo de destaque e tinta branca: no escuro o destaque e dourado claro, entao a tinta vira grafite */
+/* botoes do sistema com fundo de destaque e tinta branca: no escuro o destaque e cobre claro, entao a tinta vira grafite */
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] [style*="background: var(--esc-azul)"][style*="color: rgb(255, 255, 255)"],
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] [style*="background: var(--gold)"][style*="color: rgb(255, 255, 255)"],
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .slfa-seg button.on, html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .slfa-modo button.on, html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .slfa-cal-grid button.ponta, html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] .slfa-salvar {
@@ -721,9 +721,9 @@ html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-vis
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(252, 165, 165)"], html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(248, 113, 113)"],
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(224, 112, 95)"] { color: var(--vv-vermelho) !important; }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(74, 222, 128)"], html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(52, 211, 153)"] { color: var(--vv-verde) !important; }
-html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(251, 191, 36)"], html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(246, 183, 60)"] { color: var(--vv-ambar) !important; }
-/* escuro: botoes de acao do financeiro tem fundo claro (verde/salmao/dourado); tinta grafite */
-html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="escuro"] .slfa-acoes button { color: #211C1D !important; }
+html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(200, 151, 99)"], html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="claro"] [style*="color: rgb(200, 151, 99)"] { color: var(--vv-ambar) !important; }
+/* escuro: botoes de acao do financeiro tem fundo claro (verde/salmao/cobre); tinta grafite */
+html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-tema="escuro"] .slfa-acoes button { color: #0a2729 !important; }
 /* CRM: o nome da tela ja esta no cabecalho */
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual][data-gab-rota="crm"] .content div[style^="font-weight: 700; font-size: 18px"] { display: none !important; }
 html[data-visual-tema="gabinete"][data-visual-tema][data-visual="novo"][data-visual] #esc-visual-novo-selo {

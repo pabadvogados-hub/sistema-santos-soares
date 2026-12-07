@@ -1,18 +1,16 @@
-"""Cria nas QUADROS DAS AREAS de um banco que ja subiu as colunas novas do funil comercial (POP da
-Santos & Soares, 01/12/2026): "Aguardando Pagamento", "Reuniao com Especialista", "Perdido - Nao agendou"
-e "Perdido - Nao pagou a consulta" (lista completa em app/whatsapp/funis.py > COLUNAS).
+"""Acrescenta no banco as colunas que faltam no funil comercial (app/whatsapp/funis.py > COLUNAS).
 
 Por que existe: o seed_pipelines() e ADITIVO por quadro (so cria quadro que nao existe), entao um banco
-que ja tem os quadros 40 a 44 nao ganha coluna nova sozinho. E coluna criada so pela tela fica fora da
+que ja tem o quadro do funil nao ganha coluna nova sozinha. E coluna criada so pela tela fica fora da
 ordem que o robo respeita (funis.COLUNAS).
 
 Idempotente e conservador:
   - so INSERE coluna que falta (comparacao pelo nome exato); nao apaga, nao renomeia, nao move card;
-  - a coluna nova entra logo depois da coluna anterior dela no funis.py que ja existe no quadro
-    (ex.: "Aguardando Pagamento" depois de "Consulta Agendada"); colunas criadas pela equipe mantem a
-    posicao relativa. So o campo `ordem` e renumerado, e so onde muda;
+  - a coluna nova entra logo depois da coluna anterior dela no funis.py que ja existe no quadro;
+    colunas criadas pela equipe mantem a posicao relativa. So o campo `ordem` e renumerado, e so onde muda;
   - quadro que ainda nao existe e pulado (o seed cria inteiro quando o backend subir);
-  - Empresas (30) nao tem funil de consulta: fica de fora.
+  - nomes ANTIGOS da base (ex.: "Consulta Agendada", "Perdido - Sem resposta", "Lead Desqualificado") nao
+    sao renomeados aqui: se existirem no banco, a equipe move os cards na mao para a coluna nova.
 
 Uso (na VPS, de preferencia fora do horario; nao precisa parar o servico):
     python migrar_colunas_funil.py --simular            # mostra o que faria, nao grava
@@ -61,15 +59,19 @@ def plano_do_quadro(existentes, desejadas):
     return nova, faltando
 
 
+def quadros_do_funil(funis):
+    """Quadros que este escritorio usa (todos com COLUNAS definidas)."""
+    return [pid for pid in funis.COLUNAS]
+
+
 def migrar(con, funis, simular=True, log=print):
-    """Aplica (ou simula) em todos os quadros das areas. Devolve {pid: [colunas criadas]}."""
+    """Aplica (ou simula) em todos os quadros do funil. Devolve {pid: [colunas criadas]}."""
     criadas = {}
     tem_tabela = con.execute("select 1 from sqlite_master where type='table' and name='wa_stages'").fetchone()
     if not tem_tabela:
         log('wa_stages nao existe neste banco (sistema novo): nada a fazer, o seed cria tudo.')
         return criadas
-    quadros = [pid for pid in funis.QUADROS_AREA if pid != funis.EMPRESAS]
-    for pid in quadros:
+    for pid in quadros_do_funil(funis):
         if not con.execute('select 1 from wa_pipelines where id=?', (pid,)).fetchone():
             log('quadro %s (%s): nao existe, pulado (o seed cria inteiro)' % (pid, funis.NOME.get(pid, '?')))
             continue
@@ -103,42 +105,36 @@ def migrar(con, funis, simular=True, log=print):
 def _bateria():
     """Autoteste sem banco real: plano de insercao e idempotencia num sqlite em memoria."""
     f = _funis()
-    pid = f.FAMILIA
-    antigas = [c for c in f.COLUNAS[pid] if c not in (f.AGUARDANDO_PAGAMENTO, f.REUNIAO_ESPECIALISTA,
-                                                     f.PERDIDO_NAO_AGENDOU, f.PERDIDO_NAO_PAGOU)]
-    # coluna da equipe no meio e uma das novas criada a mao fora do lugar: as duas ficam onde estao
-    existentes = antigas[:4] + ['Coluna da equipe'] + antigas[4:] + [f.AGUARDANDO_PAGAMENTO]
-    nova, faltando = plano_do_quadro(existentes, f.COLUNAS[pid])
-    assert faltando == [f.REUNIAO_ESPECIALISTA, f.PERDIDO_NAO_AGENDOU, f.PERDIDO_NAO_PAGOU], faltando
-    assert nova.index('Coluna da equipe') == nova.index(f.CONSULTA) + 1, nova
-    assert nova.index(f.PERDIDO_NAO_AGENDOU) == nova.index(f.PERDIDO_SEM_RESPOSTA) + 1, nova
-    assert nova.index(f.PERDIDO_NAO_PAGOU) == nova.index(f.PERDIDO_NAO_AGENDOU) + 1, nova
-    # a criada a mao fica onde a equipe pos; a que falta segue logo depois dela
-    assert nova.index(f.REUNIAO_ESPECIALISTA) == nova.index(f.AGUARDANDO_PAGAMENTO) + 1, nova
-    assert plano_do_quadro(f.COLUNAS[pid], f.COLUNAS[pid]) == (f.COLUNAS[pid], [])
+    pid = f.TRIAGEM
+    desejadas = f.COLUNAS[pid]
+    # banco herdado: sem as colunas do meio do funil (as novas); a equipe criou uma coluna no meio
+    faltantes_base = [f.R1_FEITA, f.R2_AGENDADA, f.PROPOSTA]
+    antigas = [c for c in desejadas if c not in faltantes_base]
+    existentes = antigas[:3] + ['Coluna da equipe'] + antigas[3:]
+    nova, faltando = plano_do_quadro(existentes, desejadas)
+    assert faltando == faltantes_base, faltando
+    assert nova.index('Coluna da equipe') == 3, nova
+    assert nova.index(f.R1_FEITA) == nova.index(f.CONSULTA) + 1, nova
+    assert nova.index(f.R2_AGENDADA) == nova.index(f.PARECER_EM_ELABORACAO) + 1, nova
+    assert nova.index(f.PROPOSTA) == nova.index(f.R2_AGENDADA) + 1, nova
+    assert plano_do_quadro(desejadas, desejadas) == (desejadas, [])
 
     con = sqlite3.connect(':memory:')
     con.execute('create table wa_pipelines (id integer primary key, nome text)')
     con.execute('create table wa_stages (id integer primary key, pipeline_id integer, nome varchar(80), '
                 'cor varchar(20), ordem integer, descricao text not null)')
-    velho = [c for c in f._FUNIL_AREA if c not in (f.AGUARDANDO_PAGAMENTO, f.REUNIAO_ESPECIALISTA,
-                                                   f.PERDIDO_NAO_AGENDOU, f.PERDIDO_NAO_PAGOU)]
-    for q in (f.FAMILIA, f.TRABALHISTA):            # so dois quadros existem; os outros sao pulados
-        con.execute('insert into wa_pipelines values (?,?)', (q, f.NOME[q]))
-        for i, nome in enumerate(velho):
-            con.execute('insert into wa_stages (pipeline_id, nome, cor, ordem, descricao) values (?,?,?,?,?)',
-                        (q, nome, '#64748b', i, ''))
+    con.execute('insert into wa_pipelines values (?,?)', (pid, f.NOME[pid]))
+    for i, nome in enumerate(antigas):
+        con.execute('insert into wa_stages (pipeline_id, nome, cor, ordem, descricao) values (?,?,?,?,?)',
+                    (pid, nome, '#64748b', i, ''))
     mudo = lambda *_: None
-    assert migrar(con, f, simular=True, log=mudo)[f.TRABALHISTA]
-    assert con.execute('select count(*) from wa_stages where pipeline_id=?', (f.TRABALHISTA,)).fetchone()[0] == len(velho)
+    assert migrar(con, f, simular=True, log=mudo)[pid] == faltantes_base
+    assert con.execute('select count(*) from wa_stages where pipeline_id=?', (pid,)).fetchone()[0] == len(antigas)
     feitas = migrar(con, f, simular=False, log=mudo)
-    assert set(feitas) == {f.FAMILIA, f.TRABALHISTA}, feitas
-    ordem = [r[0] for r in con.execute('select nome from wa_stages where pipeline_id=? order by ordem',
-                                       (f.TRABALHISTA,))]
-    assert ordem == f.COLUNAS[f.TRABALHISTA], ordem
-    fam = [r[0] for r in con.execute('select nome from wa_stages where pipeline_id=? order by ordem', (f.FAMILIA,))]
-    assert [c for c in fam if c in f.COLUNAS[f.FAMILIA]] == [c for c in f.COLUNAS[f.FAMILIA] if c in fam]
-    assert migrar(con, f, simular=False, log=mudo) == {f.FAMILIA: [], f.TRABALHISTA: []}   # idempotente
+    assert feitas[pid] == faltantes_base, feitas
+    ordem = [r[0] for r in con.execute('select nome from wa_stages where pipeline_id=? order by ordem', (pid,))]
+    assert [c for c in ordem if c in desejadas] == desejadas, ordem
+    assert migrar(con, f, simular=False, log=mudo)[pid] == []   # idempotente
     print('migrar_colunas_funil: bateria OK')
 
 

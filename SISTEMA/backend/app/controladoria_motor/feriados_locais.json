@@ -20,6 +20,74 @@
  "FERIAS_EQUIPE": [],
  "_doc_tribunais": "TRIBUNAIS: calendario forense por tribunal, SO com fonte oficial conferida. 'lei_fixos' (MM-DD), 'lei_faixas' ([MM-DD, MM-DD, nome]) e 'lei_pascoa' (dias em relacao ao Domingo de Pascoa) valem TODO ano; 'anos' -> {AAAA: {fonte, datas: {AAAA-MM-DD: descricao}}} vale so naquele ano (ato anual do tribunal); 'comarcas' -> {comarca: {fonte, anos: {...}}}. Ano sem calendario carregado = so feriado nacional + suspensao 20/12-20/01, e o prazo sai com AVISO para conferir. Na duvida NAO cadastre: feriado falso empurra o vencimento para frente. Conferido em 25/11/2026. TJSP/TRT2/TRF3 (escritorio em Sao Paulo/SP) conferidos em 01/12/2026; '_aviso' em cada tribunal lista o que ficou de fora de proposito.",
  "TRIBUNAIS": {
+  "TJRS": {
+   "fonte": "PENDENTE (nao conferido): calendario anual do TJRS. A AASP lista o Ato n 05/2025 - Orgao Especial como o ato de feriados do TJRS, mas o texto nao foi localizado; nenhuma data foi cadastrada.",
+   "_aviso": "Ainda NAO cadastrado: feriado estadual RS 20/09 (Revolucao Farroupilha) e municipal de Porto Alegre 02/02 (Nossa Senhora dos Navegantes; base municipal a conferir) e ato anual do TJRS para 2026 e 2027. Enquanto isso o motor conta so nacional + suspensao 20/12-20/01 e emite AVISO em cada prazo. Cadastrar em 'anos' (AAAA) com o numero e a data do ato e a URL do DJe-RS, e so depois de conferido.",
+   "lei_fixos": {},
+   "lei_faixas": [],
+   "lei_pascoa": {},
+   "anos": {},
+   "comarcas": {}
+  },
+  "TRF4": {
+   "fonte": "PENDENTE (nao conferido): calendario de expediente da Justica Federal do RS (JFRS) e do TRF4 para 2026 e 2027. Nao localizado portaria de 2026 ou 2027; a AASP cita a Portaria TRF4 1064/2022, que nao e do ano.",
+   "_aviso": "Ainda NAO cadastrado: feriados e dias sem expediente da JFRS/TRF4 de 2026 e 2027 (incluindo Navegantes 02/02 em Porto Alegre, se o ato da JF o adotar). Quando cadastrar: ato, data e URL do DJe/TRF4 em 'anos'. Ramo federal/JEF usa este bloco (ver prazos_tribunal.ramo). O estado do TRF4 (RS, SC ou PR) depende da secao judiciaria do processo e nao e inferido pelo tribunal.",
+   "lei_fixos": {},
+   "lei_faixas": [],
+   "lei_pascoa": {},
+   "anos": {},
+   "comarcas": {}
+  },
+  "TRT4": {
+   "fonte": "2027: Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534) (conferido em 07/12/2026). 2026: PENDENTE (Portaria Corregedoria TRT4 8/2025, nao lida).",
+   "_aviso": "Cadastrado so 2027 (feriados nacionais e estaduais). PENDENTE: 2026 inteiro e os feriados MUNICIPAIS (ex.: Navegantes 02/02 em Porto Alegre, Corpus Christi), que a Portaria 13/2026 remete a ato posterior.",
+   "lei_fixos": {},
+   "lei_faixas": [],
+   "lei_pascoa": {},
+   "anos": {
+    "2027": {
+     "fonte": "Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534). Lido do PDF oficial em 07/12/2026. Nota do anexo: prazos suspensos de 07 a 20/01 (CPC 220; RA TRT4 38/2022).",
+     "datas": {
+      "2027-01-01": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-01-02": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-01-03": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-01-04": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-01-05": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-01-06": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-02-08": "Carnaval (Lei 5.010/66, art. 62, III) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-02-09": "Carnaval (Lei 5.010/66, art. 62, III) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-03-24": "Semana Santa (Lei 5.010/66, art. 62, II) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-03-25": "Semana Santa (Lei 5.010/66, art. 62, II) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-03-26": "Semana Santa (Lei 5.010/66, art. 62, II) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-04-21": "Tiradentes (Lei 662/49) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-05-01": "Dia do Trabalho (Lei 662/49) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-08-11": "Dia do magistrado e do advogado (Lei 5.010/66, art. 62, IV) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-09-07": "Independencia do Brasil (Lei 662/49) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-09-20": "Revolucao Farroupilha (Lei 9.093/95, art. 1, II; Dec. Est. RS 36.180/95) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-10-12": "Nossa Senhora Aparecida (Lei 6.802/80) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-10-28": "Dia do servidor publico (Lei 8.112/90) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-11-01": "Dia de Todos os Santos (Lei 5.010/66, art. 62, IV) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-11-02": "Finados (Lei 5.010/66, art. 62, IV; Lei 662/49) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-11-15": "Proclamacao da Republica (Lei 662/49) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-11-20": "Zumbi e Consciencia Negra (Lei 14.759/2023) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-08": "Dia da Justica (Lei 5.010/66, art. 62, IV) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-20": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-21": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-22": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-23": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-24": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-25": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-26": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-27": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-28": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-29": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-30": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)",
+      "2027-12-31": "Recesso forense (Lei 5.010/66, art. 62, I) - Portaria Corregedoria TRT4 13/2026 (republicada), Anexo Unico - calendario 2027 (trt4.jus.br/portais/documento-ato/1066534)"
+     }
+    }
+   },
+   "comarcas": {}
+  },
   "TJMG": {
    "fonte": "Portaria Conjunta TJMG/CGJ 1.798/PR/2026, alterada pelas PCs 1.814, 1.828 e 1.860/2026 (www8.tjmg.jus.br/institucional/at/pdf/pc17982026.pdf)",
    "lei_fixos": {},

@@ -1,53 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Onde o robô de atendimento larga o card do lead.
+"""Onde o robô de atendimento larga o card do lead (funil comercial tributário, quadro TRIAGEM).
 
-  - área identificada, triagem em andamento  -> quadro da área, coluna "Em Triagem";
-  - triagem terminada (robô encaminhou)      -> quadro da área, coluna "Aguardando a Dra."
-                                                (na Santos & Soares: qualificado, a SDR envia a agenda);
-  - área não identificada                    -> fica na Triagem para gente olhar.
+  - lead novo, robô ainda conversando            -> "Em qualificação";
+  - triagem terminada (robô encaminhou)          -> "Qualificado" (a SDR/sócio marca a R1);
+  - assunto fora do perfil ou sem CNPJ           -> "Desqualificado" (feito pela equipe).
 
-Depois disso quem move é a equipe (POP comercial): Consulta Agendada -> Aguardando Pagamento ->
-Reunião com Especialista -> Documentos / Contrato -> Ganho. O robô nunca move para trás
-(`so_avanca`) e nunca cobra pagamento: a cobrança da consulta é manual, pela equipe.
-
-`saiu_no_papo` continua aqui porque o painel comercial (routers/comercial_kpi.py) usa: diz se
-um TRABALHADOR contou que já saiu da empresa.
+Depois disso quem move é a equipe (POP comercial): Falta agendar R1 -> R1 agendada -> R1 feita ->
+Parecer vendido -> Parecer em elaboração -> R2 agendada -> Proposta -> Fechou! Contrato enviado ->
+Contrato assinado -> Em execução. O robô nunca move para trás (`so_avanca`) e nunca cobra pagamento:
+o valor do parecer e do contrato é combinado pela equipe, por escrito.
 """
-import re
-import unicodedata
-
 from . import funis
 
-QUENTE = funis.QUENTE
 QUALIFICADO = funis.AGUARDANDO_DRA
-
-NEGOU = re.compile(r'(nao sai|ainda nao sai|nunca sai)')
-SAIU = re.compile(r'(ja sai|sai de la|sai da empresa|sai dela|sai faz|sai tem|sai ha|sai em|sai no|sai na|'
-                  r'sai dia|sai mes|sai sim|sim,? sai|^sai[ .!]*$|^sai ja|'
-                  r'fui (demitido|demitida|mandado embora|mandada embora|dispensado|dispensada|desligado|desligada)|'
-                  r'me (mandaram embora|demitiram|dispensaram|desligaram)|pedi (demissao|as contas|pra sair|para sair)|'
-                  r'nao trabalho mais|nao (to|estou) mais (la|nela|na empresa|nessa empresa|com eles)|desempregad|'
-                  r'acabou (o contrato|meu contrato)|fechou a empresa|a empresa fechou)')
-FICOU = re.compile(r'(ainda (to|estou|trabalho|continuo|sigo)|continuo (la|na)|to la ainda|sigo na mesma|'
-                   r'mesma empresa ainda|ainda na empresa|ainda nela|ainda sim|nao sai|ainda nao sai)')
-
-
-def sa(s) -> str:
-    return ''.join(c for c in unicodedata.normalize('NFD', (s or '').lower())
-                   if unicodedata.category(c) != 'Mn')
-
-
-def saiu_no_papo(historico) -> bool:
-    """Alguma fala do cliente diz que ele já saiu da empresa."""
-    for m in (historico or []):
-        if (m.get('role') or '') != 'user':
-            continue
-        t = ' '.join(sa(m.get('content') or '').split())
-        if not t or NEGOU.search(t) or FICOU.search(t):
-            continue
-        if SAIU.search(t):
-            return True
-    return False
 
 
 def destino(area, pronto):
@@ -55,21 +20,19 @@ def destino(area, pronto):
     pid = funis.QUADRO_DA_AREA.get(area or '')
     if not pid:
         return None
-    if pid == funis.EMPRESAS:
-        return pid, (funis.AGUARDANDO_DRA if pronto else funis.CAIXA)
     return pid, (funis.AGUARDANDO_DRA if pronto else funis.EM_TRIAGEM)
 
 
 def coluna_da_consulta(tipo):
-    """Coluna para onde o botão "Marcar consulta" leva o card.
-    'inicial' = atendimento inicial gratuito (Consulta Agendada);
-    'especialista' = reunião paga com a especialista (Reunião com Especialista)."""
-    return funis.REUNIAO_ESPECIALISTA if (tipo or '') == 'especialista' else funis.CONSULTA
+    """Coluna para onde o botão "Marcar reunião" leva o card.
+    'inicial' = R1, diagnóstico gratuito (R1 agendada);
+    'especialista' = R2, reunião de proposta depois do parecer (R2 agendada)."""
+    return funis.R2_AGENDADA if (tipo or '') == 'especialista' else funis.CONSULTA
 
 
 def so_avanca(pid, etapa_atual, etapa_nova) -> bool:
     """True se mover de etapa_atual para etapa_nova é avanço no funil do quadro (ou se não dá para saber).
-    Usado pela automação para nunca devolver um card que já pagou para "Consulta Agendada"."""
+    Usado pela automação para nunca devolver um card que já avançou (ex.: R2 agendada não volta para R1)."""
     ordem = funis.COLUNAS.get(pid, [])
     if etapa_atual not in ordem or etapa_nova not in ordem:
         return True
@@ -77,8 +40,8 @@ def so_avanca(pid, etapa_atual, etapa_nova) -> bool:
 
 
 def e_perda(etapa) -> bool:
-    """Coluna de perda (Lead Desqualificado ou qualquer "Perdido...")."""
-    return (etapa or '') == funis.DESQUALIFICADO or (etapa or '').startswith('Perdido')
+    """Coluna de perda (Perdidos ou Desqualificado)."""
+    return (etapa or '') in (funis.DESQUALIFICADO, funis.PERDIDO)
 
 
 async def escolher(db, conv, historico=None):

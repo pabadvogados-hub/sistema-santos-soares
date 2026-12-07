@@ -1,8 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap");
 
 
 html[data-visual="novo"][data-visual] {
-  --os-display: "Barlow Condensed", "Space Grotesk", "Segoe UI", sans-serif;
+  --os-display: "Merriweather", "Space Grotesk", "Segoe UI", sans-serif;
   --chat-bg:
     radial-gradient(60% 50% at 100% 0%, rgba(116, 162, 240, .10), transparent 70%),
     radial-gradient(50% 40% at 0% 100%, rgba(70, 189, 180, .07), transparent 70%),
@@ -39,7 +39,7 @@ html[data-visual="novo"] .grid-mods > .mod-card:nth-child(1):not([data-mod]) {
 }
 html[data-visual="novo"] .mod-card[data-mod="crm"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(2):not([data-mod]) {
-  --k: #EAB354;
+  --k: #c89763;
   --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2307101F%22 stroke-opacity=%221%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%221%22/%3E%3Cline x1=%229%22 y1=%224%22 x2=%229%22 y2=%2220%22/%3E%3Cline x1=%2215%22 y1=%224%22 x2=%2215%22 y2=%2220%22/%3E%3C/svg%3E");
   --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23EAB354%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%221%22/%3E%3Cline x1=%229%22 y1=%224%22 x2=%229%22 y2=%2220%22/%3E%3Cline x1=%2215%22 y1=%224%22 x2=%2215%22 y2=%2220%22/%3E%3C/svg%3E");
 }
@@ -93,7 +93,7 @@ html[data-visual="novo"] .grid-mods > .mod-card:nth-child(10):not([data-mod]) {
 }
 html[data-visual="novo"] .mod-card[data-mod="tarefas"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(11):not([data-mod]) {
-  --k: #EAB354;
+  --k: #c89763;
   --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2307101F%22 stroke-opacity=%221%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%229 11 12 14 22 4%22/%3E%3Cpath d=%22M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11%22/%3E%3C/svg%3E");
   --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23EAB354%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%229 11 12 14 22 4%22/%3E%3Cpath d=%22M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11%22/%3E%3C/svg%3E");
 }
@@ -105,7 +105,7 @@ html[data-visual="novo"] .grid-mods > .mod-card:nth-child(12):not([data-mod]) {
 }
 html[data-visual="novo"] .mod-card[data-mod="marketing"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(13):not([data-mod]) {
-  --k: #EAB354;
+  --k: #c89763;
   --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2307101F%22 stroke-opacity=%221%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 5L6 9H2v6h4l5 4V5z%22/%3E%3Cpath d=%22M15.5 8.5a5 5 0 0 1 0 7%22/%3E%3Cpath d=%22M19 5a10 10 0 0 1 0 14%22/%3E%3C/svg%3E");
   --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23EAB354%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 5L6 9H2v6h4l5 4V5z%22/%3E%3Cpath d=%22M15.5 8.5a5 5 0 0 1 0 7%22/%3E%3Cpath d=%22M19 5a10 10 0 0 1 0 14%22/%3E%3C/svg%3E");
 }
@@ -123,7 +123,7 @@ html[data-visual="novo"] .grid-mods > .mod-card:nth-child(15):not([data-mod]) {
 }
 html[data-visual="novo"] .mod-card[data-mod="usuarios"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(16):not([data-mod]) {
-  --k: #EAB354;
+  --k: #c89763;
   --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2307101F%22 stroke-opacity=%221%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%224%22/%3E%3Cpath d=%22M23 21v-2a4 4 0 0 0-3-3.87%22/%3E%3Cpath d=%22M16 3.13a4 4 0 0 1 0 7.75%22/%3E%3C/svg%3E");
   --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23EAB354%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%224%22/%3E%3Cpath d=%22M23 21v-2a4 4 0 0 0-3-3.87%22/%3E%3Cpath d=%22M16 3.13a4 4 0 0 1 0 7.75%22/%3E%3C/svg%3E");
 }

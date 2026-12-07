@@ -6,7 +6,7 @@ Elo entre a reuniao com a especialista e a elaboracao do contrato: o card esta p
 "Documentos" do quadro da AREA (Familia e Sucessoes, Imobiliario, Civel, Trabalhista,
 Previdenciario; nomes em SISTEMA/backend/app/whatsapp/funis.py). Este motor manda 1 lembrete
 por dia ate:
-  - o card SAIR da coluna (a equipe moveu para "Contrato / Assinatura" ou outra), ou
+  - o card SAIR da coluna (a equipe moveu para "Fechou! Contrato enviado" ou outra), ou
   - o contrato dele ja existir na fila da cobranca_assinatura (os documentos chegaram), ou
   - estourar MAX_TOQUES: para o automatico e AVISA a equipe no WhatsApp.
 

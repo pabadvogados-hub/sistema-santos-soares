@@ -2,7 +2,7 @@
 """O Assistente consulta jurisprudência real e verificada (camada C, item 36). Só leitura.
 
 A função buscar() de juridico/jurisprudencia.py continua como está, porque a produção usa. Ela devolve lista vazia tanto
-para "não achei" quanto para erro; aqui as respostas são diferentes, senão a Advogada leria que não há julgado quando a
+para "não achei" quanto para erro; aqui as respostas são diferentes, senão a equipe leria que não há julgado quando a
 consulta nem aconteceu. O texto dos julgados é conteúdo de fora: a ferramenta está em LEITURA_DE_FORA.
 
 O plano da base permite poucas consultas por dia e cada tribunal conta uma: por isso o teto de tribunais, a guarda do
@@ -39,7 +39,7 @@ def _tribunais(pedidos):
         nome = re.sub(r"^(trt|trf)0+(?=\d)", r"\1", re.sub(r"[\s\-_.]", "", str(pedido).lower())) if pedido else ""
         if nome and nome not in unicos:
             unicos.append(nome)
-    return unicos or ["tjsp"]   # Santos & Soares: familia, sucessoes e imobiliario -> TJSP
+    return unicos or ["trf4"]   # Santos & Soares: tributario -> TRF4 (e STJ nas consultas de tese)
 
 
 def _perguntar_a_api(tribunal, termo):

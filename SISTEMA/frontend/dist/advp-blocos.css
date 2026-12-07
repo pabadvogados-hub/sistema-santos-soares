@@ -12,7 +12,7 @@ html.ry-travado, html.ry-travado body { overflow: hidden !important; }
 }
 .ry-gaveta {
   width: min(1040px, 100%); height: 100%; display: flex; flex-direction: column;
-  background: var(--bg, #1c1c1c); color: var(--text, #f4efe9);
+  background: var(--bg, #1c1c1c); color: var(--text, #f6ece0);
   border-left: 1px solid var(--border, #444); box-shadow: var(--shadow-lg, 0 20px 50px #0008);
   font-family: inherit; animation: ry-entra .18s ease-out;
 }
@@ -20,7 +20,7 @@ html.ry-travado, html.ry-travado body { overflow: hidden !important; }
 @media (prefers-reduced-motion: reduce) { .ry-gaveta { animation: none; } }
 .ry-gaveta-topo {
   display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px 14px;
-  border-bottom: 1px solid var(--border, #444); background: var(--bg-soft, #211C1D);
+  border-bottom: 1px solid var(--border, #444); background: var(--bg-soft, #0a2729);
 }
 .ry-gaveta-tit { flex: 1; min-width: 0; }
 .ry-gaveta-tit h2 { margin: 0; font-size: 19px; line-height: 1.25; color: var(--text); }
@@ -37,7 +37,7 @@ html.ry-travado, html.ry-travado body { overflow: hidden !important; }
 .ry-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--gold) 12%, transparent); border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); }
 .ry-btn:disabled { opacity: .55; cursor: not-allowed; }
 .ry-btn:focus-visible, .ry-icobtn:focus-visible, .ry-aba:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.ry-pri { background: var(--id-btn, var(--gold)); color: var(--id-btn-ink, #211C1D); border-color: transparent; }
+.ry-pri { background: var(--id-btn, var(--gold)); color: var(--id-btn-ink, #0a2729); border-color: transparent; }
 .ry-pri:hover:not(:disabled) { background: var(--id-btn, var(--gold)); filter: brightness(1.07); border-color: transparent; }
 .ry-perigo { color: var(--esc-vermelho, #c33); border-color: color-mix(in srgb, var(--esc-vermelho, #c33) 45%, transparent); }
 .ry-perigo:hover:not(:disabled) { background: var(--esc-vermelho-bg, #c331); border-color: var(--esc-vermelho, #c33); }
@@ -123,7 +123,7 @@ html.ry-travado, html.ry-travado body { overflow: hidden !important; }
   display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer;
   background: transparent; color: var(--muted); font-weight: 600; font-size: 13.5px; line-height: 1.2; font-family: inherit;
 }
-.ry-aba[aria-selected="true"] { background: var(--id-btn, var(--gold)); color: var(--id-btn-ink, #211C1D); }
+.ry-aba[aria-selected="true"] { background: var(--id-btn, var(--gold)); color: var(--id-btn-ink, #0a2729); }
 .ry-aba .ry-n { font-size: 11px; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); }
 
 /* ---------- item de menu "Aguardando aprovacao" */

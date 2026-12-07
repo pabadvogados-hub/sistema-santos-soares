@@ -15,7 +15,7 @@
    CACHE mudou de nome de propósito: nome novo faz o navegador descartar tudo
    o que a versão anterior tinha guardado.                                    */
 
-const CACHE = 'esc-portal-v3-sem-html';
+const CACHE = 'esc-portal-v4-marca-santos-soares';
 const ESTAVEIS = ['/portal/manifest.json', '/portal/icone.svg',
                   '/portal/icone-192.png', '/portal/icone-512.png'];
 
