@@ -310,18 +310,33 @@ async def executar_raiox(consulta_id: int, cnpj: str, forcar: bool) -> None:
             if pgfn_resp is None:
                 avisos.append('PGFN nao consultada nesta coleta.')
             pgfn = mapear_pgfn(pgfn_resp)
-            if pgfn_resp is not None and pgfn_resp.get('_sem_dados'):
-                # Lista de Devedores consultada: nenhum devedor encontrado (dado confirmado, nao ausencia)
+            lista_vazia = pgfn_resp is not None and bool(pgfn_resp.get('_sem_dados'))
+            if lista_vazia:
+                # A Lista de Devedores da PGFN so mostra divida EXIGIVEL. Divida negociada (SISPAR/transacao),
+                # parcelada, garantida ou suspensa NAO aparece. Conferido em 08/12/2026: empresa com
+                # R$ 21,8 mi negociados no SISPAR veio "Nenhum devedor encontrado". Logo, 612 NAO prova
+                # "sem divida": prova so "sem divida exigivel na lista".
                 pgfn.update({'total': 0.0, 'inscricoes': [], 'por_natureza': {}, 'ajuizado': 0.0,
-                             'nao_ajuizado': 0.0, 'separado': True})
-                avisos.append('PGFN: nenhuma inscricao em divida ativa encontrada para este CNPJ (comprovante da Infosimples).')
+                             'nao_ajuizado': 0.0, 'separado': True, 'lista_devedores': 'sem_divida_exigivel'})
+                avisos.append('PGFN: nenhuma divida EXIGIVEL na Lista de Devedores. Divida negociada, parcelada, '
+                              'garantida ou suspensa nao aparece nessa lista: confirmar na Situacao Fiscal '
+                              '(procuracao) ou nos dados abertos da PGFN antes de dizer que nao ha divida.')
             elif pgfn_resp is not None and not pgfn['separado']:
                 avisos.append('A PGFN nao trouxe as inscricoes: ajuizado e nao ajuizado nao foram separados.')
             cnd_resp = await consulta_com_custo(db, 'cnd_federal', cnpj, {'cnpj': cnpj}, forcar, avisos, custos)
             fgts_resp = await consulta_com_custo(db, 'fgts', cnpj, {'cnpj': cnpj}, forcar, avisos, custos)
             certidoes = {'cnd_federal': mapear_certidao(cnd_resp), 'fgts': mapear_certidao(fgts_resp)}
             avisos.append('execucoes: conferir no DJEN (busca automatica de execucao fiscal nao integrada nesta versao).')
-            if pgfn_resp is None:
+            if lista_vazia:
+                analise = {'veredito': 'CAUTELA',
+                           'resumo': 'Nenhuma divida exigivel na Lista de Devedores da PGFN. Isso nao exclui divida '
+                                     'ja negociada, parcelada ou suspensa, nem debitos ainda na Receita Federal.',
+                           'pontos': ['Lista de Devedores da PGFN sem registro exigivel.',
+                                      'Divida negociada/parcelada/suspensa nao aparece nessa lista.'],
+                           'proximos_passos': ['Pedir a procuracao no e-CAC e puxar a Situacao Fiscal (Receita + PGFN).',
+                                               'Perguntar ao cliente sobre parcelamentos e transacoes em andamento.'],
+                           'modo': 'regras'}
+            elif pgfn_resp is None:
                 # sem a PGFN nao ha base para dizer "sem divida": nao pode sair SEM_DIVIDA por falta de dado
                 analise = {'veredito': 'CAUTELA',
                            'resumo': '(sem IA) PGFN nao consultada nesta coleta: nao ha base para o veredito.',

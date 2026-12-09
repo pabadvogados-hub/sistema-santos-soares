@@ -121,6 +121,6 @@ O e-CAC só deixa consultar a Situação Fiscal e os parcelamentos de um cliente
 
 
 ## Teste real (08/12/2026)
-- `receita-federal/pgfn/devedores` CONFIRMADO: CNPJ sem divida devolve code 612 "Nenhum devedor encontrado", com comprovante, e e COBRADO (R$ 0,30). O modulo trata 612 como "sem divida" (veredito SEM_DIVIDA) e registra o custo.
+- `receita-federal/pgfn/devedores` CONFIRMADO: devolve code 612 "Nenhum devedor encontrado" quando nao ha divida EXIGIVEL, e e COBRADO (R$ 0,30). ATENCAO: a Lista de Devedores NAO mostra divida negociada/parcelada/suspensa (teste: empresa com R$ 21,8 mi negociados no SISPAR veio 612). Por isso 612 gera CAUTELA com aviso, nunca SEM_DIVIDA.
 - `receita-federal/pgfn/nova` (CND) e `caixa/regularidade` (FGTS): slugs aceitos; no dia estavam pausados pela Infosimples (code 615, sem custo). O modulo avisa e segue.
 - Falta ver o formato da resposta com inscricoes (CNPJ devedor) para conferir o mapeamento de `mapear_pgfn`.

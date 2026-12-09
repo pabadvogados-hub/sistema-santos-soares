@@ -597,8 +597,9 @@
     if (an.pontos && an.pontos.length) textoTopo.appendChild(lista(an.pontos));
     topo.appendChild(textoTopo);
     topo.appendChild(el("div", { style: "text-align:right" }, [
-      el("div", { class: "trib-kpi", text: brl(pg.total) }),
-      el("div", { class: "trib-kpi-rot", text: "dívida na PGFN" })
+      el("div", { class: "trib-kpi", text: pg.lista_devedores === "sem_divida_exigivel" ? "Nada exigível" : brl(pg.total) }),
+      el("div", { class: "trib-kpi-rot", text: pg.lista_devedores === "sem_divida_exigivel"
+        ? "na Lista de Devedores (negociada ou parcelada não aparece)" : "dívida na PGFN" })
     ]));
     corpo.appendChild(topo);
 
