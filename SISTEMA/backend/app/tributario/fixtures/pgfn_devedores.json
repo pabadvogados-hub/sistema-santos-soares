@@ -1,0 +1,28 @@
+{
+  "code": 200,
+  "code_message": "SIMULADO: dados de exemplo (sem chamada a API)",
+  "data": [
+    {
+      "cpf_cnpj": "00.000.000/0001-00",
+      "nome": "EMPRESA EXEMPLO TRANSPORTES LTDA",
+      "nome_fantasia": "",
+      "atividade_economica": "Transporte rodoviario de carga",
+      "municipio": "PORTO ALEGRE",
+      "uf": "RS",
+      "total_divida": 185420.55,
+      "total_tributario": 185420.55,
+      "total_nao_tributario": 0.0,
+      "naturezas_debitos": [
+        {"debitos": "Dívida Previdenciária", "descricao": "Contribuição previdenciária", "total": 96100.10},
+        {"debitos": "Dívida Não Previdenciária", "descricao": "IRPJ / CSLL / COFINS", "total": 89320.45}
+      ],
+      "inscricoes": [
+        {"numero": "80 2 21 000002-02", "natureza": "IRPJ", "situacao": "Ativa ajuizada", "valor": 61200.00, "ajuizada": true, "data_inscricao": "2021-08-02", "devedor_tipo": "Principal"},
+        {"numero": "80 6 22 000451-10", "natureza": "Contribuição previdenciária", "situacao": "Ativa nao ajuizada", "valor": 58900.10, "ajuizada": false, "data_inscricao": "2022-03-15", "devedor_tipo": "Principal"},
+        {"numero": "80 7 23 001190-44", "natureza": "COFINS", "situacao": "Ativa nao ajuizada", "valor": 65320.45, "ajuizada": false, "data_inscricao": "2023-06-20", "devedor_tipo": "Principal"}
+      ]
+    }
+  ],
+  "price": "0.00",
+  "site_receipts": []
+}

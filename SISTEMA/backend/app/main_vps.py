@@ -133,12 +133,17 @@ MODULOS = [
     ('prazo_audio', 'Prazo por audio'),
     ('portal_resultado', 'Resultado do Portal'),
     ('painel_gestor', 'Painel do Gestor'),
+    ('tributario', 'Tributário (Raio-X, e-CAC, CAPAG)'),
 ]
 
 for _mod, _nome in MODULOS:
     # So tenta modulos que existem no disco (as frentes podem remover/criar arquivos)
     if importlib.util.find_spec(f'{__package__}.routers.{_mod}') is not None:
         incluir(_mod, _nome)
+
+# Tributario: PDF da Situacao Fiscal em /media/tributario/ (rota com login, nao e pasta publica)
+if importlib.util.find_spec(f'{__package__}.routers.tributario') is not None:
+    incluir('tributario', 'Tributário (PDFs da Situação Fiscal)', atributo='router_midia')
 
 # Infinitum: canal de WhatsApp (webhook) + cadastros de Clientes/Processos. Isolado: se cair, nada mais cai.
 if importlib.util.find_spec(f'{__package__}.routers.infinitum_webhook') is not None:

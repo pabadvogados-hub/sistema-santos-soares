@@ -1,0 +1,10 @@
+{
+  "code": 200,
+  "code_message": "SIMULADO: dados de exemplo (sem chamada a API)",
+  "data": [
+    {"data": "2026-11-18", "assunto": "Comunicado de pendencia - DARF vencido", "lida": false},
+    {"data": "2026-10-02", "assunto": "Intimacao para regularizacao de parcelamento", "lida": true}
+  ],
+  "price": "0.00",
+  "site_receipts": []
+}

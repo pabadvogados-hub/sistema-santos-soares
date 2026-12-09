@@ -1,0 +1,13 @@
+{
+  "code": 200,
+  "code_message": "SIMULADO: dados de exemplo (sem chamada a API)",
+  "data": [
+    {
+      "situacao": "Positiva com efeitos de negativa",
+      "validade": "2027-03-31",
+      "data_emissao": "2026-12-01"
+    }
+  ],
+  "price": "0.00",
+  "site_receipts": ["https://exemplo.invalid/simulado/cnd_federal.pdf"]
+}

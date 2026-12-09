@@ -1,0 +1,16 @@
+{
+  "cnpj": "00000000000100",
+  "razao_social": "EMPRESA EXEMPLO TRANSPORTES LTDA",
+  "nome_fantasia": "EXEMPLO TRANSPORTES",
+  "descricao_situacao_cadastral": "ATIVA",
+  "porte": "DEMAIS",
+  "opcao_pelo_simples": false,
+  "opcao_pelo_mei": false,
+  "cnae_fiscal_descricao": "Transporte rodoviario de carga, exceto produtos perigosos",
+  "municipio": "PORTO ALEGRE",
+  "uf": "RS",
+  "qsa": [
+    {"nome_socio": "SOCIO EXEMPLO UM"},
+    {"nome_socio": "SOCIO EXEMPLO DOIS"}
+  ]
+}

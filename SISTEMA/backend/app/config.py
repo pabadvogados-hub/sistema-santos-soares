@@ -82,6 +82,19 @@ class Settings(BaseSettings):
     # ===== CORS =====
     CORS_ORIGINS: str = 'http://localhost:5173,http://localhost:3000'
 
+    # ===== Tributario (nucleo tributario: Raio-X, e-CAC, CAPAG) =====
+    INFOSIMPLES_TOKEN: str = ''
+    INFOSIMPLES_TETO_MENSAL: float = 50.0       # teto de gasto por mes; a fonte e pulada ao passar
+    INFOSIMPLES_CUSTO_ESTIMADO: float = 1.0     # estimativa usada no teto quando a resposta nao traz o preco
+    TRIBUTARIO_SIMULAR: str = ''                # 1 = dados de exemplo; vazio = simulado so sem INFOSIMPLES_TOKEN
+    SERPRO_CONSUMER_KEY: str = ''
+    SERPRO_CONSUMER_SECRET: str = ''
+    CNPJ_CONTRATANTE: str = '55233303000146'
+    CERT_A1_PFX: str = ''                       # caminho do .pfx do e-CNPJ A1 do escritorio
+    CERT_A1_SENHA: str = ''
+    TRIBUTARIO_MIDIA_DIR: str = ''              # PDFs da Situacao Fiscal (vazio = SISTEMA/backend/media/tributario)
+    TRIBUTARIO_LIMITE_URGENTE: float = 1000000.0  # ajuizado a partir deste valor = URGENTE
+
     # ===== Banco =====
     DATABASE_URL: str = 'sqlite+aiosqlite:///./sistema_esc.db'
 

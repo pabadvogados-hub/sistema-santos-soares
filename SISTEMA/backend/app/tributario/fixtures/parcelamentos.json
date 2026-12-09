@@ -1,0 +1,6 @@
+{
+  "simulado": true,
+  "parcelamentos": [
+    {"sistema": "PARCSN", "numero": "SIM-0001", "situacao": "Em atraso", "parcelas_total": 60, "parcelas_pagas": 14, "parcelas_atraso": 2, "valor_parcela": 1832.40}
+  ]
+}

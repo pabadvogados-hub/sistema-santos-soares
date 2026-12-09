@@ -1,0 +1,12 @@
+{
+  "code": 200,
+  "code_message": "SIMULADO: dados de exemplo (sem chamada a API)",
+  "data": [
+    {
+      "situacao": "Regular",
+      "validade": "2026-12-30"
+    }
+  ],
+  "price": "0.00",
+  "site_receipts": ["https://exemplo.invalid/simulado/fgts.pdf"]
+}
