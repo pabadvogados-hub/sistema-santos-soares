@@ -22,8 +22,8 @@ var PG_EMBED = /[?&]embed=1/.test(location.search) && window.top !== window;
    (petróleo #0B3335 + cobre #C89763). Visao geral em bento, Minha mesa em modulos de comando,
    "Meus agentes trabalhando" com o escritorio em pixel art numa moldura de monitor ao vivo. */
 :root{
-  --bg:#0A0809; --s1:#121013; --s2:#1A1619; --s3:#221C20;
-  --vidro:rgba(26,22,25,.72); --vidro2:rgba(18,16,19,.78);
+  --bg:#061c1d; --s1:#0a2729; --s2:#0e2e30; --s3:#133a3d;
+  --vidro:rgba(14,46,48,.72); --vidro2:rgba(10,36,38,.82);
   --line:rgba(200, 151, 99,.14); --line-h:rgba(200, 151, 99,.32); --line-f:rgba(255,255,255,.06);
   --petroleo:#0B3335; --petroleo-v:#0f3335; --brilho:#2f8f8a;
   --ouro:#C89763; --ouro-c:#e3cba8; --ouro-t:rgba(200, 151, 99,.12);
@@ -175,6 +175,11 @@ main{flex:1;width:100%;max-width:1320px;margin:0 auto;padding:22px 24px 56px}
 .card.destaque .val{font-size:72px;letter-spacing:-.04em}
 .card .val.sem{font-family:var(--m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);text-shadow:none;padding:6px 0}
 .card .det{font-size:12.5px;color:var(--muted)}
+.card .rot{letter-spacing:.14em;font-size:10.5px}
+.card .val{font-feature-settings:"zero" 0,"tnum" 1}
+.barra{height:3px}
+.barra i{background:linear-gradient(90deg,#2f8f8a,#C89763)}
+.card:hover{border-color:var(--line-h)}
 .card.destaque .det{font-size:14px}
 .barra{height:4px;border-radius:4px;background:var(--line-f);overflow:hidden;margin-top:4px}
 .barra i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--petroleo-v),var(--ouro));box-shadow:0 0 10px rgba(200, 151, 99,.5)}

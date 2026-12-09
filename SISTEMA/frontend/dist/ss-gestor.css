@@ -1,0 +1,23 @@
+/* Santos & Soares - acabamento da tela: Comercial (dentro do app). Arquivo exclusivo do agente da tela Comercial.
+   Seletores so para classes confirmadas no bundle (pcm-*, cm-grupo). Escopo: layout comando (data-visual-tema="comando").
+   Cores: petroleo #0B3335 / cobre #C89763; creme no escuro, petroleo no claro. */
+
+/* numeros alinhados em colunas (KPIs, metas, valores) */
+html[data-visual-tema="comando"] .pcm-main { font-variant-numeric: tabular-nums; }
+
+/* barras de meta: trilho fino e preenchimento petroleo -> cobre */
+html[data-visual-tema="comando"] .pcm-meta-trilho {
+  height: 4px !important; border-radius: 4px; background: rgba(200, 151, 99, .12) !important; overflow: hidden;
+}
+html[data-visual-tema="comando"] .pcm-meta-cheio {
+  background: linear-gradient(90deg, #2f8f8a, #C89763) !important; box-shadow: 0 0 10px rgba(200, 151, 99, .45);
+}
+
+/* rotulos de grupo da navegacao interna: caixa alta espacada, mono */
+html[data-visual-tema="comando"] .cm-grupo {
+  font-family: var(--cm-mono, monospace); letter-spacing: .14em; text-transform: uppercase;
+}
+
+/* tema claro: texto petroleo legivel sobre o papel creme */
+html[data-visual-tema="comando"][data-tema="claro"] .pcm-main { color: #0B3335; }
+html[data-visual-tema="comando"][data-tema="claro"] .pcm-meta-trilho { background: rgba(11, 51, 53, .10) !important; }

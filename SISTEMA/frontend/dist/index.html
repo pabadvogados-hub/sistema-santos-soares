@@ -18,7 +18,7 @@
 </style>
 <script id=esc-scroll-fix-js>(function(){function ehInterativo(el){while(el&&el!==document.body){if(el.getAttribute&&el.getAttribute("draggable")==="true")return true;var tag=(el.tagName||"").toLowerCase();if(["button","a","input","textarea","select","label"].indexOf(tag)>=0)return true;el=el.parentElement}return false}function containerHorizontal(el){while(el&&el!==document.body){if(el.scrollWidth>el.clientWidth+40&&el.clientWidth>400){var cs=getComputedStyle(el);if(cs.overflowX==="auto"||cs.overflowX==="scroll"||cs.overflow==="auto"||cs.overflow==="scroll")return el}el=el.parentElement}return null}var pan=null;document.addEventListener("mousedown",(function(ev){if(ev.button!==0||ehInterativo(ev.target))return;var c=containerHorizontal(ev.target);if(!c)return;pan={c:c,x:ev.clientX,left:c.scrollLeft,movido:false}}),true);document.addEventListener("mousemove",(function(ev){if(!pan)return;var dx=ev.clientX-pan.x;if(!pan.movido&&Math.abs(dx)<6)return;pan.movido=true;pan.c.classList.add("esc-pan");pan.c.scrollLeft=pan.left-dx;ev.preventDefault()}),true);["mouseup","mouseleave"].forEach((function(t){document.addEventListener(t,(function(){if(pan){pan.c.classList.remove("esc-pan");pan=null}}),true)}));function podeRolarY(el){if(!el||el===document.body)return false;var cs=getComputedStyle(el);return(cs.overflowY==="auto"||cs.overflowY==="scroll"||cs.overflow==="auto")&&el.scrollHeight>el.clientHeight+10}document.addEventListener("wheel",(function(ev){if(ev.shiftKey||ev.ctrlKey||Math.abs(ev.deltaX)>Math.abs(ev.deltaY))return;var t=ev.target;while(t&&t!==document.body){if(podeRolarY(t)){var fim=ev.deltaY>0?t.scrollTop+t.clientHeight>=t.scrollHeight-2:t.scrollTop<=0;if(!fim)return}t=t.parentElement}var c=containerHorizontal(ev.target);if(c){c.scrollLeft+=ev.deltaY;ev.preventDefault()}}),{passive:false})})();</script>
 <link id="esc-visual-novo-css" rel="stylesheet" href="/visual-novo.css?v=20261201210000">
-<script id="esc-visual-novo-js" src="/visual-novo.js?v=20261203233000"></script>
+<script id="esc-visual-novo-js" src="/visual-novo.js?v=20261208231500"></script>
 <style id="esc-tema">
 
 
@@ -739,6 +739,17 @@ html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:first-child >
 </style>
 <link id="esc-identidade-advp" rel="stylesheet" href="/identidade-advp.css?v=20261201_r2">
 <link id="esc-advp-blocos-css" rel="stylesheet" href="/advp-blocos.css?v=20261125_r1">
+<link id="esc-ss-acabamento" rel="stylesheet" href="/ss-acabamento.css?v=20261209_r1">
+<link id="esc-ss-chat" rel="stylesheet" href="/ss-chat.css?v=20261209_r1">
+<link id="esc-ss-tarefas" rel="stylesheet" href="/ss-tarefas.css?v=20261209_r1">
+<link id="esc-ss-processos" rel="stylesheet" href="/ss-processos.css?v=20261209_r1">
+<link id="esc-ss-controladoria" rel="stylesheet" href="/ss-controladoria.css?v=20261209_r1">
+<link id="esc-ss-gestor" rel="stylesheet" href="/ss-gestor.css?v=20261209_r1">
+<link id="esc-ss-financeiro" rel="stylesheet" href="/ss-financeiro.css?v=20261209_r1">
+<link id="esc-ss-peca-contatos" rel="stylesheet" href="/ss-peca-contatos.css?v=20261209_r1">
+<link id="esc-ss-agenda-rh" rel="stylesheet" href="/ss-agenda-rh.css?v=20261209_r1">
+<link id="esc-ss-claro-login" rel="stylesheet" href="/ss-claro-login.css?v=20261209_r1">
+<link id="esc-ss-crm" rel="stylesheet" href="/ss-crm.css?v=20261209_r1">
 </head>
   <body>
     <div id="root"></div>
@@ -765,6 +776,6 @@ html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:first-child >
 <script id="esc-peca-agentes" src="/peca-agentes.js?v=20261125_r1"></script>
 <script id="esc-ctrl-djen" src="/controladoria-djen.js?v=20261125_r1"></script>
 <script id="esc-chat-acoes" src="/chat-acoes.js?v=20261125_r1"></script>
-<script id="esc-tributario" src="/tributario.js?v=20261208_r2"></script>
+<script id="esc-tributario" src="/tributario.js?v=20261209_r5"></script>
 </body>
 </html>

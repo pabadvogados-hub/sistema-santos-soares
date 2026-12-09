@@ -1,0 +1,34 @@
+/* Santos & Soares - acabamento da tela: Chat ao Vivo. Arquivo exclusivo de um agente.
+   Escopo: so o que o bundle expoe por classe (.live-dot, .muted, .panel) dentro do painel
+   que contem o selo "AO VIVO". Listas, baloes e caixa de digitar usam estilo inline no
+   bundle: ficam para uma etapa com marcacao propria (ver relatorio). */
+
+/* Cabecalho do painel de conversas: titulo forte, selo "AO VIVO" com ponto verde */
+.panel:has(.live-dot) .live-dot {
+  box-shadow: 0 0 0 3px rgba(74, 190, 128, .16), 0 0 8px rgba(74, 190, 128, .55);
+}
+
+/* Estado vazio da lista e do painel de conversa: texto discreto, centralizado */
+.panel:has(.live-dot) .muted,
+.panel:has(.live-dot) ~ .panel .muted {
+  color: #aaa096;
+  letter-spacing: .01em;
+}
+html[data-tema="claro"] .panel:has(.live-dot) .muted,
+html[data-tema="claro"] .panel:has(.live-dot) ~ .panel .muted {
+  color: #56696b;
+}
+
+/* Area de conversa: mesmo degrau de superficie dos cartoes, sem perder a borda em degradê */
+.panel:has(.live-dot) ~ .panel {
+  background-color: #0f3335;
+}
+html[data-tema="claro"] .panel:has(.live-dot) ~ .panel {
+  background-color: #ffffff;
+}
+
+/* Foco cobre nos campos de busca do painel de conversas */
+.panel:has(.live-dot) input:focus-visible {
+  outline: 2px solid rgba(200, 151, 99, .55);
+  outline-offset: 2px;
+}

@@ -1,0 +1,28 @@
+/* Santos & Soares - acabamento da tela: financeiro. Arquivo exclusivo de um agente.
+   Escopo: so o que e especifico do financeiro. Global (fundo, menu, topo, cartoes) fica em ss-acabamento.css.
+   Valores: mono para numeros, alinhados a direita; cor so com funcao (entrada verde, saida vermelho suave). */
+
+/* ---------------------------------------------------------- TITULO DA TELA */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] h1 {
+  font-family: "Merriweather", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------- ESTADO DE CARREGAMENTO
+   Texto "Carregando..." fica discreto e centralizado, sem parecer erro. */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="escuro"] main,
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="escuro"] .content {
+  --ss-fin-ink-3: #aaa096;
+}
+
+/* ---------------------------------------------------------- TABELAS: numeros em mono e alinhados a direita */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] table td[style*="text-align: right"],
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] table th[style*="text-align: right"] {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------- FOCO DOS FILTROS EM PILULA */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px rgba(200, 151, 99, .55);
+}

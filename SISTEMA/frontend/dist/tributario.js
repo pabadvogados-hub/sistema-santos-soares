@@ -13,70 +13,14 @@
   window.__escTributario = true;
   var R = window.ESCR, el = R.el, ico = R.ico;
   var API = "/api/tributario", ROTA = "/tributario";
+  /* ?cnpj= lido na carga do script: o bundle pode reescrever a URL antes da tela abrir */
+  var cnpjInicial = (function () { try { return String(new URLSearchParams(location.search).get("cnpj") || "").replace(/\D/g, "").slice(0, 14); } catch (e) { return ""; } })();
 
-  var CSS = [
-    ".trib-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}",
-    ".trib-cab h1{font-family:Merriweather,Georgia,serif;font-size:24px;line-height:1.2;margin:0;color:var(--text)}",
-    ".trib-cab p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:72ch}",
-    ".trib-faixa{margin:14px 0 0}",
-    ".trib-abas-wrap{margin:18px 0}",
-    ".trib-abas{max-width:100%}",
-    ".trib-abas .ry-aba{white-space:nowrap;flex:0 0 auto}",
-    ".trib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}",
-    ".trib-grid > .ry-card{margin:0;min-width:0}",
-    ".trib-larg{grid-column:1/-1}",
-    ".trib-cartao h3{display:flex;align-items:center;gap:8px;font-family:Merriweather,Georgia,serif;font-size:15px;font-weight:700}",
-    ".trib-cartao h3 .ry-ico{color:var(--gold)}",
-    ".trib-kpi{font-family:Merriweather,Georgia,serif;font-size:26px;font-weight:900;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}",
-    ".trib-kpi-rot{font-size:12px;font-weight:700;color:var(--esc-rotulo,var(--muted));margin-top:4px}",
-    ".trib-duplas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}",
-    ".trib-dupla{padding:10px 12px;border-radius:10px;background:var(--surface-2)}",
-    ".trib-veredito{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:16px 18px;border-radius:14px;border:1px solid var(--tom);border-left:6px solid var(--tom);background:color-mix(in srgb,var(--tom) 9%,var(--surface-solid))}",
-    ".trib-veredito .trib-tit{font-family:Merriweather,Georgia,serif;font-size:21px;font-weight:900;line-height:1.2;color:var(--tom);margin:4px 0 6px}",
-    ".trib-veredito p{margin:0;font-size:14px;line-height:1.55;color:var(--text);max-width:80ch}",
-    ".trib-veredito .ry-rot{display:block}",
-    ".trib-barra{height:10px;border-radius:999px;background:var(--surface-3,var(--border));overflow:hidden;margin:8px 0 4px}",
-    ".trib-barra i{display:block;height:100%;border-radius:inherit;background:var(--tom,var(--gold))}",
-    ".trib-dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:7px 14px;margin:0;font-size:13.5px}",
-    ".trib-dl dt{color:var(--esc-rotulo,var(--muted));font-weight:700;font-size:12.5px;align-self:center}",
-    ".trib-dl dd{margin:0;color:var(--text);min-width:0;overflow-wrap:anywhere}",
-    ".trib-lista{margin:0;padding-left:20px;font-size:13.5px;line-height:1.55;color:var(--text)}",
-    ".trib-lista li + li{margin-top:5px}",
-    ".trib-lista ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}",
-    ".trib-cert{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--border-soft,var(--border))}",
-    ".trib-cert:last-child{border-bottom:0}",
-    ".trib-cert b{min-width:120px;font-size:13.5px}",
-    ".trib-cert small{color:var(--muted);font-size:12.5px}",
-    ".trib-form{display:grid;gap:16px}",
-    ".trib-fs{border:0;margin:0;padding:0;min-width:0;display:grid;gap:12px}",
-    ".trib-fs legend{font-family:Merriweather,Georgia,serif;font-size:14px;font-weight:700;color:var(--text);padding:0;margin-bottom:4px}",
-    ".trib-linha-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}",
-    ".trib-linha-form > .ry-campo{flex:1 1 260px;min-width:0}",
-    ".trib-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}",
-    ".trib-erro{display:block;font-size:12.5px;color:var(--esc-vermelho)}",
-    ".trib-erro:empty{display:none}",
-    ".trib-cred{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2)}",
-    ".trib-cred .trib-check{grid-column:1/-2}",
-    ".trib-check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;cursor:pointer;color:var(--text)}",
-    ".trib-check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--gold)}",
-    ".trib-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}",
-    ".trib-duas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}",
-    ".trib-sticky{position:sticky;top:12px}",
-    ".trib-link{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:700;color:var(--esc-azul-forte,var(--gold));text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}",
-    ".trib-link:focus-visible,.trib-check input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}",
-    ".trib-linha-clicavel{cursor:pointer}",
-    ".trib-linha-clicavel:hover td{background:color-mix(in srgb,var(--gold) 6%,transparent)}",
-    ".trib-nota{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0}",
-    ".trib-prog{display:grid;gap:10px;padding:10px 0}",
-    ".ry-nav-trib .ry-nav-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-    ".sidebar.collapsed .ry-nav-trib .ry-nav-txt{display:none}",
-    "@media (max-width:900px){.trib-grid,.trib-duas{grid-template-columns:minmax(0,1fr)}.trib-sticky{position:static}.trib-tela{padding:18px 16px 40px}}",
-    "@media (max-width:760px){.trib-duplas,.trib-docs{grid-template-columns:minmax(0,1fr)}.trib-cred{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trib-cred .trib-c1{grid-column:1/-1}.trib-cred .trib-check{grid-column:1/-1}.trib-cab h1{font-size:21px}.trib-abas{overflow-x:auto;flex-wrap:nowrap}.trib-dl{grid-template-columns:minmax(0,1fr)}.trib-dl dt{margin-top:6px}.trib-kpi{font-size:22px}}"
-  ].join("\n");
+  var CSS = ".trib-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}\n.trib-tela .ry-num,.trib-mono{font-family:\"JetBrains Mono\",ui-monospace,SFMono-Regular,Consolas,\"Liberation Mono\",monospace;font-variant-numeric:tabular-nums}\n.trib-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}\n.trib-cab-txt{min-width:0;max-width:640px}\n.trib-cab h1{font-family:Merriweather,Georgia,serif;font-size:24px;line-height:1.2;margin:0;color:var(--text);letter-spacing:.005em}\n.trib-cab p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:72ch}\n.trib-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1 1 560px;max-width:760px}\n.trib-kpi-card{position:relative;display:grid;gap:4px;align-content:start;padding:12px 14px 12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface-solid,var(--surface));min-width:0;overflow:hidden}\n.trib-kpi-card::before{content:\"\";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--gold)}\n.trib-kpi-card .ry-rot{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--esc-rotulo,var(--muted))}\n.trib-kpi-v{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:22px;font-weight:700;line-height:1.15;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n.trib-kpi-card small{font-size:12px;color:var(--muted);line-height:1.4}\n.trib-kpi-card .trib-barra{margin:6px 0 0;height:4px}\n.trib-selo{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--esc-ambar,var(--gold))}\n.trib-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--esc-verde);flex:none;animation:trib-pulso 1.8s ease-out infinite}\n@keyframes trib-pulso{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--esc-verde) 50%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}\n.trib-st{display:inline-flex;align-items:center;gap:7px}\n.trib-faixa{margin:14px 0 0}\n.trib-abas-wrap{margin:18px 0}\n.trib-abas{max-width:100%}\n.trib-abas .ry-aba{white-space:nowrap;flex:0 0 auto}\n.trib-barra{height:6px;border-radius:999px;background:var(--surface-3,var(--border));overflow:hidden;margin:8px 0 4px}\n.trib-barra i{display:block;height:100%;border-radius:inherit;background:var(--tom,var(--gold));transition:width .5s ease}\n.trib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}\n.trib-grid > .ry-card{margin:0;min-width:0}\n.trib-larg{grid-column:1/-1}\n.trib-cartao h3{display:flex;align-items:center;gap:8px;font-family:Merriweather,Georgia,serif;font-size:15px;font-weight:700}\n.trib-cartao h3 .ry-ico{color:var(--gold)}\n.trib-kpi{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:26px;font-weight:700;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}\n.trib-kpi-rot{font-size:12px;font-weight:600;color:var(--esc-rotulo,var(--muted));margin-top:4px}\n.trib-duplas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}\n.trib-dupla{padding:10px 12px;border-radius:10px;background:var(--surface-2)}\n.trib-dupla b{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:15px;font-variant-numeric:tabular-nums}\n.trib-veredito{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:16px;border:1px solid color-mix(in srgb,var(--tom) 45%,transparent);border-top:3px solid var(--tom);background:linear-gradient(135deg,color-mix(in srgb,var(--tom) 12%,transparent),transparent 65%),var(--surface-solid)}\n.trib-veredito .trib-tit{font-family:Merriweather,Georgia,serif;font-size:21px;font-weight:900;line-height:1.2;color:var(--tom);margin:4px 0 6px}\n.trib-veredito p{margin:0;font-size:14px;line-height:1.55;color:var(--text);max-width:80ch}\n.trib-veredito .ry-rot{display:block}\n.trib-dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:7px 14px;margin:0;font-size:13.5px}\n.trib-dl dt{color:var(--esc-rotulo,var(--muted));font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;align-self:center}\n.trib-dl dd{margin:0;color:var(--text);min-width:0;overflow-wrap:anywhere}\n.trib-lista{margin:0;padding-left:20px;font-size:13.5px;line-height:1.55;color:var(--text)}\n.trib-lista li + li{margin-top:5px}\n.trib-lista ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}\n.trib-checklist{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13.5px;line-height:1.5;color:var(--text)}\n.trib-checklist li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start}\n.trib-marc{width:15px;height:15px;margin-top:2px;border:1.5px solid var(--gold);border-radius:5px;background:color-mix(in srgb,var(--gold) 8%,transparent)}\n.trib-recolhe{margin-top:4px}\n.trib-recolhe > summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--text);padding:4px 0;list-style:none}\n.trib-recolhe > summary::-webkit-details-marker{display:none}\n.trib-recolhe > summary::after{content:\"+\";float:right;font-family:\"JetBrains Mono\",monospace;color:var(--gold)}\n.trib-recolhe[open] > summary::after{content:\"−\"}\n.trib-cert{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--border-soft,var(--border))}\n.trib-cert:last-child{border-bottom:0}\n.trib-cert b{min-width:120px;font-size:13.5px}\n.trib-cert small{color:var(--muted);font-size:12.5px}\n.trib-form{display:grid;gap:16px}\n.trib-fs{border:0;margin:0;padding:0;min-width:0;display:grid;gap:12px}\n.trib-fs legend{font-family:Merriweather,Georgia,serif;font-size:14px;font-weight:700;color:var(--text);padding:0;margin-bottom:4px}\n.trib-linha-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}\n.trib-linha-form > .ry-campo{flex:1 1 260px;min-width:0}\n.trib-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}\n.trib-erro{display:block;font-size:12.5px;color:var(--esc-vermelho)}\n.trib-erro:empty{display:none}\n.trib-cred{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2)}\n.trib-cred .trib-check{grid-column:1/-2}\n.trib-check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;cursor:pointer;color:var(--text)}\n.trib-check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--gold)}\n.trib-docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}\n.trib-duas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}\n.trib-sticky{position:sticky;top:12px}\n.trib-link{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:700;color:var(--esc-azul-forte,var(--gold));text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}\n.trib-nota{font-size:12.5px;line-height:1.5;color:var(--muted);margin:0}\n.trib-prog{display:grid;gap:10px;padding:10px 0}\n.trib-hero{display:grid;gap:12px;padding:20px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);background:radial-gradient(520px 160px at 100% 0%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%),var(--surface-solid)}\n.trib-hero > h3{font-family:Merriweather,Georgia,serif;font-size:18px;margin:0}\n.trib-hero .trib-linha-form{align-items:stretch}\n.trib-hero-in{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:20px;font-weight:700;letter-spacing:.05em;padding:13px 15px}\n.trib-hero .ry-pri{min-height:50px;padding:0 22px}\n.trib-val{display:flex;align-items:center;gap:8px;min-height:20px;font-size:13px;color:var(--muted)}\n.trib-val::before{content:\"\";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;flex:none}\n.trib-val.ok{color:var(--esc-verde)}\n.trib-val.ok::before{opacity:1}\n.trib-val.bad{color:var(--esc-vermelho)}\n.trib-val.bad::before{opacity:1}\n.trib-filtros{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}\n.trib-filtro{display:inline-flex;align-items:center;gap:7px;appearance:none;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}\n.trib-filtro b{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;color:var(--text)}\n.trib-filtro:hover{border-color:var(--gold);color:var(--text)}\n.trib-filtro[aria-pressed=\"true\"]{color:var(--text);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent)}\n.trib-filtro:focus-visible,.trib-row:focus-visible,.trib-link:focus-visible,.trib-check input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}\n.trib-rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}\n.trib-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--text);text-align:left;font:inherit;cursor:pointer;transition:background-color .15s,border-color .15s}\n.trib-row:hover{background:color-mix(in srgb,var(--gold) 7%,transparent);border-color:var(--border)}\n.trib-av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;color:var(--esc-ambar,var(--gold));background:color-mix(in srgb,var(--gold) 14%,transparent)}\n.trib-row-txt{min-width:0}\n.trib-row-txt b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.trib-row-txt small{display:flex;flex-wrap:wrap;gap:0;margin-top:3px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.trib-row-txt small > span{overflow:hidden;text-overflow:ellipsis}\n.trib-row-txt small > span + span::before{content:\"\\00b7\";margin:0 7px;color:var(--gold)}\n.trib-row-dir{display:flex;flex-direction:column;align-items:flex-end;gap:6px}\n.trib-divida{font-size:14px;font-weight:700;color:var(--text)}\n.trib-vazio-acao{display:grid;justify-items:center;gap:10px;padding:26px 16px;text-align:center}\n.trib-vazio-acao p{margin:0;color:var(--muted);font-size:13.5px}\n.trib-sk{height:12px;border-radius:8px;margin:11px 0;background:linear-gradient(90deg,var(--surface-2) 0%,color-mix(in srgb,var(--gold) 12%,var(--surface-2)) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:trib-brilho 1.4s linear infinite}\n@keyframes trib-brilho{from{background-position:120% 0}to{background-position:-80% 0}}\n.trib-aba-clientes h3,.trib-aba-capag h3,.trib-aba-integracoes h3{font-family:Montserrat,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--esc-rotulo,var(--muted));margin:0 0 8px}\n.trib-aba-integracoes .ry-card .trib-kpi{font-size:22px}\n.ry-nav-trib .ry-nav-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.sidebar.collapsed .ry-nav-trib .ry-nav-txt{display:none}\n@media (prefers-reduced-motion:reduce){.trib-live,.trib-sk{animation:none}.trib-barra i,.trib-filtro,.trib-row{transition:none}}\n@media (max-width:900px){.trib-grid,.trib-duas{grid-template-columns:minmax(0,1fr)}.trib-sticky{position:static}.trib-tela{padding:18px 16px 40px}}\n@media (max-width:760px){.trib-duplas,.trib-docs{grid-template-columns:minmax(0,1fr)}.trib-cred{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trib-cred .trib-c1{grid-column:1/-1}.trib-cred .trib-check{grid-column:1/-1}.trib-cab h1{font-size:21px}.trib-abas{overflow-x:auto;flex-wrap:nowrap}.trib-dl{grid-template-columns:minmax(0,1fr)}.trib-dl dt{margin-top:6px}.trib-kpi{font-size:22px}.trib-kpis{grid-template-columns:minmax(0,1fr);max-width:none;width:100%}.trib-row{grid-template-columns:auto minmax(0,1fr)}.trib-row-dir{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}.trib-cab{align-items:flex-start}.trib-hero{padding:16px}.trib-veredito{padding:16px}}\n";
 
   function injetarCss() {
-    if (document.getElementById("esc-trib-css")) return;
-    var s = el("style", { id: "esc-trib-css" });
+    if (document.getElementById("ss-trib-estilos")) return;
+    var s = el("style", { id: "ss-trib-estilos" });
     s.textContent = CSS;
     (document.head || document.documentElement).appendChild(s);
   }
@@ -103,7 +47,8 @@
   var estado = {
     aberta: false, raiz: null, conteudo: null, displayAnterior: "", aba: "raiox",
     status: null, faixa: null, corpo: null, listaRx: null, timers: [], gaveta: null,
-    pendenteReload: location.pathname === ROTA, cnpjRx: "", cnpjCli: ""
+    pendenteReload: location.pathname === ROTA, cnpjRx: "", cnpjCli: "",
+    kpi: {}, pendCnpj: null, itensRx: null, linhas: {}, filtro: "TODOS", filtroBox: null
   };
 
   /* ------------------------------------------------------------ utilitarios */
@@ -267,6 +212,7 @@
   function lerStatus() {
     return R.api(API + "/status").then(function (s) {
       estado.status = s || {};
+      atualizaKpis();
       if (estado.faixa) {
         estado.faixa.innerHTML = "";
         if (estado.status.simulado) estado.faixa.appendChild(faixaSimulado());
@@ -311,6 +257,22 @@
     if (estado.aberta) item.classList.add("active");
   }
 
+  /* O topo do bundle mostra o titulo da rota "/" ("Central"), porque o router nao conhece /tributario.
+     Enquanto a tela estiver aberta, mantem "Tributario" no h1 do topo (o React pode reescrever: vigia). */
+  var vigiaTitulo = null;
+  function tituloTopo() {
+    var h1 = document.querySelector(".topbar h1");
+    if (!h1) return;
+    var aplicar = function () { if (estado.aberta && h1.textContent !== "Tributário") h1.textContent = "Tributário"; };
+    aplicar();
+    if (vigiaTitulo) vigiaTitulo.disconnect();
+    vigiaTitulo = new MutationObserver(function () {
+      if (!estado.aberta) { vigiaTitulo.disconnect(); vigiaTitulo = null; return; }
+      aplicar();
+    });
+    vigiaTitulo.observe(h1, { childList: true, characterData: true, subtree: true });
+  }
+
   /* ------------------------------------------------------------ tela */
   function abrirTela() {
     var main = document.querySelector(".main");
@@ -323,9 +285,35 @@
     conteudo.parentNode.insertBefore(estado.raiz, conteudo);
     estado.aberta = true;
     marcarMenu(true);
+    tituloTopo();
+    var pedidos = lerPedidos();
+    if (pedidos.cnpj) { estado.pendCnpj = pedidos.cnpj; estado.aba = "raiox"; }
     desenhar();
+    if (pedidos.abrir) setTimeout(function () { if (estado.aberta) abrirRaiox(pedidos.abrir); }, 0);
     lerStatus().catch(function () {});
     return true;
+  }
+  /* le e apaga um recado guardado pela Central na sessao (ex.: CNPJ para gerar, Raio-X para abrir) */
+  function lerSessao(chave) {
+    try { var v = sessionStorage.getItem(chave); sessionStorage.removeItem(chave); return v; } catch (e) { return null; }
+  }
+  /* recados da Central: ?cnpj=<digitos> (preenche e roda o Raio-X) e sessionStorage ss_trib_abrir (abre a gaveta de um Raio-X) */
+  function lerPedidos() {
+    var p = { cnpj: null, abrir: null };
+    try {
+      var q = String(new URLSearchParams(location.search).get("cnpj") || "").replace(/\D/g, "");
+      if (q) p.cnpj = q.slice(0, 14);
+    } catch (e) {}
+    if (!p.cnpj && cnpjInicial) p.cnpj = cnpjInicial;
+    cnpjInicial = "";
+    if (p.cnpj) history.replaceState(history.state, "", ROTA);
+    p.abrir = lerSessao("ss_trib_abrir");
+    return p;
+  }
+  /* pedido chegou com a tela ja aberta */
+  function aplicarPedidos(p) {
+    if (p.cnpj) { estado.pendCnpj = p.cnpj; estado.aba = "raiox"; pararTimers(); desenhar(); }
+    if (p.abrir) setTimeout(function () { if (estado.aberta) abrirRaiox(p.abrir); }, 0);
   }
   function fecharTela() {
     pararTimers();
@@ -346,7 +334,11 @@
         estado.raiz = null; estado.conteudo = null;
       }
       if (!estado.aberta) abrirTela();
-      else if (estado.conteudo.style.display !== "none") estado.conteudo.style.display = "none";
+      else {
+        var novos = lerPedidos();
+        if (novos.cnpj || novos.abrir) aplicarPedidos(novos);
+        if (estado.aberta && estado.conteudo.style.display !== "none") estado.conteudo.style.display = "none";
+      }
       marcarMenu(true);
       return;
     }
@@ -382,11 +374,17 @@
     estado.corpo = el("div", { class: "trib-pn", role: "tabpanel", id: "trib-pn", "aria-labelledby": "trib-tab-" + estado.aba });
     raiz.appendChild(estado.corpo);
     renderAba();
+    atualizaKpis();
   }
   function injetarCabecalho() {
+    estado.kpi = {};
+    var mes = MESES_PT[new Date().getMonth()];
     return el("header", { class: "trib-cab" }, [
-      el("h1", { text: "Tributário" }),
-      el("p", { text: "Raio-X de dívidas das empresas, clientes com procuração no e-CAC e avaliação da CAPAG." })
+      el("div", { class: "trib-cab-txt" }, [
+        el("h1", { text: "Tributário" }),
+        el("p", { text: "Raio-X de dívidas das empresas, clientes com procuração no e-CAC e avaliação da CAPAG." })
+      ]),
+      el("div", { class: "trib-kpis" }, [kpiCard("mes", "Raio-X em " + mes), kpiCard("gasto", "Gasto do mês"), kpiCard("modo", "Modo de operação")])
     ]);
   }
   function mostrarAba(k) {
@@ -422,6 +420,7 @@
     var c = estado.corpo;
     if (!c) return;
     c.innerHTML = "";
+    c.className = "trib-pn trib-aba-" + estado.aba;
     if (estado.aba === "raiox") abaRaiox(c);
     else if (estado.aba === "clientes") abaClientes(c);
     else if (estado.aba === "capag") abaCapag(c);
@@ -429,16 +428,105 @@
   }
 
   /* ------------------------------------------------------------ aba 1: Raio-X */
+  var MESES_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  var infoRx = {};   /* cache id -> {local}: municipio/UF vem do detalhe do Raio-X (a lista nao traz) */
+  function iniciais(t) {
+    var p = String(t || "?").trim().split(/\s+/);
+    return ((p[0] || "?").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase();
+  }
+  function kpiCard(chave, rot) {
+    var c = el("div", { class: "trib-kpi-card" });
+    var v = el("b", { class: "trib-kpi-v", text: "–" }), s = el("small", { text: "" });
+    c.appendChild(el("span", { class: "ry-rot", text: rot }));
+    c.appendChild(v); c.appendChild(s);
+    estado.kpi[chave] = { v: v, s: s };
+    if (chave === "gasto") {
+      var barra = el("div", { class: "trib-barra", role: "progressbar", "aria-label": "Gasto do mês em relação ao teto", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" });
+      barra.appendChild(el("i", { style: "width:0%" }));
+      c.appendChild(barra);
+      estado.kpi.barra = barra;
+    }
+    return c;
+  }
+  /* cabecalho: Raio-X feitos no mes (da lista), gasto x teto e modo (do /status) */
+  function atualizaKpis() {
+    var k = estado.kpi;
+    if (!k || !k.mes) return;
+    var agora = new Date(), n = 0, urg = 0, opo = 0;
+    (estado.itensRx || []).forEach(function (it) {
+      var d = new Date(it.criado_em);
+      if (it.status !== "pronto" || isNaN(d) || d.getMonth() !== agora.getMonth() || d.getFullYear() !== agora.getFullYear()) return;
+      n++;
+      var v = String(it.veredito || "").toUpperCase();
+      if (v === "URGENTE") urg++;
+      if (v === "OPORTUNIDADE") opo++;
+    });
+    k.mes.v.textContent = estado.itensRx ? String(n) : "–";
+    k.mes.s.textContent = !estado.itensRx ? "" : n + (n === 1 ? " empresa" : " empresas") + " · " + urg + (urg === 1 ? " urgente" : " urgentes") + " · " + opo + (opo === 1 ? " oportunidade" : " oportunidades");
+    var s = estado.status || {};
+    var gasto = Number(s.gasto_mes) || 0, teto = Number(s.teto_mes) || 0;
+    var pct = teto > 0 ? Math.min(100, Math.round(gasto / teto * 100)) : 0;
+    k.gasto.v.textContent = estado.status ? brl(gasto) : "–";
+    k.gasto.s.textContent = teto ? "de " + brl(teto) + " de teto · " + pct + "%" : "sem teto definido";
+    if (k.barra) {
+      var cor = !teto ? "var(--esc-cinza)" : pct >= 100 ? "var(--esc-vermelho)" : pct >= 80 ? "var(--esc-ambar)" : "var(--esc-verde)";
+      k.barra.setAttribute("aria-valuenow", String(pct));
+      k.barra.firstChild.style.width = pct + "%";
+      k.barra.firstChild.style.background = cor;
+    }
+    if (estado.status) {
+      k.modo.v.textContent = s.simulado ? "Simulado" : "Real";
+      k.modo.s.textContent = s.simulado ? "respostas de exemplo, sem consulta real" : "consultas nas fontes reais";
+    }
+  }
+  function preencheSub(elm, it) {
+    var local = infoRx[it.id] && infoRx[it.id].local;
+    var quando = R.haQuanto(it.criado_em) || R.dataBR(it.criado_em);
+    elm.innerHTML = "";
+    elm.appendChild(el("span", { class: "trib-mono", text: mascaraCnpj(it.cnpj) }));
+    if (local) elm.appendChild(el("span", { text: local }));
+    if (quando) elm.appendChild(el("span", { text: quando }));
+  }
+  function vazioRx() {
+    var v = el("div", { class: "ry-vazio trib-vazio trib-vazio-acao" });
+    v.innerHTML = ico("lupa", 26);
+    v.appendChild(el("p", { text: "Nenhum Raio-X ainda. Digite um CNPJ acima e gere o primeiro." }));
+    v.appendChild(R.botao("Digitar um CNPJ", "lupa", "ry-peq", function () {
+      var i = document.getElementById("trib-rx-cnpj");
+      if (i) { i.focus(); i.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    }));
+    return v;
+  }
+  function esqueletoRx() {
+    var w = el("div", { class: "trib-esq", role: "status", "aria-live": "polite" });
+    w.appendChild(el("p", { class: "trib-nota", text: "Consultando PGFN, certidões, execuções e cadastro. Isso leva alguns segundos." }));
+    w.appendChild(el("div", { class: "ry-progresso", role: "progressbar", "aria-label": "Consulta em andamento" }, [el("i")]));
+    w.appendChild(el("div", { class: "trib-grid", style: "margin-top:12px" }, [0, 1, 2, 3].map(function () {
+      return el("div", { class: "ry-card" }, [el("div", { class: "trib-sk", style: "width:42%" }), el("div", { class: "trib-sk" }), el("div", { class: "trib-sk", style: "width:72%" })]);
+    })));
+    return w;
+  }
+
   function abaRaiox(c) {
-    var inp = el("input", { class: "ry-inp", id: "trib-rx-cnpj", type: "text", inputmode: "numeric", autocomplete: "off",
+    var pendente = estado.pendCnpj;
+    estado.pendCnpj = null;
+    var inp = el("input", { class: "ry-inp trib-hero-in", id: "trib-rx-cnpj", type: "text", inputmode: "numeric", autocomplete: "off",
       placeholder: "00.000.000/0000-00", maxlength: "18", "aria-describedby": "trib-rx-ajuda trib-rx-erro" });
-    inp.value = mascaraCnpj(estado.cnpjRx);
-    var erro = el("small", { id: "trib-rx-erro", class: "trib-erro", role: "alert" });
+    inp.value = mascaraCnpj(pendente || estado.cnpjRx);
+    var erro = el("div", { id: "trib-rx-erro", class: "trib-val", role: "status", "aria-live": "polite" });
     var geral = el("div", { hidden: true });
+    function valida() {
+      var d = inp.value.replace(/\D/g, "");
+      erro.className = "trib-val";
+      if (!d) erro.textContent = "Digite os 14 números. A máscara entra sozinha.";
+      else if (d.length < 14) erro.textContent = "Faltam " + (14 - d.length) + (14 - d.length === 1 ? " número." : " números.");
+      else if (!cnpjValido(d)) { erro.className = "trib-val bad"; erro.textContent = "O dígito verificador não confere: confira o CNPJ."; }
+      else { erro.className = "trib-val ok"; erro.innerHTML = ico("check", 15) + "<span></span>"; erro.querySelector("span").textContent = "CNPJ válido, pronto para gerar."; }
+    }
     inp.addEventListener("input", function () {
       inp.value = mascaraCnpj(inp.value);
       inp.setAttribute("aria-invalid", "false");
-      erro.textContent = "";
+      valida();
     });
     var bGerar = R.botao("Gerar Raio-X", "lupa", "ry-pri", function () { gerar(false); });
     var bForcar = R.botao("Forçar atualização", "atualizar", "ry-peq", function () { gerar(true); });
@@ -447,7 +535,7 @@
       estado.cnpjRx = inp.value;
       if (!cnpjValido(v)) {
         inp.setAttribute("aria-invalid", "true");
-        erro.textContent = v.length === 14 ? "CNPJ inválido: confira os números (o dígito verificador não confere)." : "Informe os 14 números do CNPJ.";
+        valida();
         inp.focus();
         return;
       }
@@ -467,37 +555,87 @@
       });
     }
     inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); gerar(false); } });
+    valida();
 
-    c.appendChild(el("div", { class: "ry-card" }, [
-      el("h3", { text: "Gerar um Raio-X" }),
-      el("div", { class: "trib-form" }, [
-        el("div", { class: "trib-linha-form" }, [
-          R.campo("CNPJ da empresa", inp, null),
-          bGerar
-        ]),
-        erro,
-        el("p", { id: "trib-rx-ajuda", class: "trib-nota", text: "Digite só os números: a máscara é colocada sozinha. O Raio-X junta dívida na PGFN, certidões, execuções e cadastro." }),
-        el("div", { class: "trib-acoes" }, [
-          el("span", { class: "ry-ajuda", text: "Gera custo: a consulta só é refeita nas fontes pagas quando você força." }),
-          bForcar
-        ]),
-        geral
-      ])
+    c.appendChild(el("section", { class: "ry-card trib-hero" }, [
+      el("span", { class: "ry-rot", text: "Novo Raio-X" }),
+      el("h3", { text: "Digite o CNPJ e veja a dívida da empresa" }),
+      el("div", { class: "trib-linha-form" }, [R.campo("CNPJ da empresa", inp, null), bGerar]),
+      erro,
+      el("p", { id: "trib-rx-ajuda", class: "trib-nota", text: "O Raio-X junta dívida na PGFN, certidões, execuções e cadastro. Se a empresa foi consultada nas últimas 24 horas, o resultado anterior é reaproveitado, sem nova cobrança." }),
+      el("div", { class: "trib-acoes" }, [el("span", { class: "ry-ajuda", text: "Forçar atualização faz uma nova consulta paga." }), bForcar]),
+      geral
     ]));
 
-    var lista = el("div", { style: "margin-top:12px" });
+    estado.filtroBox = el("div", { class: "trib-filtros", role: "group", "aria-label": "Filtrar por veredito" });
+    var lista = el("div", { style: "margin-top:2px" });
     estado.listaRx = lista;
     var recarregar = el("button", { type: "button", class: "ry-icobtn", title: "Atualizar a lista", "aria-label": "Atualizar a lista",
       html: ico("atualizar", 17), on: { click: carregarLista } });
-    c.appendChild(el("div", { class: "ry-card", style: "margin-top:12px" }, [
-      el("div", { class: "ry-linha", style: "justify-content:space-between;margin-bottom:6px" }, [
+    c.appendChild(el("section", { class: "ry-card", style: "margin-top:12px" }, [
+      el("div", { class: "ry-linha", style: "justify-content:space-between;margin-bottom:8px" }, [
         el("h3", { style: "margin:0", text: "Últimos Raio-X" }), recarregar
       ]),
+      estado.filtroBox,
       lista
     ]));
     carregarLista();
+    if (pendente) setTimeout(function () { if (inp.isConnected) gerar(false); }, 0);
   }
 
+  var FILTROS = [["TODOS", "Todos"], ["URGENTE", "Urgente"], ["OPORTUNIDADE", "Oportunidade"], ["CAUTELA", "Cautela"], ["SEM_DIVIDA", "Sem dívida"]];
+  function vereditoDe(it) { return String(it.veredito || "").toUpperCase(); }
+  function desenharFiltros() {
+    var box = estado.filtroBox;
+    if (!box) return;
+    box.innerHTML = "";
+    var itens = estado.itensRx || [];
+    if (!itens.length) return;
+    FILTROS.forEach(function (f) {
+      var n = f[0] === "TODOS" ? itens.length : itens.filter(function (it) { return vereditoDe(it) === f[0]; }).length;
+      var b = el("button", { type: "button", class: "trib-filtro", "aria-pressed": estado.filtro === f[0] ? "true" : "false",
+        on: { click: function () { estado.filtro = f[0]; desenharFiltros(); desenharLinhas(); } } });
+      b.innerHTML = "<span></span><b></b>";
+      b.querySelector("span").textContent = f[1];
+      b.querySelector("b").textContent = String(n);
+      box.appendChild(b);
+    });
+  }
+  function linhaRx(it) {
+    var vd = veredito(it.veredito), st = STATUS_RX[it.status] || [it.status || "–", "k-cinza"];
+    var nome = it.razao_social || "Sem razão social";
+    var sub = el("small");
+    preencheSub(sub, it);
+    estado.linhas[it.id] = { el: sub, it: it };
+    var dir = el("span", { class: "trib-row-dir" }, [
+      it.status === "pronto" ? chip(vd[0], vd[1]) : el("span", { class: "trib-st" }, [it.status === "rodando" ? el("span", { class: "trib-live", "aria-hidden": "true" }) : null, chip(st[0], st[1])]),
+      el("span", { class: "trib-divida trib-mono", text: it.status === "pronto" && it.total_divida != null ? brl(it.total_divida) : "–" })
+    ]);
+    return el("li", {}, [el("button", { type: "button", class: "trib-row", title: "Abrir o Raio-X", on: { click: function () { abrirRaiox(it.id); } } }, [
+      el("span", { class: "trib-av", "aria-hidden": "true", text: iniciais(nome) }),
+      el("span", { class: "trib-row-txt" }, [el("b", { text: nome }), sub]),
+      dir
+    ])]);
+  }
+  function desenharLinhas() {
+    var box = estado.listaRx;
+    if (!box) return;
+    var itens = estado.itensRx || [];
+    box.querySelectorAll(".trib-rows, .trib-vazio").forEach(function (x) { x.remove(); });
+    estado.linhas = {};
+    if (!itens.length) { box.appendChild(vazioRx()); return; }
+    var lista = estado.filtro === "TODOS" ? itens : itens.filter(function (it) { return vereditoDe(it) === estado.filtro; });
+    if (!lista.length) {
+      var v = vazio("lupa", "Nenhum Raio-X com este veredito.");
+      v.classList.add("trib-vazio");
+      box.appendChild(v);
+      return;
+    }
+    var ul = el("ul", { class: "trib-rows", "aria-label": "Últimos Raio-X" });
+    lista.forEach(function (it) { ul.appendChild(linhaRx(it)); });
+    box.appendChild(ul);
+    preencheLocais(lista);
+  }
   function carregarLista() {
     var box = estado.listaRx;
     if (!box || !estado.aberta) return;
@@ -505,35 +643,39 @@
     R.api(API + "/raiox?limite=50").then(function (j) {
       if (estado.listaRx !== box) return;
       box.innerHTML = "";
-      var itens = (j && j.itens) || [];
-      if (!itens.length) { box.appendChild(vazio("lupa", "Nenhum Raio-X ainda. Informe um CNPJ acima para começar.")); return; }
-      var tbody = el("tbody");
-      itens.forEach(function (it) {
-        var st = STATUS_RX[it.status] || [it.status || "–", "k-cinza"];
-        var vd = veredito(it.veredito);
-        var nome = el("button", { type: "button", class: "trib-link", text: it.razao_social || "Sem razão social",
-          on: { click: function (ev) { ev.stopPropagation(); abrirRaiox(it.id); } } });
-        var tr = el("tr", { class: "trib-linha-clicavel", title: "Abrir o Raio-X" }, [
-          td("Empresa", nome),
-          td("CNPJ", el("span", { class: "ry-num", text: mascaraCnpj(it.cnpj) })),
-          td("Dívida total", el("span", { class: "ry-num", text: it.total_divida == null ? "–" : brl(it.total_divida) })),
-          td("Veredito", chip(vd[0], vd[1])),
-          td("Data", el("span", { class: "ry-num", text: R.dataBR(it.criado_em) })),
-          td("Status", chip(st[0], st[1]))
-        ]);
-        tr.addEventListener("click", function () { abrirRaiox(it.id); });
-        tbody.appendChild(tr);
-      });
-      var t = el("table", { class: "ry-tabela ry-tabela-cel" });
-      t.innerHTML = "<thead><tr><th>Empresa</th><th>CNPJ</th><th>Dívida total</th><th>Veredito</th><th>Data</th><th>Status</th></tr></thead>";
-      t.appendChild(tbody);
-      box.appendChild(el("div", { class: "ry-rolar" }, [t]));
-      if (itens.some(function (i) { return i.status === "rodando"; })) agendarTimer(carregarLista, 5000);
+      estado.itensRx = (j && j.itens) || [];
+      atualizaKpis();
+      desenharFiltros();
+      desenharLinhas();
+      if (estado.itensRx.some(function (i) { return i.status === "rodando"; })) agendarTimer(carregarLista, 5000);
     }).catch(function (e) {
       if (estado.listaRx !== box) return;
       box.innerHTML = "";
       box.appendChild(alertaEl("erro", "Não consegui carregar a lista: " + msgErro(e)));
     });
+  }
+  /* municipio/UF de cada Raio-X pronto: detalhe, 4 por vez, uma vez por Raio-X */
+  function preencheLocais(itens) {
+    var fila = itens.filter(function (x) { return x.status === "pronto" && !infoRx[x.id]; }).slice(0, 60);
+    var i = 0, ativos = 0;
+    function proximo() {
+      while (ativos < 4 && i < fila.length) {
+        (function (x) {
+          ativos++;
+          R.api(API + "/raiox/" + encodeURIComponent(x.id)).then(function (d) {
+            var cad = (d && d.cadastro) || {};
+            infoRx[x.id] = { local: [cad.municipio, cad.uf].filter(Boolean).join(" / ") };
+          }).catch(function () { infoRx[x.id] = { local: "" }; })
+            .then(function () {
+              ativos--;
+              var l = estado.linhas && estado.linhas[x.id];
+              if (l && l.el.isConnected) preencheSub(l.el, l.it);
+              proximo();
+            });
+        })(fila[i++]);
+      }
+    }
+    proximo();
   }
 
   /* gaveta do Raio-X: polling de 3 s enquanto estiver rodando */
@@ -560,10 +702,7 @@
         cabecalho(d);
         g.corpo.innerHTML = "";
         if (d.status === "rodando") {
-          g.corpo.appendChild(el("div", { class: "ry-card" }, [
-            el("div", { class: "ry-carregando", text: "Consultando PGFN, certidões, execuções e cadastro. Isso leva alguns segundos." }),
-            el("div", { class: "ry-progresso", role: "progressbar", "aria-label": "Consulta em andamento" }, [el("i")])
-          ]));
+          g.corpo.appendChild(esqueletoRx());
           agendarTimer(carregar, 3000);
           return;
         }
@@ -688,15 +827,20 @@
     var passos = an.proximos_passos || [];
     if (!passos.length) c5.appendChild(el("p", { class: "trib-nota", text: "Sem próximos passos sugeridos." }));
     else {
-      var ol = el("ol", { class: "trib-lista" });
-      passos.forEach(function (p) { ol.appendChild(el("li", { text: txtItem(p) })); });
+      var ol = el("ul", { class: "trib-checklist" });
+      passos.forEach(function (p) { ol.appendChild(el("li", {}, [el("span", { class: "trib-marc", "aria-hidden": "true" }), el("span", { text: txtItem(p) })])); });
       c5.appendChild(ol);
     }
     grid.appendChild(c5);
 
     /* Avisos e custo */
     var c6 = cartao("Avisos e custo da consulta", "relogio");
-    (d.avisos || []).forEach(function (a) { c6.appendChild(alertaEl("", txtItem(a))); });
+    var avisos = d.avisos || [];
+    if (avisos.length) {
+      var rec = el("details", { class: "trib-recolhe", open: true }, [el("summary", { text: "Avisos da consulta (" + avisos.length + ")" })]);
+      avisos.forEach(function (a) { rec.appendChild(alertaEl("", txtItem(a))); });
+      c6.appendChild(rec);
+    }
     var custos = d.custos || [];
     if (custos.length) {
       var soma = 0;

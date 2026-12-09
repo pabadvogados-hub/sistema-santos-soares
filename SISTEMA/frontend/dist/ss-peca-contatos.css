@@ -1,0 +1,168 @@
+/* Santos & Soares - acabamento da tela: Gerar Peca (/operacional, classes ry-*) e Contatos (/contatos).
+   Arquivo exclusivo de um agente. So CSS: cor, borda, fundo, sombra, raio e espacamento interno.
+   Nao move menu, topo, botoes de posicao nem altera largura de colunas. */
+
+/* ---------------------------------------------------------- TOKENS */
+html {
+  --ss-cobre: #C89763;
+  --ss-cobre-claro: #e2b98a;
+  --ss-cobre-escuro: #9c6a35;
+  --ss-petroleo: #0B3335;
+  --ss-papel: #fbf8f2;
+  --ss-papel-linha: rgba(11, 51, 53, .07);
+}
+
+/* ---------------------------------------------------------- GERAR PECA: abas */
+html .ry-peca-topo .ry-abas,
+html .ry-abas {
+  border-radius: 12px;
+}
+html .ry-aba[aria-selected="true"],
+html .ry-aba.ativo,
+html .ry-aba.on {
+  box-shadow: inset 0 0 0 1px rgba(200, 151, 99, .45);
+}
+
+/* ---------------------------------------------------------- GERAR PECA: cartoes */
+html .ry-peca .ry-card,
+html .ry-card {
+  border-radius: 16px;
+}
+html .ry-peca .ry-card:first-of-type {
+  box-shadow: 0 1px 0 rgba(244, 239, 230, .04) inset, 0 22px 44px -28px rgba(0, 0, 0, .7);
+}
+
+/* cartao de agente/area: selecionado com borda cobre */
+html .ry-ac,
+html .ry-ac-lista > *,
+html .ry-chip {
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+html .ry-ac.sel,
+html .ry-ac[aria-pressed="true"],
+html .ry-ac.ativo,
+html .ry-chip.sel,
+html .ry-chip[aria-pressed="true"] {
+  border-color: var(--ss-cobre) !important;
+  box-shadow: inset 0 0 0 1px var(--ss-cobre), 0 0 0 3px rgba(200, 151, 99, .14) !important;
+}
+
+/* ---------------------------------------------------------- GERAR PECA: campos */
+html .ry-peca .ry-inp {
+  border-radius: 10px;
+}
+html .ry-peca .ry-rot,
+html .ry-peca .ry-rotulo {
+  letter-spacing: .06em;
+}
+
+/* ---------------------------------------------------------- GERAR PECA: botao principal cobre */
+html .ry-peca .ry-btn.ry-pri,
+html .ry-peca .ry-pri,
+html .ry-peca .btn-gold {
+  background: linear-gradient(135deg, var(--ss-cobre-claro), var(--ss-cobre) 55%, var(--ss-cobre-escuro)) !important;
+  color: var(--ss-petroleo) !important;
+  font-weight: 600;
+  border: 0 !important;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px -14px rgba(200, 151, 99, .65);
+  transition: filter .18s ease, box-shadow .18s ease;
+}
+html .ry-peca .ry-btn.ry-pri:hover,
+html .ry-peca .ry-pri:hover,
+html .ry-peca .btn-gold:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px -14px rgba(200, 151, 99, .8);
+}
+html .ry-peca .ry-btn.ry-pri:disabled,
+html .ry-peca .ry-pri:disabled,
+html .ry-peca .btn-gold:disabled {
+  opacity: .55;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------- GERAR PECA: area da minuta (fundo de papel) */
+html .ry-peca .ry-rel,
+html .ry-rel {
+  background-color: var(--ss-papel) !important;
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, var(--ss-papel-linha) 31px 32px) !important;
+  color: var(--ss-petroleo) !important;
+  border: 1px solid rgba(200, 151, 99, .35) !important;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 22px 40px -26px rgba(0, 0, 0, .75);
+  padding: 28px 32px !important;
+  line-height: 1.6;
+}
+html .ry-rel p,
+html .ry-rel li,
+html .ry-rel span {
+  color: var(--ss-petroleo);
+}
+html[data-tema="claro"] .ry-rel,
+html[data-tema="claro"] .ry-peca .ry-rel {
+  background-color: #ffffff !important;
+  border-color: rgba(156, 106, 53, .35) !important;
+}
+
+/* ---------------------------------------------------------- CONTATOS: busca em destaque */
+html input[placeholder^="Nome ou"] {
+  height: 48px;
+  font-size: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 151, 99, .32) !important;
+  background-color: rgba(6, 25, 26, .78) !important;
+  padding-left: 16px;
+}
+html input[placeholder^="Nome ou"]:focus {
+  border-color: var(--ss-cobre) !important;
+  box-shadow: 0 0 0 3px rgba(200, 151, 99, .20) !important;
+}
+html input[placeholder^="Nome ou"] + button {
+  height: 48px;
+  border-radius: 12px;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--ss-cobre-claro), var(--ss-cobre) 55%, var(--ss-cobre-escuro)) !important;
+  color: var(--ss-petroleo) !important;
+  border: 0 !important;
+  box-shadow: 0 10px 24px -14px rgba(200, 151, 99, .6);
+}
+html input[placeholder^="Nome ou"] + button:hover {
+  filter: brightness(1.06);
+}
+html[data-tema="claro"] input[placeholder^="Nome ou"] {
+  background-color: #ffffff !important;
+  border-color: rgba(156, 106, 53, .4) !important;
+}
+
+/* ---------------------------------------------------------- CONTATOS: contenedor da busca como cartao */
+html div:has(> input[placeholder^="Nome ou"]) {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(200, 151, 99, .16);
+  background: linear-gradient(180deg, rgba(14, 46, 48, .55), rgba(6, 25, 26, .35));
+  box-shadow: inset 0 1px 0 rgba(244, 239, 230, .03);
+}
+html[data-tema="claro"] div:has(> input[placeholder^="Nome ou"]) {
+  background: #ffffff;
+  border-color: rgba(11, 51, 53, .12);
+  box-shadow: 0 12px 30px -22px rgba(11, 51, 53, .3);
+}
+
+/* ---------------------------------------------------------- MOBILE: nada cortado */
+@media (max-width: 640px) {
+  html input[placeholder^="Nome ou"] + button {
+    height: 46px;
+  }
+  html .ry-peca .ry-rel,
+  html .ry-rel {
+    padding: 20px 18px !important;
+  }
+}
+
+/* ---------------------------------------------------------- MOVIMENTO SUAVE */
+@media (prefers-reduced-motion: reduce) {
+  html .ry-peca *,
+  html input[placeholder^="Nome ou"] {
+    transition-duration: 0ms !important;
+  }
+}

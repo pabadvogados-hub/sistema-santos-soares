@@ -1,0 +1,123 @@
+/* Santos & Soares - CRM (kanban /crm): acabamento visual.
+   Escopo: html.esc-id + colunas do quadro (div[style*="flex: 0 0 250px"]).
+   Estrutura medida no DOM: coluna > [cabecalho: ponto, nome, contador, acoes] + [corpo flex] > cartoes [draggable]. */
+
+/* Coluna: fundo em degrau de petroleo, rolagem suave */
+html.esc-id div[style*="flex: 0 0 250px"] {
+  background: linear-gradient(180deg, #0f3335 0%, #0a2729 100%) !important;
+  border: 1px solid rgba(200, 151, 99, 0.14) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.04), 0 10px 24px rgba(0, 0, 0, 0.18);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 151, 99, 0.35) transparent;
+  scroll-behavior: smooth;
+}
+html.esc-id div[style*="flex: 0 0 250px"]:hover {
+  border-color: rgba(200, 151, 99, 0.24) !important;
+}
+
+/* Cabecalho: linha separadora; nome em destaque; contador em pilula mono; ponto de cor da etapa */
+html.esc-id div[style*="flex: 0 0 250px"] > div:first-child {
+  border-bottom: 1px solid rgba(200, 151, 99, 0.16);
+}
+html.esc-id div[style*="flex: 0 0 250px"] > div:first-child > span:nth-child(1) {
+  box-shadow: 0 0 0 3px rgba(11, 51, 53, 0.9), 0 0 10px rgba(200, 151, 99, 0.45);
+}
+html.esc-id div[style*="flex: 0 0 250px"] > div:first-child > span:nth-child(2) {
+  font-family: "Merriweather", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  color: #f4efe6;
+  letter-spacing: 0.01em;
+}
+html.esc-id div[style*="flex: 0 0 250px"] > div:first-child > span:nth-child(3) {
+  font-family: "JetBrains Mono", "Consolas", monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.04em;
+  border-radius: 999px !important;
+  background: rgba(200, 151, 99, 0.12) !important;
+  color: #E3CBA8 !important;
+  padding: 1px 8px !important;
+  min-width: 22px;
+  text-align: center;
+}
+html.esc-id div[style*="flex: 0 0 250px"] > div:first-child button {
+  opacity: 0.55;
+}
+html.esc-id div[style*="flex: 0 0 250px"] > div:first-child button:hover {
+  opacity: 1;
+}
+
+/* Cartao do lead: hierarquia, hover com elevacao e borda cobre fina */
+html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] {
+  background: linear-gradient(180deg, rgba(15, 51, 53, 0.95), rgba(10, 39, 41, 0.95)) !important;
+  border: 1px solid rgba(244, 239, 230, 0.08) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200, 151, 99, 0.55) !important;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(200, 151, 99, 0.12);
+}
+html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"]:focus-visible {
+  outline: 2px solid #C89763;
+  outline-offset: 2px;
+}
+/* nome do lead */
+html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:first-child div[style*="font-weight: 600"] {
+  font-family: "Montserrat", system-ui, sans-serif !important;
+  font-weight: 700 !important;
+  color: #f4efe6 !important;
+}
+/* data do cartao: mono pequeno */
+html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:first-child div[style*="font-size: 11px"] {
+  font-family: "JetBrains Mono", "Consolas", monospace !important;
+  font-size: 10.5px !important;
+  color: rgba(244, 239, 230, 0.5) !important;
+}
+/* linha secundaria: discreta */
+html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:nth-child(2) {
+  color: rgba(244, 239, 230, 0.6) !important;
+}
+/* etiquetas: cobre/petroleo, sem roxo */
+html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:nth-child(3) > span {
+  background: rgba(200, 151, 99, 0.10) !important;
+  color: #E3CBA8 !important;
+  border: 1px solid rgba(200, 151, 99, 0.28) !important;
+  font-family: "JetBrains Mono", "Consolas", monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.02em;
+}
+/* rodape do cartao (origem / tempo / responsavel): mono pequeno */
+html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:last-child {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 10.5px;
+  color: rgba(244, 239, 230, 0.55);
+}
+
+/* Estado vazio: a aparencia (icone + texto) ja vem do ss-acabamento.css. Aqui so o contorno tracejado. */
+html.esc-id div[style*="flex: 0 0 250px"] div[style*="text-align: center"][style*="padding: 14px 0px"] {
+  border: 1px dashed rgba(200, 151, 99, 0.22);
+  border-radius: 10px;
+  margin: 12px 10px;
+}
+
+/* Foco visivel nos botoes do CRM */
+html.esc-id div[style*="flex: 0 0 250px"] button:focus-visible,
+html.esc-id .pt-add-btn:focus-visible {
+  outline: 2px solid #C89763;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.esc-id div[style*="flex: 0 0 250px"],
+  html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] {
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+  html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"]:hover {
+    transform: none;
+  }
+}

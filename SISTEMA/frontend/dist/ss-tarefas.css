@@ -1,0 +1,85 @@
+/* Santos & Soares - acabamento da tela: tarefas. Arquivo exclusivo de um agente.
+   So cor, borda, realce, tipografia de rotulos e numeros. Nao move menu, topo, botoes nem larguras. */
+
+/* ---------------------------------------------------------- TABELA: cabecalho em mono */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table th {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--cm-ink-3, #aaa096); font-weight: 500;
+  border-bottom: 1px solid var(--cm-borda, rgba(200,151,99,.15)) !important;
+}
+
+/* ---------------------------------------------------------- LINHA: hover com leve realce */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody tr {
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody tr:hover {
+  background-color: rgba(200, 151, 99, .055) !important;
+  box-shadow: inset 2px 0 0 rgba(200, 151, 99, .55);
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td {
+  border-bottom: 1px solid var(--cm-borda, rgba(200,151,99,.10)) !important;
+}
+
+/* ---------------------------------------------------------- HIERARQUIA: titulo forte, partes discretas */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(2) {
+  color: var(--cm-ink, #f4efe6);
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(3) {
+  color: var(--cm-ink-2, #c4bbb0); font-size: 12px; letter-spacing: .02em;
+}
+
+/* ---------------------------------------------------------- PRAZOS EM MONO */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(4),
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(5) {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+
+/* prazo fatal destacado (coluna 5 com conteudo): pilula vermelha, critico */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(5):not(:empty) > * {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid rgba(220, 80, 70, .45); background: rgba(185, 28, 28, .16);
+  color: #ffb4a9 !important; font-weight: 600;
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(5):not(:empty) {
+  color: #ffb4a9;
+}
+
+/* ---------------------------------------------------------- CHECKBOX E ICONES: bem visiveis */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table input[type=checkbox] {
+  accent-color: #C89763; width: 15px; height: 15px; cursor: pointer;
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:first-child {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------- RESPONSAVEL: iniciais em avatar discreto */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:last-child > * {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px; letter-spacing: .04em;
+}
+
+/* ---------------------------------------------------------- TEMA CLARO */
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table th {
+  color: #56696b;
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody td:nth-child(2) {
+  color: #0B3335;
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody td:nth-child(3) {
+  color: #3c5759;
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody td:nth-child(5):not(:empty) > * {
+  color: #9b1c1c !important; background: rgba(185, 28, 28, .08); border-color: rgba(185, 28, 28, .35);
+}
+html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody tr:hover {
+  background-color: rgba(156, 106, 53, .07) !important;
+}
+
+/* ---------------------------------------------------------- MOVIMENTO SUAVE */
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody tr {
+    transition-duration: 0ms !important;
+  }
+}

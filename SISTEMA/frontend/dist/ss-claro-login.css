@@ -1,0 +1,187 @@
+/* Santos & Soares - tela de login (marca) + tema claro completo.
+   Cores: petroleo #0B3335, cobre #C89763 (no claro: cobre escuro #9c6a35), papel #f7f3ec.
+   Titulos Merriweather, corpo Montserrat. Sem emoji. */
+
+/* ===================== LOGIN (vale nos dois temas) ===================== */
+body:has(.login-wrap) {
+  background: #071f21 !important;
+}
+body:has(.login-wrap)::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgba(200, 151, 99, .13) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
+          mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
+}
+body:has(.login-wrap)::after {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse 60% 45% at 50% 35%, rgba(200, 151, 99, .07), transparent 70%),
+              radial-gradient(ellipse 80% 60% at 50% 110%, rgba(11, 51, 53, .9), transparent 70%);
+}
+.login-wrap {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 16px;
+  box-sizing: border-box;
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+.login-form-side {
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%;
+}
+.login-form-side::before {
+  content: "";
+  display: block;
+  width: 230px; height: 56px;
+  margin: 0 auto 26px;
+  background: url("/logo-esc-branco.svg") center / contain no-repeat;
+  opacity: .96;
+}
+.login-card {
+  position: relative;
+  width: min(420px, 100%) !important;
+  box-sizing: border-box;
+  padding: 40px 38px 34px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, rgba(15, 52, 55, .92), rgba(9, 38, 40, .94)) !important;
+  border: 1px solid transparent !important;
+  background-clip: padding-box !important;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .65), 0 0 0 1px rgba(200, 151, 99, .10) !important;
+  isolation: isolate;
+}
+/* borda em degrade fino petroleo -> cobre */
+.login-card::before {
+  content: "";
+  position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+  background: linear-gradient(135deg, #1f6b6e 0%, rgba(200, 151, 99, .75) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; z-index: -1;
+}
+.login-card .form-logo {
+  display: none !important;
+}
+.login-card h1, .login-card h2, .login-card .login-title {
+  font-family: "Merriweather", Georgia, serif !important;
+  color: #f4efe6 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em;
+}
+.login-card p, .login-card .login-sub {
+  color: #b9c9c7 !important;
+}
+.login-card label, .login-card .field > span, .login-card .label {
+  color: #d8c3a5 !important;
+  font-size: 11px !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase;
+  font-weight: 600 !important;
+}
+.login-card .field input,
+.login-card input:not([type=checkbox]):not([type=radio]) {
+  background: #0a2629 !important;
+  color: #f4efe6 !important;
+  border: 1px solid rgba(120, 170, 165, .22) !important;
+  border-radius: 10px !important;
+  caret-color: #c89763;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+.login-card input::placeholder { color: #6f8b89 !important; opacity: 1; }
+.login-card input:focus,
+.login-card input:focus-visible {
+  outline: none !important;
+  border-color: #c89763 !important;
+  box-shadow: 0 0 0 3px rgba(200, 151, 99, .35) !important;
+}
+.login-card .btn, .login-card button[type=submit] {
+  background: linear-gradient(135deg, #e0bd8e 0%, #c89763 55%, #a8763f 100%) !important;
+  color: #0b2b2d !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em;
+  box-shadow: 0 10px 26px -10px rgba(200, 151, 99, .7) !important;
+  transition: filter .15s ease, transform .15s ease;
+}
+.login-card .btn:hover, .login-card button[type=submit]:hover { filter: brightness(1.06); }
+.login-card .btn:focus-visible { outline: none !important; box-shadow: 0 0 0 3px rgba(200, 151, 99, .45) !important; }
+.login-card .btn:active { transform: translateY(1px); }
+
+/* frase de marca no rodape */
+.login-wrap::after {
+  content: "Santos & Soares Advogados \00B7 Direito Tributário";
+  position: absolute; left: 0; right: 0; bottom: 18px;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px; letter-spacing: .06em;
+  color: #7d9a97;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .login-card { padding: 30px 22px 26px !important; }
+  .login-form-side::before { width: 190px; height: 46px; margin-bottom: 20px; }
+}
+
+/* ===================== TEMA CLARO (so html[data-tema="claro"]) ===================== */
+html[data-tema="claro"] {
+  --ss-papel: #f7f3ec;
+  --ss-branco: #ffffff;
+  --ss-texto: #0b3335;
+  --ss-texto-2: #3b5658;
+  --ss-cobre-escuro: #9c6a35;
+  --ss-borda: rgba(11, 51, 53, .14);
+}
+html[data-tema="claro"] body {
+  background-color: var(--ss-papel) !important;
+  color: var(--ss-texto);
+}
+html[data-tema="claro"] .login-wrap,
+html[data-tema="claro"] body:has(.login-wrap) {
+  background-color: #071f21 !important;
+}
+/* superficies brancas e bordas suaves */
+html[data-tema="claro"] .card,
+html[data-tema="claro"] [class*="card"]:not(.login-card) {
+  background-color: var(--ss-branco);
+  border-color: var(--ss-borda);
+}
+/* textos escuros sobre fundo claro (estilo inline do bundle) */
+html[data-tema="claro"] [style*="color: rgb(255, 255, 255)"],
+html[data-tema="claro"] [style*="color:#fff"],
+html[data-tema="claro"] [style*="color: #fff"],
+html[data-tema="claro"] [style*="color: white"],
+html[data-tema="claro"] [style*="color:#ffffff"],
+html[data-tema="claro"] [style*="color: #ffffff"],
+html[data-tema="claro"] [style*="color: #f4efe6"],
+html[data-tema="claro"] [style*="color: #e6ecf5"] {
+  color: var(--ss-texto) !important;
+}
+/* campos */
+html[data-tema="claro"] input:not([type=checkbox]):not([type=radio]):not([type=submit]),
+html[data-tema="claro"] textarea,
+html[data-tema="claro"] select {
+  background-color: var(--ss-branco) !important;
+  color: var(--ss-texto) !important;
+  border-color: var(--ss-borda) !important;
+}
+html[data-tema="claro"] input:focus,
+html[data-tema="claro"] textarea:focus,
+html[data-tema="claro"] select:focus {
+  border-color: #c89763 !important;
+  box-shadow: 0 0 0 3px rgba(200, 151, 99, .30) !important;
+  outline: none;
+}
+/* destaque cobre escuro (AA sobre branco) */
+html[data-tema="claro"] a { color: var(--ss-cobre-escuro); }
+html[data-tema="claro"] [style*="color: rgb(200, 151, 99)"],
+html[data-tema="claro"] [style*="color: #c89763"],
+html[data-tema="claro"] [style*="color:#c89763"] {
+  color: var(--ss-cobre-escuro) !important;
+}
+/* tabelas */
+html[data-tema="claro"] table th { color: var(--ss-texto-2); }
+html[data-tema="claro"] table td { color: var(--ss-texto); border-color: var(--ss-borda); }
